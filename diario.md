@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-11-29 (domingo)
+- **Tarea**: N-4, logo de `Organization` en JSON-LD en PNG ≥112 px (el SVG no vale para Google).
+- **Hecho**: PUBLICADO en `main` (e29b29a). `public/logo.png` (512×512, renderizado desde `favicon.svg` con Playwright); `src/lib/schema.ts`: logo como `ImageObject` en la `Organization` de la home y también en `orgRef` (author/publisher de los `Article` y `WebApplication`); `<link rel="apple-touch-icon">` en `Base.astro`. 142 bloques JSON-LD válidos en `dist/`. Build OK (157 páginas). El Rich Results Test no se puede usar desde el contenedor: queda que Oriol lo pase si quiere (https://search.google.com/test/rich-results?url=https://galiciagmt.es/).
+- **Verificador**: APTO a la 1ª vuelta. Nota no bloqueante: para apple-touch-icon lo óptimo es 180 px; 512 funciona.
+- **Qué funcionó**: tarea pequeña y cerrada en una noche, sin texto nuevo que verificar.
+- **Qué no / aprendizajes**: el `toDate` de HogQL solo acepta un argumento; usar `toDate(toTimeZone(timestamp, 'Europe/Madrid'))`.
+- **Pendiente / siguiente**: lunes 30/11: pieza grande + SEO semanal (candidatas: SEO-2 con como-funciona-el-reloj o #5 test); 1/12: revisión estratégica. Vigilar el estudio de la Comisión (idea #11). N-7 sigue bloqueada.
+- **Métricas** (PostHog): 28/11: 1 carga de página; 0 firmas. Search Console 31/10-27/11: 50 consultas, casi todas «a qué hora amanece en <ciudad>». Noticias: nada nuevo en la semana (`fontes/noticias-2026-11-29.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-11-28 (sábado)
 - **Tarea**: publicar el borrador del 27/11 (SEO-2 en `portugal-y-canarias` / `portugal-e-canarias`) tras una vuelta de verificación.
 - **Hecho**: PUBLICADO en `main` (596c020): fusión de `borrador/2026-11-27` (título «Por qué Portugal tiene una hora menos que España y Galicia», tabla de 7 ciudades del oeste peninsular). En la verificación salieron fallos en texto ya publicado, corregidos: el título «Santiago y Lisboa, latitud parecida» pasa a «longitud casi igual» (42,9° N frente a 38,7° N; lo que coincide es la longitud); «casi un siglo» → «más de un siglo» (desde 1922); Portugal no «pertenece al Estado»; «sin que nadie lo cuestione» → «aunque no sin debate»; «salió mal» atribuido a las asociaciones de padres; «el motivo no fue técnico» → «el detonante fue social»; límites del estudio de Bonmatí-Carrión (solo jubilados) en el texto y enlace al artículo de salud; una coma. `actualizado: 2026-11-28`. Build OK (157 páginas). https://galiciagmt.es/es/articulos/portugal-y-canarias/
