@@ -6,7 +6,10 @@ const CTX = 'https://schema.org';
 
 const abs = (path: string) => new URL(path, SITE_URL).toString();
 
-export const orgRef = () => ({ '@type': 'Organization', name: ORG_NAME, url: SITE_URL + '/' });
+/** Logo PNG cadrado (512 px, xerado desde favicon.svg): Google pide >=112 px e formato ráster. */
+const LOGO = () => ({ '@type': 'ImageObject', url: abs('/logo.png'), width: 512, height: 512 });
+
+export const orgRef = () => ({ '@type': 'Organization', name: ORG_NAME, url: SITE_URL + '/', logo: LOGO() });
 
 export function articleSchema(o: {
   lang: Lang;
@@ -84,7 +87,7 @@ export function homeSchema(lang: Lang, description: string) {
       '@type': 'Organization',
       name: ORG_NAME,
       url: SITE_URL + '/',
-      logo: abs('/favicon.svg'),
+      logo: LOGO(),
       description,
     },
     {
