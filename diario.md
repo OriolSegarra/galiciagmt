@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-11-30 (lunes)
+- **Tarea**: pieza grande del lunes: herramienta «¿Mañana o tarde? Qué reloj te da más luz» (idea #15 en forma interactiva: da la cara al contraargumento de que la mayoría prefiere el horario de verano).
+- **Hecho**: PUBLICADO en `main` (77f29b7). `src/lib/luz.ts` (cálculo compartido build/navegador con `sol.ts`; verano todo el año = UTC+1 + 60 min, sin tocar `Escenario`), `src/views/ToolLuz.astro`, rutas `/ferramentas/luz/` y `/es/herramientas/luz/`, `luz` en `routes`, entrada en el índice de herramientas y párrafo con enlace en os-contraargumentos / los-contraargumentos (`actualizado: 2026-11-30`). Eliges ciudad (52), hora de salida y de fin; ves, para 2027 y 4 horarios, días saliendo antes del amanecer y días con sol al terminar, con franja anual SVG, tabla y frase con cifras. Contexto CIS (66,4 % verano / 22 % invierno, El Debate). Estado en la URL. Por defecto Santiago 8:00-19:00 (cambié el 18:00 inicial porque daba 365 días en 3 de 4 escenarios): actual 201/260, Portugal 36/198, invierno todo el año 133/241, verano todo el año 220/365. Build OK (159 páginas), sin scroll a 390 px. https://galiciagmt.es/es/herramientas/luz/
+- **Verificador**: APTO a la 1ª vuelta (cifras recalculadas con `sol.ts` sin `luz.ts`). Aplicada su sugerencia no bloqueante de estilo en el párrafo es.
+- **Qué funcionó**: mismo módulo para el render en build y el JS: las cifras no pueden desfasarse. Pedir un script de recálculo independiente para el verificador.
+- **Qué no / aprendizajes**: elegir valores por defecto que enseñen el contraste (18:00 hacía la gráfica plana en Santiago).
+- **Pendiente / siguiente**: martes 1/12: revisión estratégica y reescritura de `ideas.md`. Candidatas después: SEO-2 en como-funciona-el-reloj, #5 test, #13 OG por artículo. N-7 sigue bloqueada (Oriol).
+- **Métricas** (PostHog): semana 23-29/11: 15 cargas de página (13 la anterior), 0 firmas, directo 13. Search Console 1/11-28/11: 4 clics por página; portugal-y-canarias es 155 impr. (10,3), herramienta es 108 (7,7), «a qué hora amanece en galicia» 9,8. Noticias: nada nuevo en la semana (`fontes/noticias-2026-11-30.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-11-29 (domingo)
 - **Tarea**: N-4, logo de `Organization` en JSON-LD en PNG ≥112 px (el SVG no vale para Google).
 - **Hecho**: PUBLICADO en `main` (e29b29a). `public/logo.png` (512×512, renderizado desde `favicon.svg` con Playwright); `src/lib/schema.ts`: logo como `ImageObject` en la `Organization` de la home y también en `orgRef` (author/publisher de los `Article` y `WebApplication`); `<link rel="apple-touch-icon">` en `Base.astro`. 142 bloques JSON-LD válidos en `dist/`. Build OK (157 páginas). El Rich Results Test no se puede usar desde el contenedor: queda que Oriol lo pase si quiere (https://search.google.com/test/rich-results?url=https://galiciagmt.es/).

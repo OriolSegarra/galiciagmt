@@ -44,7 +44,7 @@ Estados: `pendiente` · `en curso` · `hecha AAAA-MM-DD` · `descartada (motivo)
 | 12 | Preguntas frecuentes (FAQ) gl/es | Web | 3 | 5 | 15 | hecha 2026-10-17 | Respuestas cortas con enlace a artículos |
 | 13 | Imagen OG por artículo (generada en build) | Web | 3 | 3 | 9 | pendiente | Mejora cómo se comparten en WhatsApp/redes |
 | 14 | Artículo: **Qué pasó en Portugal 1992-1996** en profundidad (prensa portuguesa de la época, OAL) | Artículo | 3 | 3 | 9 | pendiente (baja; la consulta "Portugal hora menos" ya se cubre en portugal-e-canarias) | |
-| 15 | Artículo: **Luz de tarde vs luz de mañana**: qué preferimos y por qué (CIS 2026) | Artículo | 4 | 4 | 16 | pendiente | Honesto: la mayoría prefiere verano |
+| 15 | Artículo: **Luz de tarde vs luz de mañana**: qué preferimos y por qué (CIS 2026) | Artículo | 4 | 4 | 16 | hecha 2026-11-30 como herramienta (`/ferramentas/luz/`) | Honesto: la mayoría prefiere verano |
 | 16 | Newsletter mensual (solo si hay sistema de altas con consentimiento) | Campaña | 3 | 2 | 6 | descartada (1/11: sin audiencia ni decisión de Oriol; reabrir con >50 visitantes/semana) | Requiere decisión de Oriol |
 | 17 | Página "Para partidos e institucións": resumen de 1 página + opciones | Campaña | 4 | 4 | 16 | hecha 2026-10-23 (`/partidos/`) | Tono neutral |
 | 18 | Hoja de datos descargable (PDF 1 página) para imprimir | Campaña | 3 | 4 | 12 | pendiente | |
