@@ -2,7 +2,7 @@
 titulo: "Os contraargumentos, respondidos con honestidade"
 entradilla: "Antes de propoñer nada, hai que escoitar as obxeccións máis serias. Aquí van, na súa versión máis forte, con resposta honesta e sen agochar o que non sabemos."
 data: 2026-09-27
-actualizado: 2026-11-08
+actualizado: 2026-11-30
 par: debate
 orde: 5
 seccion: debate
@@ -64,6 +64,8 @@ Defender que Galicia adopte a hora de Greenwich obriga a escoitar, sen atallos, 
 **Que respondemos.** Admitímolo sen paliativos: a opinión pública actual está en contra. Pero preferir tardes longas non é o mesmo que dicir que ese horario é o máis saudable. A Sociedade Española de Sono, [recollida por Salud a Diario](https://www.saludadiario.es/profesionales/la-sociedad-espanola-de-sueno-aconseja-suprimir-los-cambios-horarios/), pide manter "de forma permanente o horario de inverno (GMT+1)", advertindo que con verán fixo "o amencer non se produciría antes das 9:30 horas durante o inverno" nalgunhas cidades. A AASM vai máis alá: pide "abolir" os cambios estacionais "a favor dun horario estándar fixo, nacional, de todo o ano" (é dicir, sen adianto de verán), porque o horario de verán "está menos aliñado coa bioloxía circadiana humana". Pódese preferir a sensación da tarde longa e, sen sabelo, escoller o horario peor aliñado co propio reloxo biolóxico.
 
 **Que non sabemos.** Se esa preferencia mudaría con máis información sobre o desfase solar, ou se é estable teña a información que teña. O CIS mide o que a xente quere, non por que o quere.
+
+**Velo co teu horario.** Ningún reloxo dá máis luz: só a move da mañá á tarde. Na ferramenta [Mañá ou tarde?](/ferramentas/luz/) escolles cidade, hora de saída e hora de remate, e ves cantos días sairías antes do amencer e cantos terías sol ao rematar con cada horario, verán todo o ano incluído.
 
 ## "Xa levamos 80 anos adaptados e os científicos non se poñen de acordo"
 

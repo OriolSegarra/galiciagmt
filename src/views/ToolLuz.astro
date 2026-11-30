@@ -1,0 +1,351 @@
+---
+/*
+  Ferramenta: «Mañá ou tarde? Que reloxo che dá máis luz».
+  Render en build do estado por defecto (Santiago, 8:00, 19:00); o script só recalcula ao cambiar as entradas.
+  Cálculo: src/lib/luz.ts sobre src/lib/sol.ts (NOAA).
+*/
+import Base from '../layouts/Base.astro';
+import Fontes from '../components/Fontes.astro';
+import Cta from '../components/Cta.astro';
+import { webAppSchema } from '../lib/schema';
+import { articleUrl, r, type Lang } from '../i18n/ui';
+import { WIKIDATA_SRC, cidades, slugCidade } from '../data/cidades';
+import { ANO_LUZ, calcularLuz, horas, htmlGrafico, htmlTaboa, textoResumo, TEXTOS_LUZ } from '../lib/luz';
+import { hhmm } from '../lib/sol';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const gl = lang === 'gl';
+
+const c = {
+  gl: {
+    kicker: 'Ferramenta',
+    title: 'Horario de verán ou de inverno? Que reloxo che dá máis luz',
+    h1: 'Mañá ou tarde? Que reloxo che dá máis luz',
+    lede: `Ningún reloxo dá máis luz: só a move da mañá á tarde. Escolle cidade, a hora á que saes da casa e a hora á que rematas, e mira cantos días de ${ANO_LUZ} sairías antes do amencer e cantos terías sol ao rematar.`,
+    cidade: 'Cidade',
+    saida: 'Saes da casa ás',
+    fin: 'Rematas ás',
+    finNota: 'traballo ou clase',
+    grafH: `O teu ano, día a día (${ANO_LUZ})`,
+    lenda: ['Saes antes do amencer', 'Hai sol ao rematar', 'Cambio de hora'],
+    grafCap: `Cada franxa é un ano de xaneiro a decembro. Arriba, en negro, os días nos que saes da casa antes de que saia o sol; abaixo, en azul, os días nos que ao rematar aínda non se puxo.`,
+    taboaH: 'As cifras',
+    taboaNota: `Días de ${ANO_LUZ} (365). Amencer e solpor en hora oficial. Cálculo propio co `,
+    taboaNotaL: 'método da NOAA',
+    noscript: 'Sen JavaScript vese só o exemplo de Santiago, saíndo ás 8:00 e rematando ás 19:00.',
+    contextoH: 'Ningún reloxo dá máis luz',
+    contexto1:
+      'O sol sae e ponse cando lle toca, fagas o que fagas co reloxo. Cambiar de hora só move a luz entre a mañá e a tarde: o que gañas ao saír da casa pérdelo ao rematar, e ao revés.',
+    contexto2a: 'A preferencia maioritaria vai cara ás tardes longas: segundo o barómetro do CIS de abril de 2026, recollido por ',
+    contexto2b:
+      ', o 66,4 % prefire o horario de verán e o 22 % o de inverno. Esta ferramenta non decide cal é mellor; ensina o intercambio co teu horario.',
+    contra: 'Os contraargumentos, respondidos con honestidade',
+    contraSlug: 'os-contraargumentos',
+    amencer: 'A que hora amence en cada cidade',
+    concello: 'A que hora amence no teu concello',
+    methodH: 'Método',
+    method: `Cálculo propio para os 365 días de ${ANO_LUZ} coas ecuacións de posición solar da NOAA e as coordenadas de cada cidade en Wikidata. Contamos só o amencer e o solpor (centro do sol a 90,833° do cénit, que inclúe a refracción e o tamaño do disco); non contamos o crepúsculo, a claridade que xa hai un pouco antes do amencer e un pouco despois do solpor. «Antes do amencer» quere dicir que á hora de saír o sol aínda non saíu; «sol ao rematar», que á hora de rematar aínda non se puxo. Hora actual: UTC+1 no inverno e UTC+2 no verán, do último domingo de marzo ao último de outubro (Real Decreto 236/2002). Hora de Portugal: UTC+0 e UTC+1 coas mesmas datas. Inverno todo o ano: UTC+1 sen cambios. Verán todo o ano: UTC+2 sen cambios, que é o anterior máis 60 minutos. Contamos todos os días, tamén fins de semana e festivos. As horas da táboa redondéanse ao minuto, polo que un solpor ás 18:00 pode caer uns segundos despois das 18:00 e contar como día con sol.`,
+    shareH: 'Comparte o teu caso',
+    share: 'A dirección garda a cidade e as dúas horas: copia o enderezo do navegador para citalo. Exemplos:',
+    ex: [
+      ['Vigo, saíndo ás 7:30 e rematando ás 15:00', '?c=vigo&s=7:30&f=15:00'],
+      ['Lugo, saíndo ás 8:30 e rematando ás 14:00', '?c=lugo&s=8:30&f=14:00'],
+      ['Barcelona, saíndo ás 8:00 e rematando ás 18:00', '?c=barcelona&s=8:00&f=18:00'],
+    ],
+  },
+  es: {
+    kicker: 'Herramienta',
+    title: '¿Horario de verano o de invierno? Qué reloj te da más luz',
+    h1: '¿Mañana o tarde? Qué reloj te da más luz',
+    lede: `Ningún reloj da más luz: solo la mueve de la mañana a la tarde. Elige ciudad, la hora a la que sales de casa y la hora a la que terminas, y mira cuántos días de ${ANO_LUZ} saldrías antes del amanecer y cuántos tendrías sol al terminar.`,
+    cidade: 'Ciudad',
+    saida: 'Sales de casa a las',
+    fin: 'Terminas a las',
+    finNota: 'trabajo o clase',
+    grafH: `Tu año, día a día (${ANO_LUZ})`,
+    lenda: ['Sales antes del amanecer', 'Hay sol al terminar', 'Cambio de hora'],
+    grafCap: `Cada franja es un año de enero a diciembre. Arriba, en negro, los días en que sales de casa antes de que salga el sol; abajo, en azul, los días en que al terminar aún no se ha puesto.`,
+    taboaH: 'Las cifras',
+    taboaNota: `Días de ${ANO_LUZ} (365). Amanecer y puesta en hora oficial. Cálculo propio con el `,
+    taboaNotaL: 'método de la NOAA',
+    noscript: 'Sin JavaScript solo se ve el ejemplo de Santiago, saliendo a las 8:00 y terminando a las 19:00.',
+    contextoH: 'Ningún reloj da más luz',
+    contexto1:
+      'El sol sale y se pone cuando le toca, hagas lo que hagas con el reloj. Cambiar de hora solo mueve la luz entre la mañana y la tarde: lo que ganas al salir de casa lo pierdes al terminar, y al revés.',
+    contexto2a: 'La preferencia mayoritaria va hacia las tardes largas: según el barómetro del CIS de abril de 2026, recogido por ',
+    contexto2b:
+      ', el 66,4 % prefiere el horario de verano y el 22 % el de invierno. Esta herramienta no decide cuál es mejor; enseña el intercambio con tu horario.',
+    contra: 'Los contraargumentos, respondidos con honestidad',
+    contraSlug: 'los-contraargumentos',
+    amencer: 'A qué hora amanece en cada ciudad',
+    concello: 'A qué hora amanece en tu concello',
+    methodH: 'Método',
+    method: `Cálculo propio para los 365 días de ${ANO_LUZ} con las ecuaciones de posición solar de la NOAA y las coordenadas de cada ciudad en Wikidata. Contamos solo el amanecer y la puesta de sol (centro del sol a 90,833° del cénit, que incluye la refracción y el tamaño del disco); no contamos el crepúsculo, la claridad que ya hay un poco antes del amanecer y un poco después de la puesta. «Antes del amanecer» quiere decir que a la hora de salir el sol aún no ha salido; «sol al terminar», que a la hora de terminar aún no se ha puesto. Hora actual: UTC+1 en invierno y UTC+2 en verano, del último domingo de marzo al último de octubre (Real Decreto 236/2002). Hora de Portugal: UTC+0 y UTC+1 con las mismas fechas. Invierno todo el año: UTC+1 sin cambios. Verano todo el año: UTC+2 sin cambios, que es lo anterior más 60 minutos. Contamos todos los días, también fines de semana y festivos. Las horas de la tabla se redondean al minuto, así que una puesta a las 18:00 puede caer unos segundos después de las 18:00 y contar como día con sol.`,
+    shareH: 'Comparte tu caso',
+    share: 'La dirección guarda la ciudad y las dos horas: copia la dirección del navegador para citarlo. Ejemplos:',
+    ex: [
+      ['Vigo, saliendo a las 7:30 y terminando a las 15:00', '?c=vigo&s=7:30&f=15:00'],
+      ['Lugo, saliendo a las 8:30 y terminando a las 14:00', '?c=lugo&s=8:30&f=14:00'],
+      ['Barcelona, saliendo a las 8:00 y terminando a las 18:00', '?c=barcelona&s=8:00&f=18:00'],
+    ],
+  },
+}[lang];
+
+const SAIDAS = horas(360, 600, 15);
+const FINS = horas(780, 1260, 30);
+const DEF = { cidade: cidades.find((x) => x.gl === 'Santiago')!, s: 480, f: 1140 };
+const nomeDef = gl ? DEF.cidade.gl : DEF.cidade.es;
+const res = calcularLuz(DEF.cidade.lat, DEF.cidade.lon, DEF.s, DEF.f);
+
+const cfg = { lang, def: slugCidade(DEF.cidade, lang) };
+const debate = 'https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html';
+const diasMes = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+const fontes = [
+  {
+    titulo: 'NOAA — General Solar Position Calculations',
+    url: 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF',
+    dato: gl ? 'Ecuacións de amencer e solpor (cénit 90,833°)' : 'Ecuaciones de amanecer y puesta de sol (cénit 90,833°)',
+  },
+  {
+    titulo: 'Wikidata — coordenadas (P625)',
+    url: WIKIDATA_SRC,
+    dato: gl ? 'Lonxitude e latitude de cada cidade (CC0)' : 'Longitud y latitud de cada ciudad (CC0)',
+  },
+  {
+    titulo: gl ? 'BOE — Real Decreto 236/2002, hora de verán' : 'BOE — Real Decreto 236/2002, hora de verano',
+    url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221',
+    dato: gl ? 'Verán: do último domingo de marzo ao último de outubro' : 'Verano: del último domingo de marzo al último de octubre',
+  },
+  {
+    titulo: gl ? 'El Debate — barómetro do CIS, abril de 2026' : 'El Debate — barómetro del CIS, abril de 2026',
+    url: debate,
+    dato: gl ? 'O 66,4 % prefire o horario de verán e o 22 % o de inverno' : 'El 66,4 % prefiere el horario de verano y el 22 % el de invierno',
+  },
+];
+---
+
+<Base
+  schema={webAppSchema({ lang, path: r(lang, 'luz'), name: c.h1, description: c.lede })}
+  lang={lang}
+  title={c.title}
+  description={c.lede}
+  alt={r(gl ? 'es' : 'gl', 'luz')}
+>
+  <div class="wrap page">
+    <header class="head">
+      <p class="kicker"><a href={r(lang, 'ferramentas')}>{c.kicker}</a></p>
+      <h1>{c.h1}</h1>
+      <p class="lede">{c.lede}</p>
+    </header>
+
+    <section class="luz" data-cfg={JSON.stringify(cfg)} aria-labelledby="luz-graf-h">
+      <div class="ctrl" role="group" aria-label={c.h1}>
+        <div>
+          <label class="kicker" for="luz-c">{c.cidade}</label>
+          <select id="luz-c">
+            {cidades.map((x) => (
+              <option value={slugCidade(x, lang)} selected={x === DEF.cidade}>{gl ? x.gl : x.es}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label class="kicker" for="luz-s">{c.saida}</label>
+          <select id="luz-s">
+            {SAIDAS.map((m) => <option value={m} selected={m === DEF.s}>{hhmm(m)}</option>)}
+          </select>
+        </div>
+        <div>
+          <label class="kicker" for="luz-f">{c.fin} <span class="nota">({c.finNota})</span></label>
+          <select id="luz-f">
+            {FINS.map((m) => <option value={m} selected={m === DEF.f}>{hhmm(m)}</option>)}
+          </select>
+        </div>
+      </div>
+
+      <p class="resumo" data-resumo aria-live="polite">{textoResumo(lang, nomeDef, res, DEF.s, DEF.f)}</p>
+      <noscript><p class="nota">{c.noscript}</p></noscript>
+
+      <figure class="graf">
+        <h2 id="luz-graf-h" class="gh">{c.grafH}</h2>
+        <ul class="lenda">
+          <li><span class="sw e"></span>{c.lenda[0]}</li>
+          <li><span class="sw l"></span>{c.lenda[1]}</li>
+          <li><span class="sw s"></span>{c.lenda[2]}</li>
+        </ul>
+        <div data-graf set:html={htmlGrafico(lang, nomeDef, res, DEF.s, DEF.f)} />
+        <div class="meses" aria-hidden="true" style={`grid-template-columns:${diasMes.map((d) => d + 'fr').join(' ')}`}>
+          {TEXTOS_LUZ[lang].meses.map((m) => <span>{m.charAt(0).toUpperCase()}</span>)}
+        </div>
+        <figcaption>{c.grafCap}</figcaption>
+      </figure>
+
+      <h2 class="gh">{c.taboaH}</h2>
+      <table data-taboa set:html={htmlTaboa(lang, res, DEF.s, DEF.f)} />
+      <p class="tnota">{c.taboaNota}<a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">{c.taboaNotaL}</a>.</p>
+    </section>
+
+    <section class="contexto">
+      <h2>{c.contextoH}</h2>
+      <p>{c.contexto1}</p>
+      <p>{c.contexto2a}<a href={debate} rel="noopener">El Debate</a>{c.contexto2b}</p>
+      <ul class="links">
+        <li><a href={articleUrl(lang, c.contraSlug)}>{c.contra} →</a></li>
+        <li><a href={r(lang, 'amencer')}>{c.amencer} →</a></li>
+        <li><a href={r(lang, 'concello')}>{c.concello} →</a></li>
+      </ul>
+    </section>
+
+    <div class="notes">
+      <section>
+        <h2 class="kicker">{c.methodH}</h2>
+        <p>{c.method}</p>
+      </section>
+      <section>
+        <h2 class="kicker">{c.shareH}</h2>
+        <p>{c.share}</p>
+        <ul>{c.ex.map(([t, q]) => <li><a href={q}>{t}</a></li>)}</ul>
+      </section>
+    </div>
+
+    <Fontes lang={lang} fontes={fontes} />
+  </div>
+  <Cta lang={lang} />
+</Base>
+
+<script>
+  import { cidades, slugCidade } from '../data/cidades';
+  import { calcularLuz, htmlGrafico, htmlTaboa, lerHora, textoResumo } from '../lib/luz';
+  import { hhmm } from '../lib/sol';
+
+  const root = document.querySelector<HTMLElement>('.luz')!;
+  const cfg = JSON.parse(root.dataset.cfg!) as { lang: 'gl' | 'es'; def: string };
+  const L = cfg.lang;
+  const selC = root.querySelector<HTMLSelectElement>('#luz-c')!;
+  const selS = root.querySelector<HTMLSelectElement>('#luz-s')!;
+  const selF = root.querySelector<HTMLSelectElement>('#luz-f')!;
+  const graf = root.querySelector<HTMLElement>('[data-graf]')!;
+  const taboa = root.querySelector<HTMLElement>('[data-taboa]')!;
+  const resumo = root.querySelector<HTMLElement>('[data-resumo]')!;
+
+  const busca = (slug: string) => cidades.find((x) => slugCidade(x, 'gl') === slug || slugCidade(x, 'es') === slug);
+  const ponValor = (sel: HTMLSelectElement, v: number | null) => {
+    if (v !== null && [...sel.options].some((o) => Number(o.value) === v)) sel.value = String(v);
+  };
+
+  function render(gardar: boolean) {
+    const cid = busca(selC.value) ?? busca(cfg.def)!;
+    const s = Number(selS.value);
+    const f = Number(selF.value);
+    const nome = L === 'gl' ? cid.gl : cid.es;
+    const res = calcularLuz(cid.lat, cid.lon, s, f);
+    graf.innerHTML = htmlGrafico(L, nome, res, s, f);
+    taboa.innerHTML = htmlTaboa(L, res, s, f);
+    resumo.textContent = textoResumo(L, nome, res, s, f);
+    if (gardar) {
+      // Sen codificar os dous puntos, para que a dirección se lea ben ao citala (?c=vigo&s=8:00&f=18:00).
+      history.replaceState(null, '', `${location.pathname}?c=${slugCidade(cid, L)}&s=${hhmm(s)}&f=${hhmm(f)}${location.hash}`);
+    }
+  }
+
+  const q = new URLSearchParams(location.search);
+  const qc = busca((q.get('c') ?? '').toLowerCase());
+  if (qc) selC.value = slugCidade(qc, L);
+  ponValor(selS, lerHora(q.get('s')));
+  ponValor(selF, lerHora(q.get('f')));
+  if (q.has('c') || q.has('s') || q.has('f')) render(false);
+  for (const sel of [selC, selS, selF]) sel.addEventListener('change', () => render(true));
+</script>
+
+<style>
+  .page { padding-top: 3rem; }
+  .head { max-width: 52rem; margin-bottom: 2.2rem; }
+  .kicker a { color: inherit; text-decoration: none; }
+  h1 {
+    margin: 0.8rem 0 1rem;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    font-weight: 800;
+  }
+  .lede { font-size: 1.2rem; color: var(--ink-2); max-width: 52ch; margin: 0; }
+
+  .luz { max-width: 52rem; }
+  .ctrl {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    border-top: 1px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+    padding-block: 0.9rem;
+    margin: 0;
+  }
+  .ctrl div { display: flex; flex-direction: column; gap: 0.3rem; }
+  .ctrl .nota { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  select {
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    padding: 0.45rem 0.6rem;
+    min-height: 2.75rem;
+    width: 100%;
+  }
+  select:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .nota { color: var(--ink-2); font-size: 0.9rem; }
+
+  .resumo { font-size: 1.1rem; margin: 1.4rem 0 0; max-width: 62ch; }
+
+  .graf { margin: 2rem 0 0; }
+  .gh { font-size: clamp(1.3rem, 3.5vw, 1.8rem); letter-spacing: -0.03em; margin: 2rem 0 0.6rem; }
+  .graf .gh { margin-top: 0; }
+  .lenda { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.88rem; color: var(--ink-2); }
+  .lenda li { display: flex; align-items: center; gap: 0.4rem; }
+  .sw { display: inline-block; width: 1.1rem; height: 0.6rem; }
+  .sw.e { background: var(--ink); }
+  .sw.l { background: var(--blue); }
+  .sw.s { width: 3px; height: 0.9rem; background: var(--sun); }
+  .graf :global(.fx) { border-top: 1px solid var(--rule); padding-block: 0.6rem 0.7rem; }
+  .graf :global(.fxh) { margin: 0 0 0.4rem; font-size: 0.95rem; }
+  .graf :global(.fxh span) { color: var(--muted); font-size: 0.85rem; }
+  .graf :global(svg) { width: 100%; height: 30px; }
+  .graf :global(.fxn) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1rem; margin: 0.35rem 0 0; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .graf :global(.fxn .l) { color: var(--blue); }
+  .meses { display: grid; border-top: 1px solid var(--ink); padding-top: 0.25rem; font-size: 0.75rem; color: var(--muted); }
+  .meses span { text-align: center; }
+  figcaption { font-size: 0.88rem; color: var(--ink-2); margin-top: 0.8rem; max-width: 62ch; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; table-layout: fixed; }
+  table :global(th), table :global(td) { text-align: left; padding: 0.45rem 0.4rem 0.45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; overflow-wrap: anywhere; }
+  table :global(thead th) { font-weight: 600; font-size: 0.75rem; color: var(--ink-2); vertical-align: bottom; border-bottom-color: var(--ink); }
+  table :global(thead th:first-child) { width: 30%; }
+  table :global(tbody th) { font-weight: 600; }
+  table :global(.n) { font-size: 1.15rem; font-weight: 700; }
+  table :global(.sub) { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+  .tnota { font-size: 0.85rem; color: var(--ink-2); margin: 0.6rem 0 0; }
+
+  .contexto { max-width: 52rem; margin-top: 3rem; border-top: 1px solid var(--ink); padding-top: 1.2rem; }
+  .contexto h2 { font-size: clamp(1.3rem, 3.5vw, 1.8rem); letter-spacing: -0.03em; margin: 0 0 0.8rem; }
+  .contexto p { margin: 0 0 0.9rem; max-width: 62ch; }
+  .links { list-style: none; padding: 0; margin: 0; font-weight: 600; }
+  .links li + li { margin-top: 0.4rem; }
+
+  .notes { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; font-size: 0.95rem; color: var(--ink-2); }
+  .notes h2 { margin: 0 0 0.6rem; }
+  .notes ul { padding-left: 1.1rem; margin: 0; }
+  .notes li + li { margin-top: 0.4rem; }
+  .notes p { margin: 0 0 0.8rem; }
+
+  @media (min-width: 640px) {
+    .ctrl { grid-template-columns: 2fr 1fr 1fr; gap: 1.2rem; }
+  }
+  @media (max-width: 760px) {
+    .notes { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+</style>
