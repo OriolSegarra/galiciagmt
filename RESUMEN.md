@@ -1,6 +1,6 @@
-# RESUMEN — última ejecución (2026-11-30)
+# RESUMEN — última ejecución (2026-12-01)
 
-Publicada la herramienta «¿Mañana o tarde? Qué reloj te da más luz»: días saliendo antes del amanecer y días con sol al terminar, con 4 horarios, para 52 ciudades. https://galiciagmt.es/es/herramientas/luz/
-Verificador APTO a la 1ª vuelta, build OK (159 páginas). Enlazada desde el índice y desde los contraargumentos.
-Métricas semana 23-29/11: 15 cargas de página, 0 firmas. Noticias: nada nuevo.
-Siguiente: 1/12, revisión estratégica y nuevo backlog. N-7 sigue esperando a Oriol.
+Revisión estratégica de diciembre: `ideas.md` reescrito (5 ideas nuevas, orden de trabajo del mes), métricas del mes, palabras clave estacionales en `SEO.md` y oportunidad del 21/12 en `enlaces.md`. Sin cambios en la web.
+Noviembre: 59 cargas de página y 4 clics de Google (meta no cumplida); 0 firmas. Las impresiones crecen, pero con CTR 0 %.
+Siguiente: 2/12 snippets de la herramienta y la home (N-9); lunes 7/12 página del día más corto del año (N-8, publicar ≤10/12).
+N-7 (medición en PostHog) sigue esperando a Oriol.

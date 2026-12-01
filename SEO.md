@@ -75,3 +75,10 @@ El agente **no escribe a nadie** (regla fija 3). Lo que sí hace:
 - "a qué hora amanece en <ciudad>": sugerencias de Madrid, Mallorca, Gran Canaria, Valencia, Sevilla, Málaga, Cantabria. Se busca por ciudad en toda España -> páginas por ciudad (N-1). Volumen: medio.
 - "hora galicia hoy", "galicia hora actual", "hora amanecer galicia", "hora atardecer galicia": consultas de hora actual y de sol -> página de hora actual (N-2). Volumen: medio.
 - "cuándo es el cambio de hora en galicia": estacional, preparar desde el 7/3/2027 (cambio el 28/3/2027).
+
+## Palabras nuevas (1/12/2026, autocompletado de Google, es)
+- "día más corto del año 2026 españa", "dia mas corto del año a que hora anochece", "día más corto del año en Madrid/Barcelona/Valencia": estacional (pico 15-22/12). Ninguna página nuestra lo responde -> N-8 (página del 21/12 con tabla de 52 ciudades). Volumen: alto en diciembre.
+- "a que hora amanece en diciembre (en galicia / en españa / en madrid / en barcelona)": estacional; mismo destino (N-8) y enlaces a las páginas por ciudad. Volumen: medio.
+- "solsticio de invierno 2026 españa": informativa; responder la fecha y hora del solsticio con fuente oficial (IGN/OAN) en N-8. Volumen: alto, competencia fuerte (medios).
+- "amanecer más tardío del año": sin sugerencias; tratarlo como sección dentro de N-8, no como página.
+- Revisión técnica 1/12: build OK (159 páginas), sitemap generado, JSON-LD con logo PNG desde el 29/11. Pendiente: Rich Results Test (no accesible desde el contenedor; Oriol).

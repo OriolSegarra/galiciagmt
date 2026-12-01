@@ -1,59 +1,65 @@
 # ideas.md — Backlog
 
 Puntuación: **Impacto** (1-5) × **Facilidad** (1-5, 5 = muy fácil) = **Prioridad**. Se trabaja de mayor a menor salvo el ritmo de AGENTE_NOCHE.md (lunes = herramienta o pieza grande; día 1 = revisión estratégica).
-Estados: `pendiente` · `en curso` · `hecha AAAA-MM-DD` · `descartada (motivo)`.
+Estados: `pendiente` · `en curso` · `bloqueada` · `programada AAAA-MM-DD` · `hecha AAAA-MM-DD` · `descartada (motivo)`.
 
-Última revisión: 2026-11-01 (revisión estratégica mensual). Orden de trabajo noviembre: SEO-4 (Ler tamén + enlace a Asínao) -> lunes 2/11 SEO-3 fase 1 (páginas por ciudad) -> SEO-2 resto -> N-1 -> N-2 -> #3 kit de prensa. Calendario estacional: nada hasta marzo 2026-27 (cambio de hora 28/3/2027; preparar desde el 7/3).
+Última revisión: **2026-12-01** (revisión estratégica mensual). Diagnóstico: hay contenido de sobra (159 páginas, 6 herramientas); lo que falta es que Google haga clic, que la gente lo comparta y poder medirlo. Diciembre: menos piezas nuevas, más CTR, temporada del solsticio y auditoría de credibilidad del texto antiguo.
 
-| # | Idea | Tipo | Imp. | Fac. | Prio. | Estado | Notas |
+**Orden de trabajo de diciembre**: 2/12 N-9 (snippets de la herramienta y la home) → 3/12 N-11 auditoría (quien-puede-cambiar) → 4-5/12 SEO-2 (como-funciona-el-reloj) → **lunes 7/12 N-8 (día más corto del año, publicar como tarde el 10/12)** → N-11 auditorías → N-13 moción descargable → lunes 14/12 #13 OG por artículo o #5 test → del 18 al 22/12 solo correcciones en N-8 → N-10 si sale el estudio de la Comisión. Calendario: cambio de hora 28/3/2027, preparar desde el 7/3 (N-12).
+
+## Pendientes (ordenadas por prioridad)
+
+| # | Idea | Tipo | Imp. | Fac. | Prio. | Estado | Notas / por qué esta puntuación |
 |---|---|---|---|---|---|---|---|
-| N-1 | **Páginas "A qué hora amanece en <ciudad>"** para las 52 ciudades (no solo gallegas): autocompletado de Google muestra que se busca por ciudad (Madrid, Mallorca, Valencia, Sevilla, Málaga); cada una con hora CET/Portugal y comparativa con Galicia | Herramienta/SEO | 5 | 3 | 15 | hecha 2026-11-03 (fase 1: 52 ciudades; enlazadas desde la home 2026-11-05) | Fusiona SEO-3 y la ampliación a toda España; texto único por ciudad; es la mejor palanca de tráfico orgánico |
-| N-2 | **Página "Qué hora es en Galicia y en Portugal ahora"**: reloj en directo gl/es con diferencia y amanecer de hoy; responde "hora galicia", "hora amanecer galicia" | Herramienta/SEO | 4 | 4 | 16 | hecha 2026-11-06 (`/ferramentas/hora/`; enlazada desde la home 2026-11-15) | Autocompletado: "hora galicia hoy", "hora amanecer galicia", "hora atardecer galicia" |
-| N-3 | **Textos de difusión para Oriol** (hilo, post, nota para prensa local, CC BY-SA) con las imágenes PNG ya generadas | Campaña | 4 | 5 | 20 | hecha 2026-11-12 (`enlaces.md`, gl/es) | El tráfico es ~3 visitantes/día y casi todo directo: sin difusión humana no crece. El agente NO contacta con nadie; solo deja el material listo en `enlaces.md` |
-| FIX-2 | **Margen «±1-2 min» sin fuente y atribuido a la NOAA** en cambio-de-hora-octubre-2026 (gl/es :54), partidos (gl/es :79), Prensa.astro figsP, ToolAmencer (método y notaB), CidadeAmencer (fuente y método). Reformular como «cálculo propio con las ecuaciones de la NOAA; contrastado con timeanddate: Santiago 21/12 exacto, Lisboa a 1 min» | Web | 5 | 5 | 25 | hecha 2026-11-25 | Detectado por el verificador el 23/11. Incluye también ToolHora («±1 minuto») y ToolMapa (contraste generalizado). Corregir con `actualizado:` en los artículos |
-| N-4 | Arreglo JSON-LD: logo `Organization` en PNG >=112 px y validar con Rich Results Test | Web/SEO | 2 | 5 | 10 | hecha 2026-11-29 (`/logo.png` 512 px en Organization y publisher; falta pasar el Rich Results Test, no accesible desde el contenedor) | Pendiente del aviso del 24/10 |
-| N-7 | **Arreglar la medición de PostHog**: `persistence: 'memory'` cuenta cada carga de página como visitante nuevo (93 IDs, todos con 1 página vista). Oriol activa *Cookieless tracking* en PostHog (Settings > Web analytics) y el agente cambia `Analytics.astro` a `cookieless_mode: 'always'` | Web | 5 | 5 | 25 | pendiente (bloqueada: necesita a Oriol) | Sin esto, visitantes, rebote y «nadie pasa de la home» son falsos. No cambiar el código antes de activar el ajuste (se perderían los eventos) |
-| N-5 | Comprobar el evento de firmas: `sinatura_enviada` no existe en PostHog y Tally tiene 1 envío; verificar que el evento se dispara al enviar | Web | 4 | 4 | 16 | revisada 2026-11-17 (sin fallo: el único envío de Tally es una prueba anterior a PostHog; comprobar con la 1ª firma real tras N-7) | Sin esto no sabremos si hay firmas |
-| N-6 | **Poner al día las piezas del 25/10/2026**: guía de prensa («Qué pasa el 25 de octubre») y artículo «O 25 de outubro atrasamos o reloxo» quedaron en pasado; actualizar a 2027 (28/3 y 31/10, DOUE 18/3/2026) con `actualizado:` | Web/SEO | 4 | 4 | 16 | hecha 2026-11-14 | FAQ ya actualizada 2026-11-13; fuente en `fontes/noticias-2026-11-13.md`. No afirmar orden española 2027+ |
-| SEO-1 | **Datos estructurados JSON-LD**: `Article` en artículos (fecha, autor = Galicia GMT, actualizado), `FAQPage` en la FAQ, `WebApplication` en herramientas, `Organization` en la home | Web/SEO | 5 | 4 | 20 | hecha 2026-10-24 | Añadido por Oriol 23/10 (SEO). Validar con el Rich Results Test de Google si es accesible; sin dependencias |
-| FIX-1 | **Corregir contenido publicado señalado por el verificador (25/10)**: cita 84 % (usar COM(2018) 639), 2019/CIS con enlace y en `fontes`, "32 días >10:00" contra `sol.ts`, tabla Lisboa con fuente, elipsis cita Canarias 1922 | Web | 5 | 4 | 20 | hecha 2026-10-29 | gl y es; `actualizado:` |
-| SEO-2 | **Revisar títulos y entradillas** de todas las páginas existentes contra las palabras clave de `SEO.md` (título con la keyword, respuesta en el primer párrafo) | Web/SEO | 5 | 4 | 20 | en curso (1ª tanda 2026-10-26; portugal-e-canarias 2026-10-30 y 2026-11-17 con sección «¿Portugal cambia la hora como España?»; herramienta amanecer 2026-11-18 con tabla «¿A qué hora amanece en Galicia?»; galicia-al-oeste 2026-11-19 con respuesta corta y tabla reloj-sol; 1940 2026-11-20 con respuesta corta, versiones sobre el motivo y tablas; amaneceres-tardios 2026-11-21 con «jet lag social», respuesta corta y tabla de días con amanecer >8:30; páginas por ciudad 2026-11-22 con «amanece y anochece» y tabla mes a mes; el-colegio-a-oscuras 2026-11-26 con «a qué hora amanece en Galicia en enero» y tabla por ciudad; portugal-y-canarias 2026-11-28 publicado (título con «España», tabla del oeste peninsular y correcciones de texto antiguo); siguiente: como-funciona-el-reloj) | Hacer en tandas de 3-4 páginas por noche, marcando `actualizado:` |
-| SEO-3 | **Páginas por ciudad**: "A que hora amence en Vigo / Santiago / A Coruña / Lugo / Ourense / Pontevedra / Ferrol" (gl/es), con datos de `sol.ts` y enlace a la herramienta con la ciudad preseleccionada | Herramienta/SEO | 5 | 3 | 15 | pendiente | Generar en build desde `cidades.ts`; texto único por ciudad, nada de plantilla vacía |
-| SEO-4 | **Enlaces internos**: auditar que cada página reciba ≥1 enlace y enlace ≥2; añadir bloque "Ler tamén" al final de los artículos | Web/SEO | 4 | 4 | 16 | hecha 2026-11-04 (Ler tamén; falta enlazar páginas por ciudad) | |
-| 21 | **Mapa de España** coloreado por días al año con amanecer después de las 8:30 (actual vs Portugal vs sin verano) | Herramienta | 5 | 3 | 15 | hecha 2026-10-05 (`/ferramentas/mapa/`) | Reutilizar `sol.ts` + `cidades.ts`; SVG propio, sin librerías pesadas. Muy compartible |
-| 22 | **Tu año de amaneceres**: gráfico anual por ciudad con bandas horarias (5-6, 6-7… 9-10) por escenario, como el prototipo de Oriol | Herramienta | 4 | 4 | 16 | hecha 2026-10-12 (`/ferramentas/ano/`) | Integrar en la herramienta de amaneceres como segunda vista |
-| 23 | Imágenes para compartir (PNG) de la herramienta de amaneceres: "Vigo vs Girona el 21/12" | Campaña | 4 | 3 | 12 | hecha 2026-10-21 (botón en `/ferramentas/amencer/`) | Canvas en cliente, PNG 1200x630 |
-| 1 | **¿A qué hora amanecería en tu concello?** (tras N-1; 313 concellos solo si hay coordenadas fiables) Buscador de los 313 concellos: amanecer/atardecer hoy con CET y con GMT, en invierno y verano | Herramienta | 5 | 3 | 15 | hecha 2026-11-25 | Publicada en `/ferramentas/concello/` y `/es/herramientas/concello/` (82308e2). Mejora posible: enlazar timeanddate inline en el método |
-| 2 | **Moción modelo para concellos** (gl/es, descargable .docx/.pdf) | Campaña | 5 | 4 | 20 | hecha 2026-09-30 (falta descarga .docx/.pdf) | Solo texto y argumentos con fuente; nunca enviarla a nadie. Página `/mocion` |
-| 24 | Enlazar `/mocion/` desde Asínao, home y pie; añadir versión descargable (.pdf/.docx) | Web | 4 | 5 | 20 | hecha 2026-10-06 (enlaces; falta descarga) | Cierra la idea #2. Una noche corta; combinar con otra mejora pequeña |
-| 25 | Revisar enlaces internos y de menú: que ninguna página nueva (moción, herramientas) quede huérfana | Web | 3 | 5 | 15 | hecha 2026-10-06 | Auditoría rápida de `ui.ts` |
-| 26 | Artículo/guía para el 25/10: "Qué hora es en Galicia cuando amanece: guía del cambio de hora para prensa" con enlaces a la herramienta preconfigurada | Artículo | 4 | 4 | 16 | hecha 2026-10-20 | Publicar ~20-24/10; reutilizar el artículo del cambio de hora; incluir contraargumentos |
-| 27 | Enlaces con estado preconfigurado a la herramienta (ciudad/fecha/escenario por URL) | Herramienta | 4 | 4 | 16 | hecha 2026-10-07 | Permite citar "Vigo el 21/12" desde artículos y redes; base de #23 |
-| 28 | Dossier de contraargumentos para Xunta/Parlamento: opciones, costes y calendario de trámite (sin atribuir posturas a nadie) | Campaña | 4 | 3 | 12 | pendiente | Complementa #17 |
-| 29 | **Serie ritmo circadiano y mitad oeste** (petición de Oriol 1/10): cronotipo y adolescentes, luz de la mañana, enfoque en toda la mitad oeste peninsular en el resto de piezas | Artículo | 5 | 4 | 20 | en curso (1ª pieza hecha 2026-10-02) | Primera: reloj del cuerpo. Siguientes: horarios escolares (#8), economía/productividad con fuentes españolas |
-| 30 | **Ilustrar todos los artículos** (petición de Oriol 2/10): al menos una figura SVG propia por artículo (portugal-e-canarias, cambio de hora, contraargumentos, 1940, marco legal, amaneceres tardíos) con `scripts/figuras.ts` | Web | 4 | 4 | 16 | en curso (figuras: gradiente y anual 2026-10-03; tres horarios 2026-10-04; colegio 2026-10-08; Lisboa-Santiago 2026-10-11) | Cada figura con fuente en el pie; gl y es |
-| 3 | **Kit de prensa**: 10 datos clave con fuente, gráficos descargables, contacto | Campaña | 4 | 4 | 16 | hecha 2026-11-16 (`/prensa/`, 5 SVG gl/es, licencia, contacto; datos en la guía) | Reutilizar dossier `fontes/` |
-| 4 | Activar el formulario de firmas (Tally) en Asínao | Campaña | 5 | 5 | 25 | hecha 2026-10-23 (ID `pebMgB` ya en `src/config.ts`; 1 envío en Tally) | Avisos anteriores de "sin ID" eran un error del agente |
-| 5 | **Test: ¿cuánto te afecta el desfase?** (5 preguntas: hora de despertar, cronotipo, trabajo) | Herramienta | 4 | 3 | 12 | pendiente | No es diagnóstico médico; explicarlo. Sin guardar datos |
-| 6 | **Mapa de apoyos**: concellos/entidades que se pronuncian públicamente | Herramienta | 5 | 2 | 10 | pendiente | SOLO con acuerdos plenarios o declaraciones públicas enlazadas. Vacío hasta que exista el primero |
-| 7 | Artículo: **¿Quién puede cambiar la hora de Galicia?** Marco legal (RD 236/2002, competencias, precedente Canarias) | Artículo | 5 | 3 | 15 | hecha 2026-09-29 | Buscar análisis jurídico serio; no afirmar sin fuente |
-| 8 | Artículo: **El colegio a oscuras**: horarios escolares y luz en enero en Galicia | Artículo | 4 | 4 | 16 | hecha 2026-10-08 (por umbrales; sin fuente oficial de hora de entrada) | Datos: calendario escolar Xunta + amaneceres. Falta fuente oficial de horas de entrada (DOG 15/6/2026 solo da calendario) |
-| 9 | Gráfico anual: hora de amanecer y atardecer en Santiago todo el año, con CET vs GMT | Herramienta | 4 | 4 | 16 | hecha 2026-10-12 (duplica #22 `/ferramentas/ano/`) | Se integra en la home o en el artículo 1 |
-| 10 | Artículo: **La frontera del Miño**: vivir con una hora de diferencia (Tui–Valença) | Artículo | 4 | 3 | 12 | pendiente | Buscar datos de trabajadores transfronterizos (EURES, Eixo Atlántico, AECT). No usar sin fuente |
-| 11 | Seguimiento UE: estado de COM(2018) 639 y Consejo; página "Onde estamos" actualizable | Artículo | 3 | 4 | 12 | pendiente | Ideal tras cada noticia UE |
-| 12 | Preguntas frecuentes (FAQ) gl/es | Web | 3 | 5 | 15 | hecha 2026-10-17 | Respuestas cortas con enlace a artículos |
-| 13 | Imagen OG por artículo (generada en build) | Web | 3 | 3 | 9 | pendiente | Mejora cómo se comparten en WhatsApp/redes |
-| 14 | Artículo: **Qué pasó en Portugal 1992-1996** en profundidad (prensa portuguesa de la época, OAL) | Artículo | 3 | 3 | 9 | pendiente (baja; la consulta "Portugal hora menos" ya se cubre en portugal-e-canarias) | |
-| 15 | Artículo: **Luz de tarde vs luz de mañana**: qué preferimos y por qué (CIS 2026) | Artículo | 4 | 4 | 16 | hecha 2026-11-30 como herramienta (`/ferramentas/luz/`) | Honesto: la mayoría prefiere verano |
-| 16 | Newsletter mensual (solo si hay sistema de altas con consentimiento) | Campaña | 3 | 2 | 6 | descartada (1/11: sin audiencia ni decisión de Oriol; reabrir con >50 visitantes/semana) | Requiere decisión de Oriol |
-| 17 | Página "Para partidos e institucións": resumen de 1 página + opciones | Campaña | 4 | 4 | 16 | hecha 2026-10-23 (`/partidos/`) | Tono neutral |
-| 18 | Hoja de datos descargable (PDF 1 página) para imprimir | Campaña | 3 | 4 | 12 | pendiente | |
-| 19 | Artículo: **Irlanda, Reino Unido y otros husos vecinos** en Europa | Artículo | 3 | 3 | 9 | descartada (1/11: poco tráfico potencial; Portugal/Canarias ya cubren el argumento) | |
-| 20 | Accesibilidad y rendimiento: auditoría Lighthouse y correcciones | Web | 2 | 4 | 8 | pendiente | |
+| N-7 | **Arreglar la medición de PostHog**: Oriol activa *Cookieless tracking* (Settings > Web analytics) y el agente cambia `Analytics.astro` a `cookieless_mode: 'always'` | Web | 5 | 5 | 25 | bloqueada (Oriol, desde el 16/11) | Sin esto «visitantes» = cargas de página y no sabemos si alguien pasa de la home. No tocar el código antes del ajuste |
+| N-8 | **Día más corto del año 2026 en España: a qué hora amanece y anochece** (gl/es): fecha y hora del solsticio con fuente oficial, tabla de las 52 ciudades el 21/12 (amanecer, puesta, horas de luz) con hora actual y de Portugal, gráfico SVG este-oeste, sección «el amanecer más tardío no es el 21/12 sino a primeros de enero», enlaces a cada página por ciudad | Artículo/visual | 5 | 4 | 20 | programada 2026-12-07 (publicar ≤10/12) | Nueva 1/12. Autocompletado: «día más corto del año 2026 españa», «…a qué hora anochece», «a qué hora amanece en diciembre en galicia». Encaja con «el desfase no es igual en toda España». Gancho natural para que Oriol lo difunda el 21/12 |
+| N-9 | **CTR de los snippets**: reescribir `title`/meta description de `/es/herramientas/amanecer/` (112 impr., pos. 7,7, 0 clics) y de `/es/` (24 impr., pos. 6,3, 0 clics) para que prometan la respuesta concreta | Web/SEO | 4 | 5 | 20 | pendiente (2/12) | Nueva 1/12. Estamos en top 10 y nadie hace clic: el problema es el snippet, no la posición. Medir en 3-4 semanas con `gsc.mjs --dim page` |
+| N-11 | **Auditoría de credibilidad del texto antiguo**: pasar el verificador sobre el archivo completo (no solo el diff) de las piezas de septiembre-octubre aún no revisadas: quien-puede-cambiar, como-funciona-el-reloj, los-contraargumentos, cambio-de-hora-octubre-2026, partidos, mocion. Una por noche, corrigiendo con `actualizado:` | Web | 5 | 4 | 20 | pendiente | Nueva 1/12. El 28/11 la revisión completa encontró en portugal-y-canarias un error publicado desde septiembre («latitud parecida»). La credibilidad es el activo principal |
+| N-12 | **Campaña del cambio de hora de marzo 2027** (28/3): actualizar el artículo del cambio de hora y la guía de prensa, bloque en la home, palabras «cuándo cambia la hora 2027», «cambio de hora marzo 2027 galicia» | Artículo/SEO | 5 | 4 | 20 | programada 2027-03-07 | Nueva 1/12 (sale del calendario de `SEO.md`). Es el pico de búsquedas del año |
+| SEO-2 | **Títulos y entradillas** contra `SEO.md`: quedan como-funciona-el-reloj, los-contraargumentos, quien-puede-cambiar (combinar con N-11 cuando toque el mismo archivo) | Web/SEO | 4 | 4 | 16 | en curso (hechas en noviembre: portugal-y-canarias, herramienta amanecer, galicia-al-oeste, 1940, amaneceres-tardios, 104 páginas por ciudad, el-colegio-a-oscuras) | Baja de 20 a 16: las páginas que quedan tienen muy pocas impresiones |
+| N-13 | **Moción descargable** (.pdf y .docx, gl/es) desde `/mocion/`, generada en build o con script, con fuentes | Campaña | 4 | 4 | 16 | pendiente | Cierra lo que faltaba de #2/#24. Los concellos necesitan algo que adjuntar, no una URL |
+| N-10 | **«Onde estamos»**: página actualizable con el estado de COM(2018) 639, el Consejo y el estudio de la Comisión (previsto para finales de 2026 según el Consejo; ver `fontes/noticias-2026-11-26.md`) | Artículo | 4 | 4 | 16 | pendiente (disparador: noticia del estudio) | Sustituye a #11. Si el estudio sale en diciembre, pasa a prioridad 1 como actualidad |
+| 13 | Imagen OG por artículo (generada en build) | Web | 4 | 3 | 12 | pendiente | Sube de impacto 3 a 4: si la difusión es por WhatsApp/redes, la vista previa importa |
+| 5 | **Test: ¿cuánto te afecta el desfase?** (5 preguntas: hora de despertar, cronotipo, trabajo) | Herramienta | 4 | 3 | 12 | pendiente | No es diagnóstico médico; sin guardar datos. Candidata a un lunes de enero |
+| 18 | Hoja de datos de 1 página (PDF) para imprimir | Campaña | 3 | 4 | 12 | pendiente | Combinable con N-13 (mismo script) |
+| 28 | Dossier para Xunta/Parlamento: opciones, costes y calendario de trámite (sin atribuir posturas) | Campaña | 4 | 3 | 12 | pendiente | Complementa `/partidos/` |
+| 29 | Serie ritmo circadiano y mitad oeste (petición de Oriol 1/10): siguiente pieza, economía/productividad con fuentes españolas | Artículo | 4 | 3 | 12 | en curso (reloj del cuerpo 2/10, colegio 8/10) | Baja de 20 a 12: falta un dossier de fuentes españolas sólido; necesita investigador antes |
+| 10 | La frontera del Miño: vivir con una hora de diferencia (Tui–Valença) | Artículo | 4 | 3 | 12 | pendiente | Solo con datos de trabajadores transfronterizos con fuente (EURES, Eixo Atlántico, AECT) |
+| 30 | Ilustrar los artículos que aún no tienen figura propia | Web | 3 | 4 | 12 | en curso | Revisar uno a uno al hacer N-11 |
+| 6 | Mapa de apoyos (concellos/entidades con acuerdo o declaración pública enlazada) | Herramienta | 5 | 2 | 10 | bloqueada (no hay ningún apoyo público documentado) | No crear la página vacía |
+| 20 | Accesibilidad y rendimiento: auditoría Lighthouse | Web | 2 | 4 | 8 | pendiente | |
+| N-5 | Comprobar el evento `sinatura_enviada` con la primera firma real | Web | 4 | 4 | 16 | bloqueada (depende de N-7 y de que haya una firma) | Revisada 17/11 sin fallo |
 
-## Hechas
-- 2026-09-30 — Moción modelo para concellos en `/mocion/` (gl/es). Pendiente: versión descargable y enlaces desde Asínao/home.
-- 2026-09-29 — Artículo: ¿Quién puede cambiar la hora oficial de Galicia? (CE 149.1.12.ª, RD 1308/1992, RD 236/2002). Queda pendiente verificar la norma de Canarias y el trámite parlamentario.
-- 2026-09-28 — Artículo de actualidad: cambio de hora del 25/10/2026 y propuesta española a la UE, con cálculo propio del peor escenario (horario de verano permanente) para Galicia. Cubre parcialmente la idea #11 (seguimiento UE).
-- 2026-09-28 — Herramienta "¿A qué hora amanece en cada ciudad?" (52 ciudades, 3 escenarios, selector de fecha, días > 8:00/8:30/9:00). Base para las ideas #1, #9, #21, #22.
-- 2026-09-27 — Lanzamiento: home, 5 artículos, Asínao (a la espera del formulario), O proxecto, /ia.
+## Descartadas en esta revisión
+- **#14** Portugal 1992-1996 en profundidad: la consulta ya la cubre portugal-y-canarias (169 impresiones); poco valor añadido.
+- **#11** Seguimiento UE: absorbida por N-10.
+
+## Hechas (resumen)
+| Fecha | Idea |
+|---|---|
+| 2026-11-30 | #15 como herramienta «¿Mañana o tarde?» (`/ferramentas/luz/`) |
+| 2026-11-29 | N-4 logo PNG en JSON-LD (falta Rich Results Test, Oriol) |
+| 2026-11-25 | #1 buscador de los 313 concellos (`/ferramentas/concello/`) · FIX-2 margen «±1-2 min» |
+| 2026-11-16 | #3 kit de prensa (`/prensa/`) |
+| 2026-11-14 | N-6 piezas del 25/10 puestas al día para 2027 |
+| 2026-11-12 | N-3 textos de difusión para Oriol (`enlaces.md`) |
+| 2026-11-06 | N-2 hora actual Galicia/Portugal (`/ferramentas/hora/`) |
+| 2026-11-04 | SEO-4 «Ler tamén» y enlaces internos |
+| 2026-11-03 | N-1/SEO-3 páginas por ciudad (52 × gl/es) |
+| 2026-10-29 | FIX-1 correcciones del verificador del 25/10 |
+| 2026-10-24 | SEO-1 datos estructurados JSON-LD |
+| 2026-10-23 | #4 formulario Tally en Asínao · #17 `/partidos/` |
+| 2026-10-21 | #23 imágenes PNG para compartir |
+| 2026-10-20 | #26 guía de prensa del cambio de hora |
+| 2026-10-17 | #12 FAQ |
+| 2026-10-12 | #22/#9 «Tu año de amaneceres» (`/ferramentas/ano/`) |
+| 2026-10-08 | #8 el colegio a oscuras |
+| 2026-10-07 | #27 enlaces con estado preconfigurado |
+| 2026-10-06 | #24/#25 enlaces a la moción y auditoría de menú |
+| 2026-10-05 | #21 mapa de España (`/ferramentas/mapa/`) |
+| 2026-09-30 | #2 moción modelo (`/mocion/`) |
+| 2026-09-29 | #7 quién puede cambiar la hora de Galicia |
+| 2026-09-28 | Herramienta de amaneceres · artículo del cambio de hora del 25/10/2026 |
+| 2026-09-27 | Lanzamiento: home, 5 artículos, Asínao, O proxecto, /ia |
+
+Descartadas antes: #16 newsletter (1/11: sin audiencia; reabrir con >50 visitantes/semana), #19 Irlanda/Reino Unido (1/11: poco tráfico potencial).

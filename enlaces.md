@@ -18,6 +18,11 @@ Tráfico actual: ~3 visitantes/día, casi todo directo; 0 firmas. Sin enlaces ex
 4. Portales de datos y de curiosidades geográficas (la comparativa Girona/Vigo se presta a compartir).
 5. Wikipedia (es/gl): artículos sobre "Huso horario en España" o "Hora oficial": proponer fuentes solo si la edición cumple sus normas y se declara el conflicto de interés.
 
+## Oportunidad de diciembre (revisión 1/12/2026)
+- **21/12, día más corto del año**: la prensa y las redes buscan «a qué hora amanece/anochece» ese día. El agente publicará hacia el 10/12 una página con la tabla de las 52 ciudades (N-8). Si Oriol quiere difundir algo este mes, es el momento: la comparación «el mismo día, Girona amanece a las 8:13 y Vigo a las 9:00» (ya en la home) es el dato más fácil de compartir.
+- Material ya listo: hilo y nota de prensa en este archivo (secciones 1-2) y gráficos en `/prensa/`.
+- Sin cambios en los tipos de destino; el agente sigue sin contactar con nadie.
+
 ## Pendiente
 - Decidir si Oriol quiere abrir una cuenta pública de difusión (redes). El agente no crea cuentas ni publica en ellas.
 
