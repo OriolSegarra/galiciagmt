@@ -74,9 +74,20 @@ const c = {
 
 const first = items[0];
 const schema = homeSchema(lang, t(lang, 'site.description'));
+// Snippet de Google (N-9): título e descrición que responden a «zona horaria/fuso horario de Galicia»
+const seo = {
+  gl: {
+    title: 'Fuso horario de Galicia: por que non ten o de Portugal',
+    description: 'Galicia usa a hora de Europa central (UTC+1; UTC+2 no verán) aínda que está ao oeste de Greenwich, como Portugal. Datos, ferramentas e propostas.',
+  },
+  es: {
+    title: 'Zona horaria de Galicia: por qué no tiene la de Portugal',
+    description: 'Galicia usa la hora de Europa central (UTC+1; UTC+2 en verano) aunque está al oeste de Greenwich, como Portugal. Datos, herramientas y propuestas.',
+  },
+}[lang];
 ---
 
-<Base lang={lang} alt={lang === 'gl' ? '/es/' : '/'} schema={schema}>
+<Base lang={lang} title={seo.title} description={seo.description} alt={lang === 'gl' ? '/es/' : '/'} schema={schema}>
   <section class="hero wrap">
     <div class="copy">
       <p class="kicker">{c.kicker}</p>

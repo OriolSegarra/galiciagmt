@@ -18,7 +18,7 @@ const c = {
     kicker: 'Ferramenta',
     h1: 'A que hora amence en Galicia e en cada cidade?',
     lede: 'Todas as capitais peninsulares e de Baleares, ordenadas de leste a oeste. Cambia o escenario e o día e mira como o mesmo reloxo cae moi distinto en Xirona e en Vigo.',
-    title: 'A que hora amence en Galicia? Amenceres en cada cidade',
+    title: 'A que hora amence en Galicia? Hoxe e cada día, por cidade',
     readH: 'Como lela',
     read: [
       'Cada punto é a hora oficial á que sae o sol ese día. Canto máis á dereita, máis tarde amence.',
@@ -47,7 +47,7 @@ const c = {
     kicker: 'Herramienta',
     h1: '¿A qué hora amanece en Galicia y en cada ciudad?',
     lede: 'Todas las capitales peninsulares y de Baleares, ordenadas de este a oeste. Cambia el escenario y el día y mira cómo el mismo reloj cae muy distinto en Girona y en Vigo.',
-    title: '¿A qué hora amanece en Galicia? Amaneceres en cada ciudad',
+    title: '¿A qué hora amanece en Galicia? Hoy y cada día, por ciudad',
     readH: 'Cómo leerla',
     read: [
       'Cada punto es la hora oficial a la que sale el sol ese día. Cuanto más a la derecha, más tarde amanece.',
@@ -125,6 +125,12 @@ const g = {
   },
 }[lang];
 
+// Meta description (N-9): a resposta concreta no snippet, coas mesmas cifras da táboa
+const metaDesc =
+  lang === 'gl'
+    ? `Coa hora oficial, en Galicia amence entre as ${hhmm(ceboT.mn.v)} (xuño) e as ${hhmm(tardeT.mx.v)} (xaneiro). O 21 de decembro, entre as ${hhmm(decMin.vals[0])} (${decMin.nome}) e as ${hhmm(decMax.vals[0])} (${decMax.nome}).`
+    : `Con la hora oficial, en Galicia amanece entre las ${hhmm(ceboT.mn.v)} (junio) y las ${hhmm(tardeT.mx.v)} (enero). El 21 de diciembre, entre las ${hhmm(decMin.vals[0])} (${decMin.nome}) y las ${hhmm(decMax.vals[0])} (${decMax.nome}).`;
+
 const fontes = [
   {
     titulo: 'NOAA — General Solar Position Calculations',
@@ -154,7 +160,7 @@ const fontes = [
 ];
 ---
 
-<Base schema={webAppSchema({ lang, path: r(lang, 'amencer'), name: c.h1, description: c.lede })} lang={lang} title={c.title} description={c.lede} alt={r(lang === 'gl' ? 'es' : 'gl', 'amencer')}>
+<Base schema={webAppSchema({ lang, path: r(lang, 'amencer'), name: c.h1, description: metaDesc })} lang={lang} title={c.title} description={metaDesc} alt={r(lang === 'gl' ? 'es' : 'gl', 'amencer')}>
   <div class="wrap page">
     <header class="head">
       <p class="kicker"><a href={r(lang, 'ferramentas')}>{c.kicker}</a></p>
