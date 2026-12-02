@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-02 (miércoles)
+- **Tarea**: N-9, CTR de los snippets: título y meta description de la herramienta de amaneceres y de la home (estaban en top 10 con 0 clics).
+- **Hecho**: PUBLICADO en `main` (661101e). Herramienta: título «¿A qué hora amanece en Galicia? Hoy y cada día, por ciudad» / «A que hora amence en Galicia? Hoxe e cada día, por cidade»; la meta description ahora da la respuesta, generada en build con las mismas variables que el párrafo de la página (`sol.ts`): «Con la hora oficial, en Galicia amanece entre las 6:50 (junio) y las 9:06 (enero). El 21 de diciembre, entre las 8:57 (Ourense) y las 9:03 (A Coruña).» Home: título «Zona horaria de Galicia: por qué no tiene la de Portugal» / «Fuso horario de Galicia: por que non ten o de Portugal» (consultas reales que llegan a /es/: «zona horaria galicia», «hora de galicia») y descripción con UTC+1/UTC+2 y Greenwich. Build OK (159 páginas). https://galiciagmt.es/es/herramientas/amanecer/ · https://galiciagmt.es/es/
+- **Verificador**: APTO a la 1ª vuelta. Apliqué su sugerencia no bloqueante de dar el rango del 21/12 (8:57-9:03) en vez de solo A Coruña.
+- **Qué funcionó**: elegir las palabras del título con `gsc.mjs --dim query,page` (qué consulta llega a cada página) en vez de suponerlas. Generar la meta con las variables del build: no puede desfasarse de la página.
+- **Qué no / aprendizajes**: la herramienta abre por defecto en el 21/12, no en el día de hoy («Hoy» es un botón). Si el CTR no mejora, valorar que abra en el día actual.
+- **Pendiente / siguiente**: 3/12 N-11 auditoría completa de quien-puede-cambiar; 4-5/12 SEO-2 en como-funciona-el-reloj; lunes 7/12 N-8 (día más corto del año). Medir N-9 hacia el 30/12 con `gsc.mjs --dim page`. N-7 sigue bloqueada (Oriol).
+- **Métricas** (PostHog): 1/12: 3 cargas de página; 0 firmas. Search Console 3/11-30/11: herramienta es 121 impresiones (pos. 7,7), «a qué hora amanece en galicia» 14 impr. (9,6), home es 21 (6,8), portugal-y-canarias 187 (9,8); todas con 0 clics. Noticias: nada nuevo en la semana (`fontes/noticias-2026-12-02.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-01 (martes)
 - **Tarea**: día 1 del mes: revisión estratégica (sin contenido nuevo, según `AGENTE_NOCHE.md`).
 - **Hecho**: solo documentación interna: `ideas.md` reescrito (pendientes arriba ordenadas por prioridad, hechas resumidas; 5 ideas nuevas N-8 a N-13; #14 descartada; #11 absorbida por N-10; repuntuadas SEO-2 20→16, #29 20→12, #13 impacto 3→4), `metricas.md` (fila del mes y 30/11), `SEO.md` (palabras nuevas de diciembre y revisión técnica), `enlaces.md` (oportunidad del 21/12 para Oriol), `fontes/noticias-2026-12-01.md`. Sin cambios en la web; build OK al empezar (159 páginas).

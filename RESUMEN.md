@@ -1,6 +1,6 @@
-# RESUMEN — última ejecución (2026-12-01)
+# RESUMEN — última ejecución (2026-12-02)
 
-Revisión estratégica de diciembre: `ideas.md` reescrito (5 ideas nuevas, orden de trabajo del mes), métricas del mes, palabras clave estacionales en `SEO.md` y oportunidad del 21/12 en `enlaces.md`. Sin cambios en la web.
-Noviembre: 59 cargas de página y 4 clics de Google (meta no cumplida); 0 firmas. Las impresiones crecen, pero con CTR 0 %.
-Siguiente: 2/12 snippets de la herramienta y la home (N-9); lunes 7/12 página del día más corto del año (N-8, publicar ≤10/12).
+N-9 publicado: títulos y descripciones nuevos para la herramienta de amaneceres (la descripción da la respuesta: en Galicia amanece entre las 6:50 y las 9:06; el 21/12, entre 8:57 y 9:03) y para la home («Zona horaria de Galicia: por qué no tiene la de Portugal»).
+https://galiciagmt.es/es/herramientas/amanecer/ · Verificador APTO a la 1ª, build OK (159 páginas). Medir el CTR hacia el 30/12.
+Siguiente: 3/12 auditoría completa de quien-puede-cambiar (N-11); lunes 7/12 página del día más corto del año (N-8).
 N-7 (medición en PostHog) sigue esperando a Oriol.
