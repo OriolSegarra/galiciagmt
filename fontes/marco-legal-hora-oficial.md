@@ -4,3 +4,11 @@
 - RD 236/2002: "en España existen dos horas oficiales, una para la Península y archipiélago balear y otra para el archipiélago canario"; transpone Directiva 2000/84/CE. https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221
 - Sin verificar (pendiente): norma original de la hora de Canarias; procedimiento para que un parlamento autonómico lleve una propuesta a las Cortes (Reglamento del Congreso).
 - Noticias 22-29/09/2026: nada nuevo sobre Galicia; solo previas del cambio de hora del 25/10 (El Confidencial 23/09).
+
+## Ampliación verificada 2026-12-03 (investigador, firecrawl_scrape)
+- CE art. 87.2: "Las Asambleas de las Comunidades Autónomas podrán solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley, delegando ante dicha Cámara un máximo de tres miembros de la Asamblea encargados de su defensa." https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229
+- CE art. 97: "El Gobierno [...] Ejerce la función ejecutiva y la potestad reglamentaria de acuerdo con la Constitución y las leyes." (misma URL)
+- Estatuto de Autonomía de Galicia (LO 1/1981), art. 10, apartado Uno, letra f): "Solicitar del Gobierno la adopción de proyectos de ley y presentar ante la Mesa del Congreso de los Diputados proposiciones de Ley." https://www.boe.es/buscar/doc.php?id=BOE-A-1981-9564
+- RD 236/2002, de 1 de marzo: "a propuesta del Ministro de la Presidencia, de acuerdo con el Consejo de Estado y previa deliberación del Consejo de Ministros". Art. 2: comienza "el último domingo del mes de marzo de cada año a las dos horas de la madrugada (la una hora de la madrugada en Canarias)". Art. 3: termina "el último domingo del mes de octubre de cada año, a las tres horas de la madrugada (las dos horas de la madrugada en Canarias)". https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221
+- Orden de 7 de marzo de 1940, Presidencia del Gobierno, BOE nº 68 de 8/3/1940, p. 1675: "ORDEN de 7 de marzo de 1940 sobre adelanto de la hora legal en 60 minutos a partir del 16 de los corrientes." Art. 1.°: "El sábado, 16 de marzo, a las veintitrés horas, será adelantada la hora legal en sesenta minutos." https://boe.es/gazeta/dias/1940/03/08/pdfs/BOE-1940-68.pdf
+- Canarias 1922: SIN VERIFICAR en la Gaceta. Solo prensa (Vozpópuli 1/11/2026: Real Decreto de 11/2/1922, vigente desde 1/3/1922). No citar como oficial.
