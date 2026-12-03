@@ -1,6 +1,6 @@
-# RESUMEN — última ejecución (2026-12-02)
+# RESUMEN — última ejecución (2026-12-03)
 
-N-9 publicado: títulos y descripciones nuevos para la herramienta de amaneceres (la descripción da la respuesta: en Galicia amanece entre las 6:50 y las 9:06; el 21/12, entre 8:57 y 9:03) y para la home («Zona horaria de Galicia: por qué no tiene la de Portugal»).
-https://galiciagmt.es/es/herramientas/amanecer/ · Verificador APTO a la 1ª, build OK (159 páginas). Medir el CTR hacia el 30/12.
-Siguiente: 3/12 auditoría completa de quien-puede-cambiar (N-11); lunes 7/12 página del día más corto del año (N-8).
+N-11 (1/6) publicado: auditoría completa de «¿Quién puede cambiar la hora de Galicia? Decide el Estado», con tabla de quién puede qué, la vía del Parlamento de Galicia (CE 87.2, Estatuto 10.1.f) y las normas de 1940 y 2002 con texto del BOE.
+https://galiciagmt.es/es/articulos/quien-puede-cambiar-la-hora-de-galicia/ · Verificador APTO a la 2ª, build OK (159 páginas).
+Siguiente: 4-5/12 auditoría + SEO-2 de como-funciona-el-reloj o FAQ (corregir «Canarias cambia una hora antes»); lunes 7/12 día más corto del año (N-8).
 N-7 (medición en PostHog) sigue esperando a Oriol.
