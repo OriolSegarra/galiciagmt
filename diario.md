@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-04 (viernes)
+- **Tarea**: N-11 (2/6), auditoría completa de la FAQ (preguntas-frecuentes / gl).
+- **Hecho**: PUBLICADO en `main` (675ea32). Corregido el error detectado el 3/12: la FAQ decía que el RD 236/2002 fija el cambio de Canarias «una hora antes»; ahora cita el texto literal (dos horas oficiales; el cambio es a las 2:00 en la Península y a la 1:00 en Canarias, el mismo instante). «¿Quién puede cambiar la hora?» añade la vía del Parlamento de Galicia (CE 87.2, Estatuto 10.1.f) y la moción modelo. Ocaso de Vigo 15/1/2027 18:26 → 18:27 con timeanddate (igual que el-colegio-a-oscuras). «Qué pide la campaña»: aclarado UTC+0/UTC+1 y por qué no el verano permanente (Santiago 21/12: 9:01 → 10:01). Frase de Canarias/1922 ajustada a lo que dice la UPM. Párrafo del informe de 2019 reescrito. «¿Dónde puedo comprobarlo?» pasa de 3 a 6 herramientas. Fuentes: Estatuto, timeanddate Vigo; dato NOAA como cálculo propio. `actualizado: 2026-12-04`. Build OK (159 páginas). https://galiciagmt.es/es/articulos/preguntas-frecuentes/
+- **Verificador**: NO APTO a la 1ª («Si» sin tilde en gl, cifra 313 sin fuente, dato NOAA, Canarias «desde 1922» atribuido de más a la UPM) → corregido → APTO a la 2ª.
+- **Qué funcionó**: arrastrar a la FAQ lo ya verificado en otras piezas (marco legal del 3/12, ocaso de Vigo del 26/11) en vez de buscar otra vez.
+- **Qué no / aprendizajes**: las cifras «de la casa» (313 concellos) también necesitan fuente fuera de la página de la herramienta; si no aportan, quitarlas. Pendiente de reabrir en otra auditoría: UPM, Bonmatí-Carrión, DOG, El País, UPI, CIS vía El Debate.
+- **Pendiente / siguiente**: 5-6/12 N-11 en como-funciona-el-reloj o los-contraargumentos (+ SEO-2); lunes 7/12 N-8 (día más corto del año, publicar ≤10/12). N-7 sigue bloqueada (Oriol).
+- **Métricas** (PostHog): 3/12: 2 cargas de página; 0 firmas. Search Console: la FAQ, 3 impresiones en es (pos. 4,7) y 1 en gl. Noticias: nada nuevo en la semana (`fontes/noticias-2026-12-04.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-03 (jueves)
 - **Tarea**: N-11, auditoría completa de «Quién puede cambiar la hora de Galicia» (más SEO-2 de la misma página).
 - **Hecho**: PUBLICADO en `main` (12a7fe3). Título «¿Quién puede cambiar la hora de Galicia? Decide el Estado» / «Quen pode cambiar a hora de Galicia? Decide o Estado»; entradilla y primer párrafo con la respuesta. Nuevo: tabla «Quién puede hacer qué» (Gobierno, Cortes, Parlamento de Galicia, Xunta y concellos), la vía del Parlamento con texto literal (CE art. 87.2; Estatuto art. 10.1.f), sección «Las normas de la hora son reales decretos y órdenes» (Orden de 7/3/1940, BOE nº 68; RD 236/2002 aprobado por el Consejo de Ministros; RD 1308/1992 y Ley 3/1985 de Metrología), cita de la simultaneidad del cambio y enlace a los contraargumentos y a la moción. «Lo que no sabemos» reescrito: sin informe jurídico sobre si bastaría un real decreto; la norma de Canarias de 1922 solo aparece en prensa (Vozpópuli dice RD de 11/2/1922), no confirmada. Punto «Trámite» de `/partidos/` (gl/es) actualizado. `actualizado: 2026-12-03`. Fuentes en `fontes/marco-legal-hora-oficial.md`. Palabra clave en SEO.md (fila 14). Build OK (159 páginas). https://galiciagmt.es/es/articulos/quien-puede-cambiar-la-hora-de-galicia/
