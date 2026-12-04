@@ -4,7 +4,7 @@ entradilla: "Diez respuestas cortas sobre qué pide la campaña, por qué Galici
 data: 2026-10-13
 par: faq
 orde: 9
-actualizado: 2026-11-13
+actualizado: 2026-12-04
 seccion: debate
 fontes:
   - titulo: "Wikipedia — Santiago de Compostela"
@@ -33,10 +33,13 @@ fontes:
     dato: "'No se ha adoptado ninguna decisión definitiva sobre este asunto y no se ha establecido ningún plazo para tomar dicha decisión'"
   - titulo: "Constitución Española, artículo 149 (BOE)"
     url: "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"
-    dato: "El artículo 149.1.12.ª reserva al Estado la competencia exclusiva sobre la «determinación de la hora oficial»"
+    dato: "El artículo 149.1.12.ª reserva al Estado la competencia exclusiva sobre la «determinación de la hora oficial»; el 87.2 permite a las asambleas autonómicas «solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley»"
+  - titulo: "Estatuto de Autonomía de Galicia (BOE)"
+    url: "https://www.boe.es/buscar/doc.php?id=BOE-A-1981-9564"
+    dato: "Art. 10.1.f): corresponde al Parlamento de Galicia «solicitar del Gobierno la adopción de proyectos de ley y presentar ante la Mesa del Congreso de los Diputados proposiciones de Ley»"
   - titulo: "Real Decreto 236/2002, por el que se establece la hora de verano (BOE)"
     url: "https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221"
-    dato: "Fija para Canarias el comienzo y el fin de la hora de verano una hora antes que en la Península"
+    dato: "«En España existen dos horas oficiales, una para la Península y archipiélago balear y otra para el archipiélago canario»; la hora de verano empieza «a las dos horas de la madrugada (la una hora de la madrugada en Canarias)»"
   - titulo: "UPI Archives, 'Portugal turns back the clock' (1996)"
     url: "https://www.upi.com/Archives/1996/02/16/Portugal-turns-back-the-clock/1455824446800/"
     dato: "Portugal abandonó en 1996 cuatro años de hora centroeuropea, tras la presión de asociaciones de padres por niños que iban al colegio de noche"
@@ -51,7 +54,10 @@ fontes:
     dato: "Los Estados no logran consenso y son conscientes de que, sin coordinación, el mercado interior se resentiría"
   - titulo: "Método NOAA de ecuaciones solares (base del cálculo propio, src/lib/sol.ts)"
     url: "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
-    dato: "Días de lunes a viernes del 9/9/2026 al 21/6/2027 con amanecer después de las 8:00, 8:30 y 9:00, con el horario actual y con la hora de Lisboa; y el ocaso de Vigo el 15/1/2027 (18:26 y 17:26 con la hora de Lisboa)"
+    dato: "Cálculo propio con el método NOAA (base de src/lib/sol.ts); detalle en el artículo El colegio a oscuras"
+  - titulo: "timeanddate.com — Vigo, enero 2027"
+    url: "https://www.timeanddate.com/sun/spain/vigo?month=1&year=2027"
+    dato: "El 15/1/2027 el sol se pone en Vigo a las 18:27"
   - titulo: "Bonmatí-Carrión et al. (2022), Biology"
     url: "https://www.mdpi.com/2079-7737/11/8/1130"
     dato: "Estudio con 429 personas mayores del oeste de España y Coimbra (91 en Lugo)"
@@ -62,7 +68,7 @@ fontes:
 
 ## ¿Qué pide la campaña?
 
-Que Galicia pase a la hora de Lisboa y Canarias (UTC+0, con el horario de verano de siempre) o, como mínimo, que se quede fija en el horario de invierno actual sin adelantar el reloj cada marzo. No pedimos el verano permanente, que sería la peor salida para la geografía gallega. La posición completa está en [Por qué atrasar el reloj en octubre no basta](/es/articulos/cambio-de-hora-octubre-2026/).
+Que Galicia pase a la hora de Lisboa y Canarias (UTC+0 en invierno y UTC+1 en verano, con el cambio de hora en las mismas fechas que ahora) o, como mínimo, que se quede todo el año en el horario de invierno actual (UTC+1), sin adelantar el reloj cada marzo. No pedimos el horario de verano permanente: en invierno retrasaría los amaneceres una hora más que hoy. En Santiago, el 21 de diciembre el sol sale a las [9:01](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026); con el verano todo el año saldría a las 10:01 (cuenta propia: una hora más). Se puede comparar en [¿Mañana o tarde?](/es/herramientas/luz/). La posición completa está en [Por qué atrasar el reloj en octubre no basta](/es/articulos/cambio-de-hora-octubre-2026/).
 
 ## ¿Por qué Galicia nota más el desfase?
 
@@ -74,15 +80,15 @@ El domingo 28 de marzo de 2027 los relojes de la Península se adelantan una hor
 
 ## ¿Quién puede cambiar la hora?
 
-Solo el Estado. El artículo 149.1.12.ª de la [Constitución](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229) reserva al Estado la «determinación de la hora oficial». Un ayuntamiento o un parlamento puede manifestar su posición, pero no decidir el cambio. El [Real Decreto 236/2002](https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221) fija para Canarias el comienzo y el fin de la hora de verano una hora antes que en la Península. Ver [¿Quién puede cambiar la hora oficial de Galicia?](/es/articulos/quien-puede-cambiar-la-hora-de-galicia/).
+Solo el Estado. El artículo 149.1.12.ª de la [Constitución](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229) reserva al Estado la «determinación de la hora oficial». Galicia puede pedirlo por cauces formales: el Parlamento de Galicia puede solicitar al Gobierno un proyecto de ley o remitir al Congreso una proposición de ley ([CE, art. 87.2](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229); [Estatuto de Autonomía, art. 10.1.f](https://www.boe.es/buscar/doc.php?id=BOE-A-1981-9564)). Los ayuntamientos pueden aprobar mociones, como la [moción modelo](/es/mocion/), que dejan constancia de la petición pero no cambian la hora. España ya tiene dos horas oficiales: el [Real Decreto 236/2002](https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221) distingue «una para la Península y archipiélago balear y otra para el archipiélago canario», y las dos cambian en el mismo instante: en marzo, a las 2:00 en la Península y a la 1:00 en Canarias. Ver [¿Quién puede cambiar la hora de Galicia? Decide el Estado](/es/articulos/quien-puede-cambiar-la-hora-de-galicia/).
 
 ## ¿Qué hizo Portugal?
 
-Probó lo contrario y rectificó. Según [UPI](https://www.upi.com/Archives/1996/02/16/Portugal-turns-back-the-clock/1455824446800/), en 1996 abandonó cuatro años de hora centroeuropea, tras la presión de asociaciones de padres por los niños que iban a la escuela de noche. Desde entonces, en invierno, usa la hora de Greenwich y en verano adelanta una hora, igual que España, según el [Observatório Astronómico de Lisboa](https://oal.ul.pt/hora-legal/legislacao/). Canarias, por su parte, tiene una hora menos que la Península desde 1922, según el [documento de la UPM](https://oa.upm.es/45296/1/CCG_2017_Es-nuestro-huso-horario-un-problema.pdf). Ver [Portugal y Canarias](/es/articulos/portugal-y-canarias/).
+Probó lo contrario y rectificó. Según [UPI](https://www.upi.com/Archives/1996/02/16/Portugal-turns-back-the-clock/1455824446800/), en 1996 abandonó cuatro años de hora centroeuropea, tras la presión de asociaciones de padres por los niños que iban a la escuela de noche. Desde entonces, en invierno, usa la hora de Greenwich y en verano adelanta una hora, igual que España, según el [Observatório Astronómico de Lisboa](https://oal.ul.pt/hora-legal/legislacao/). Canarias, por su parte, tiene una hora menos que la Península; según el [documento de la UPM](https://oa.upm.es/45296/1/CCG_2017_Es-nuestro-huso-horario-un-problema.pdf), su huso lo recibió por decreto de 1922. Ver [Portugal y Canarias](/es/articulos/portugal-y-canarias/).
 
 ## ¿No perderemos luz de la tarde?
 
-Sí, y es la objeción más directa. Con la hora de Lisboa el sol se pondría una hora antes: en el ejemplo que calculamos para Vigo, el 15 de enero de 2027 el ocaso pasaría de las 18:26 a las 17:26 (cálculo propio con el [método NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF)). Para una familia que sale del trabajo a las 18:00 o una chica que entrena por la tarde, eso resta luz útil. A cambio, el 21 de diciembre el sol saldría en Santiago a las 8:01 en vez de a las [9:01](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026), según nuestro cálculo (restar una hora al dato de timeanddate); en Lisboa sale a las [7:50](https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026). Es un intercambio. Está desarrollado en [Los contraargumentos](/es/articulos/los-contraargumentos/).
+Sí, y es la objeción más directa. Con la hora de Lisboa el sol se pondría una hora antes: en el ejemplo que calculamos para Vigo, el 15 de enero de 2027 el ocaso pasaría de las [18:27](https://www.timeanddate.com/sun/spain/vigo?month=1&year=2027) a las 17:27 (cuenta propia: restar una hora al dato de timeanddate). Para una familia que sale del trabajo a las 18:00 o una chica que entrena por la tarde, eso resta luz útil. A cambio, el 21 de diciembre el sol saldría en Santiago a las 8:01 en vez de a las [9:01](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026), según nuestro cálculo (restar una hora al dato de timeanddate); en Lisboa sale a las [7:50](https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026). Es un intercambio. Está desarrollado en [Los contraargumentos](/es/articulos/los-contraargumentos/).
 
 ## ¿Pero la mayoría no prefiere el horario de verano?
 
@@ -90,7 +96,7 @@ Según el barómetro del CIS publicado en abril de 2026, recogido por [El Debate
 
 ## ¿Y la economía y el turismo?
 
-El informe de 2019 recogido por [La Moncloa](https://www.lamoncloa.gob.es/consejodeministros/paginas/enlaces/220319-enlacehorario.aspx) cita expertos favorables a mantener fijo el horario de verano por el previsible impacto negativo en el sector turístico, que representa alrededor de un 12% del PIB, pero admite que la opinión de los expertos sobre el cambio de hora estacional no es unánime ni concluyente; el informe de 2019 recomendaba, como prudente, mantener el cambio estacional hasta 2021, mientras se reunía una argumentación compartida para elegir una vía. También hay un riesgo de desincronización: según [El País](https://elpais.com/sociedad/2025-10-24/geopolitica-del-cambio-de-hora-una-economia-desincronizada-y-otros-temores-para-no-abolirlo-en-la-ue.html), entre otros temores, los Estados no logran consenso y son conscientes de que, sin coordinación, el mercado interior se resentiría. No tenemos una cifra del impacto en Galicia. Ver [Los contraargumentos](/es/articulos/los-contraargumentos/).
+El informe de 2019 de la Comisión para la reforma de la hora oficial, publicado por [La Moncloa](https://www.lamoncloa.gob.es/consejodeministros/paginas/enlaces/220319-enlacehorario.aspx), cita expertos favorables a mantener fijo el horario de verano por el previsible impacto negativo en el sector turístico, que representa alrededor de un 12% del PIB. El mismo informe admite que la opinión de los expertos sobre el cambio de hora estacional no es unánime ni concluyente, y recomendaba mantener el cambio estacional hasta 2021 mientras se reunía una argumentación compartida. También hay un riesgo de desincronización: según [El País](https://elpais.com/sociedad/2025-10-24/geopolitica-del-cambio-de-hora-una-economia-desincronizada-y-otros-temores-para-no-abolirlo-en-la-ue.html), entre otros temores, los Estados no logran consenso y son conscientes de que, sin coordinación, el mercado interior se resentiría. No tenemos una cifra del impacto en Galicia. Ver [Los contraargumentos](/es/articulos/los-contraargumentos/).
 
 ## ¿Y los colegios?
 
@@ -98,4 +104,4 @@ Las [instrucciones de la Xunta](https://www.xunta.gal/dog/Publicados/2026/202606
 
 ## ¿Dónde puedo comprobarlo?
 
-Con tres herramientas de la web. La [herramienta de amaneceres](/es/herramientas/amanecer/) muestra a qué hora sale el sol en cada ciudad y fecha, y permite comparar escenarios. [Tu año de amaneceres](/es/herramientas/ano/) dibuja el amanecer de cada día del año con tres relojes: el actual, el de Portugal y el actual sin cambio de hora en verano. El [mapa](/es/herramientas/mapa/) muestra en España cuántos días de 2026 sale el sol después de las 8:30.
+Con las herramientas de la web, que calculan con el método NOAA. La [herramienta de amaneceres](/es/herramientas/amanecer/) muestra a qué hora sale el sol en cada ciudad y fecha, y permite comparar escenarios. El [buscador de concellos](/es/herramientas/concello/) da la hora del amanecer y la puesta de sol en cada concello de Galicia. [Tu año de amaneceres](/es/herramientas/ano/) dibuja el amanecer de cada día del año con tres relojes: el actual, el de Portugal y el actual sin cambio de hora en verano. [¿Mañana o tarde?](/es/herramientas/luz/) cuenta, según la hora a la que sales de casa y la hora a la que terminas, cuántos días saldrías de noche y cuántos tendrías sol al terminar con cuatro horarios. El [mapa](/es/herramientas/mapa/) muestra en España cuántos días de 2026 sale el sol después de las 8:30. Y el [reloj de Galicia y Portugal](/es/herramientas/hora/) enseña la hora de los dos lados del Miño ahora mismo.
