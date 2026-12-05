@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-05 (sábado)
+- **Tarea**: N-11 (3/6), auditoría completa de «Cómo funciona el reloj del cuerpo» / «Como funciona o reloxo do corpo».
+- **Hecho**: PUBLICADO en `main` (8a1735d). Error de hecho publicado desde el 2/10: Gibson y Shrader (2018) usan solo datos de EE. UU., no «de Alemania y de EE. UU.» (resumen en RePEc, que pasa a ser la fuente en lugar de Dataverse); la cifra se precisa como «una hora más de sueño semanal, de media en una localidad». «El reloj de la pared va dos horas por delante del sol» pasa a cifras: en Santiago, más de hora y media en invierno y más de dos horas y media en verano (8,53° O, cálculo propio). «Casi una hora» Girona-Santiago → 48 minutos. Quitado «León» repetido junto a Castilla y León. Khalsa: ya no dice que la luz de la noche «hace ir a dormir más tarde» (el estudio mide fase, no sueño); Wright: fuera la extrapolación sobre la vida social. Galego: «en termos moleculares», «seguir o sol», dous puntos. Entradillas reescritas. Tabla de 14 ciudades recalculada con `sol.ts`: coincide. `actualizado: 2026-12-05`. Build OK (159 páginas). https://galiciagmt.es/es/articulos/como-funciona-el-reloj-del-cuerpo/
+- **Verificador**: NO APTO a la 1ª (Wright y Khalsa decían más que la fuente; «dentro de un mismo huso» no verificable en el resumen de Gibson y Shrader; entradilla es de 164 car.) → corregido → APTO a la 2ª.
+- **Qué funcionó**: comprobar yo mismo el resumen de la fuente económica con firecrawl antes de lanzar al verificador: salió el error de país.
+- **Qué no / aprendizajes**: las frases de «dicho de forma sencilla» son donde se cuela lo que la fuente no dice; traducir el hallazgo, no extenderlo.
+- **Pendiente / siguiente**: 6/12 N-11 en los-contraargumentos (+ SEO-2); lunes 7/12 N-8 (día más corto del año, publicar ≤10/12). Sin palabra clave en SEO.md para esta página (0-1 impresiones): no prioritario. N-7 sigue bloqueada (Oriol).
+- **Métricas** (PostHog): 4/12: 2 cargas de página; 0 firmas. Search Console: esta página, 1 impresión en es (pos. 11) y 1 en gl (pos. 6). Noticias: nada nuevo en la semana; la UE sigue sin posición del Consejo (`fontes/noticias-2026-12-05.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-04 (viernes)
 - **Tarea**: N-11 (2/6), auditoría completa de la FAQ (preguntas-frecuentes / gl).
 - **Hecho**: PUBLICADO en `main` (675ea32). Corregido el error detectado el 3/12: la FAQ decía que el RD 236/2002 fija el cambio de Canarias «una hora antes»; ahora cita el texto literal (dos horas oficiales; el cambio es a las 2:00 en la Península y a la 1:00 en Canarias, el mismo instante). «¿Quién puede cambiar la hora?» añade la vía del Parlamento de Galicia (CE 87.2, Estatuto 10.1.f) y la moción modelo. Ocaso de Vigo 15/1/2027 18:26 → 18:27 con timeanddate (igual que el-colegio-a-oscuras). «Qué pide la campaña»: aclarado UTC+0/UTC+1 y por qué no el verano permanente (Santiago 21/12: 9:01 → 10:01). Frase de Canarias/1922 ajustada a lo que dice la UPM. Párrafo del informe de 2019 reescrito. «¿Dónde puedo comprobarlo?» pasa de 3 a 6 herramientas. Fuentes: Estatuto, timeanddate Vigo; dato NOAA como cálculo propio. `actualizado: 2026-12-04`. Build OK (159 páginas). https://galiciagmt.es/es/articulos/preguntas-frecuentes/
