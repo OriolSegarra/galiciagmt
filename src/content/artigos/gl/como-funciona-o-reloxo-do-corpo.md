@@ -1,7 +1,8 @@
 ---
 titulo: "Como funciona o reloxo do corpo: luz, sono e hora oficial"
-entradilla: "O corpo humano ten un reloxo interno que se axusta coa luz do sol. Que di a ciencia, e por que o desfase afecta a todo o oeste da Península."
+entradilla: "O reloxo interno do corpo ponse en hora coa luz do sol. Que di a ciencia e por que o desfase coa hora oficial afecta a todo o oeste da Península."
 data: 2026-10-02
+actualizado: 2026-12-05
 par: reloxo-corpo
 orde: 7
 seccion: saude
@@ -19,28 +20,28 @@ fontes:
     url: "https://www.cell.com/current-biology/fulltext/S0960-9822(12)00325-9"
     dato: "O «jet lag social» mide a discrepancia entre o reloxo circadiano e o social, que leva a unha perda crónica de sono; asociouse a maior índice de masa corporal"
   - titulo: "Gibson e Shrader (2018), Review of Economics and Statistics"
-    url: "https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/ABT3OE"
-    dato: "Unha hora máis de sono á semana aumenta os ingresos un 1,1 % a curto prazo e un 5 % a longo prazo (datos de Alemaña e dos EUA)"
-  - titulo: "Cálculo propio co método NOAA (src/lib/sol.ts), coordenadas de Wikidata"
+    url: "https://ideas.repec.org/a/tpr/restat/v100y2018i5p783-798.html"
+    dato: "Con datos de uso do tempo dos EUA: unha hora máis de sono semanal de media nunha localidade aumenta os ingresos un 1,1 % a curto prazo e un 5 % a longo prazo"
+  - titulo: "Cálculo propio co método NOAA (src/lib/sol.ts), coordenadas de Wikidata (src/data/cidades.ts)"
     url: "https://www.wikidata.org/wiki/Property:P625"
-    dato: "Hora do amencer o 21/12/2026 coa hora oficial actual (CET) e coa de Lisboa (UTC+0)"
+    dato: "Hora do amencer o 21/12/2026 coa hora oficial actual (CET) e coa de Lisboa (UTC+0); Santiago (8,53° O) vai 34 minutos por detrás da hora solar media de Greenwich"
 ---
 
-O corpo non ten un reloxo: ten moitos, e todos reciben a hora do mesmo sitio, a luz que entra polos ollos. Para entender por que importa que o reloxo da parede vaia dúas horas por diante do sol, convén comezar por como funciona o interno.
+O corpo non ten un reloxo: ten moitos, e todos reciben a hora do mesmo sitio, a luz que entra polos ollos. Ese reloxo interno ponse en hora cada mañá coa luz do sol, e por iso importa que o reloxo da parede vaia por diante do sol: en Santiago, máis de hora e media no inverno e máis de dúas horas e media no verán, pola súa lonxitude (8,53° O). Para entender que supón iso, convén comezar por como funciona o interno.
 
 ## Un reloxo en cada célula
 
-O Premio Nobel de Medicina de 2017 recoñeceu a Jeffrey Hall, Michael Rosbash e Michael Young por descubrir como funciona ese reloxo a nivel molecular. Segundo a [documentación do propio premio](https://www.nobelprize.org/prizes/medicine/2017/advanced-information/), os xenes *period* e *timeless* son reprimidos polas proteínas que eles mesmos producen, e iso xera unha oscilación autónoma: o reloxo anda só, sen necesitar o sol. Pero non anda exacto, e por iso precisa axustarse cada día.
+O Premio Nobel de Medicina de 2017 recoñeceu a Jeffrey Hall, Michael Rosbash e Michael Young por descubrir como funciona ese reloxo en termos moleculares. Segundo a [documentación do propio premio](https://www.nobelprize.org/prizes/medicine/2017/advanced-information/), os xenes *period* e *timeless* son reprimidos polas proteínas que eles mesmos producen, e iso xera unha oscilación autónoma: o reloxo anda só, sen necesitar o sol. Pero non anda exacto, e por iso precisa axustarse cada día.
 
 ## A luz pon o reloxo en hora
 
-Ese axuste faise coa luz, e a hora á que chega importa. Nun experimento con persoas, [Khalsa e o seu equipo](https://doi.org/10.1113/jphysiol.2003.040477) viron que a luz brillante recibida antes do mínimo de temperatura corporal atrasa o reloxo interno, e a recibida despois adiántao. Dito de forma sinxela: a luz da noite fai que o corpo se vaia deitando máis tarde; a luz da mañá fai o contrario.
+Ese axuste faise coa luz, e a hora á que chega importa. Nun experimento con persoas, [Khalsa e o seu equipo](https://doi.org/10.1113/jphysiol.2003.040477) viron que a luz brillante recibida antes do mínimo de temperatura corporal atrasa o reloxo interno, e a recibida despois adiántao. Dito de forma sinxela: a luz da noite atrasa o reloxo interno e a da mañá adiántao.
 
-O caso extremo é o de [Wright e colaboradores](https://pubmed.ncbi.nlm.nih.gov/23910656/): tras unha semana vivindo só con luz natural, o reloxo interno das persoas participantes quedou sincronizado co tempo solar, coa noite biolóxica comezando ao solpor e rematando pouco despois do amencer. Non é unha proba sobre Galicia, pero mostra a ligazón: o corpo sabe seguir ao sol, e axústase peor canto máis se aparta del a vida social.
+O exemplo máis claro é o de [Wright e colaboradores](https://pubmed.ncbi.nlm.nih.gov/23910656/): tras unha semana vivindo só con luz natural, o reloxo interno das persoas participantes quedou sincronizado co tempo solar, coa noite biolóxica comezando ao solpor e rematando pouco despois do amencer. Non é unha proba sobre Galicia: amosa que o reloxo interno segue o sol cando nada o distorsiona. Que a vida social o desaxuste é outra cuestión, que tratamos no apartado seguinte.
 
 ## O reloxo social
 
-O problema aparece cando o horario de traballo, da escola ou das comidas non segue ao sol. O investigador Till Roenneberg chamou a isto «jet lag social»: [a discrepancia entre o reloxo circadiano e o social](https://www.cell.com/current-biology/fulltext/S0960-9822(12)00325-9), que leva a unha perda crónica de sono. No seu estudo, esa discrepancia asociouse a un índice de masa corporal máis alto. É unha asociación, non unha proba de causa.
+O problema aparece cando o horario de traballo, da escola ou das comidas non segue o sol. O investigador Till Roenneberg chamou a isto «jet lag social»: [a discrepancia entre o reloxo circadiano e o social](https://www.cell.com/current-biology/fulltext/S0960-9822(12)00325-9), que leva a unha perda crónica de sono. No seu estudo, esa discrepancia asociouse a un índice de masa corporal máis alto. É unha asociación, non unha proba de causa.
 
 A hora oficial é parte do reloxo social. Se a hora marca as 8:00 cando o sol aínda non saíu, a xente que ten que ir traballar ou á escola a esa hora recibe a luz máis tarde do que o seu corpo agardaría.
 
@@ -67,11 +68,11 @@ Isto non pasa só en Galicia. O desfase crece canto máis ao oeste se está dent
 
 ![Gráfico: hora do amencer o 21 de decembro de 2026 en 14 cidades, con puntos para a hora actual e para a hora de Lisboa, de Xirona a Santiago](/img/gradiente-amencer-gl.svg)
 
-Entre Xirona e Santiago hai case unha hora de diferenza no amencer co mesmo reloxo. Pero a cuestión non é só Galicia: Asturias, León, Castela e León, Extremadura e o oeste de Andalucía están no mesmo gradiente. Por iso esta web fala de Galicia porque é o extremo, non porque sexa o único lugar afectado.
+Entre Xirona e Santiago hai 48 minutos de diferenza no amencer co mesmo reloxo. Pero a cuestión non é só Galicia: Asturias, Castela e León, Extremadura e o oeste de Andalucía están no mesmo gradiente. Por iso esta web fala de Galicia: porque é o extremo, non porque sexa o único lugar afectado.
 
 ## Saúde, produtividade e economía: que se sabe e que non
 
-Hai evidencia sobre o sono e os ingresos, pero hai que usala con coidado. Gibson e Shrader aproveitaron que a hora do solpor cambia dentro dun mesmo fuso para estudar o efecto do sono sobre o salario. Concluíron que [unha hora máis de sono á semana aumenta os ingresos un 1,1 % a curto prazo e un 5 % a longo prazo](https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/ABT3OE). Os datos son de Alemaña e dos Estados Unidos, non de España.
+Hai evidencia sobre o sono e os ingresos, pero hai que usala con coidado. Gibson e Shrader estudaron como a hora do solpor afecta ao sono e ao salario: un solpor máis tardío reduce o sono e os ingresos. Concluíron que [unha hora máis de sono semanal, de media nunha localidade, aumenta os ingresos un 1,1 % a curto prazo e un 5 % a longo prazo](https://ideas.repec.org/a/tpr/restat/v100y2018i5p783-798.html). Os datos son dos Estados Unidos, non de España.
 
 O que non podemos dicir é canto custa en euros o desfase horario no oeste peninsular: non coñecemos ningún estudo que o calculase. Tampouco está probado que cambiar a hora oficial resolva por si só o problema do sono, que depende tamén dos horarios laborais, escolares e das comidas. Para o estudo máis próximo á nosa zona, consulta o artigo sobre [amenceres tardíos, sono e saúde](/artigos/amenceres-tardios-sono-e-saude/).
 
