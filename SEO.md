@@ -21,6 +21,7 @@ Revisar la lista el día 1 de cada mes (añadir/quitar según `seo-posicions.md`
 | 12 | moción cambio de hora concello | gl/es | `/mocion/` | Campaña |
 | 13 | a que hora amence en <concello> / a qué hora amanece en <concello> (Fisterra, Sanxenxo…) | gl/es | `/ferramentas/concello/`, `/es/herramientas/concello/` | Herramienta (añadida 23/11/2026; volumen sin medir, competencia: calculadoras genéricas) |
 | 14 | quién puede cambiar la hora de Galicia; quen pode cambiar a hora de Galicia | es/gl | `/es/articulos/quien-puede-cambiar-la-hora-de-galicia/`, `/artigos/quen-pode-cambiar-a-hora-de-galicia/` | Informativa (añadida 3/12/2026; volumen sin medir: 1 impresión en Search Console) |
+| 15 | argumentos en contra de cambiar la hora (Galicia); argumentos en contra de cambiar a hora | es/gl | `/es/articulos/los-contraargumentos/`, `/artigos/os-contraargumentos/` | Informativa (añadida 6/12/2026; volumen sin medir, 0 impresiones en Search Console) |
 
 ## Cómo medimos posiciones (cada lunes)
 Sin Search Console vía MCP, medimos con Firecrawl:
