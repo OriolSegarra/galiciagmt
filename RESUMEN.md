@@ -1,6 +1,6 @@
-# RESUMEN — última ejecución (2026-12-05)
+# RESUMEN — última ejecución (2026-12-06)
 
-N-11 (3/6) publicado: auditoría completa de «Cómo funciona el reloj del cuerpo». Corregido un error publicado desde octubre (Gibson y Shrader usan solo datos de EE. UU., no de Alemania), el desfase solar de Santiago ya va con cifras (más de 1 h 30 min en invierno, más de 2 h 30 min en verano) y dos frases que decían más que sus estudios.
-https://galiciagmt.es/es/articulos/como-funciona-el-reloj-del-cuerpo/ · Verificador APTO a la 2ª, build OK (159 páginas).
-Siguiente: 6/12 auditoría de los-contraargumentos; lunes 7/12 día más corto del año (N-8).
+N-11 (4/6): auditoría de «Los contraargumentos» SIN PUBLICAR (rama `borrador/2026-12-06`). Corrige cuatro citas mal atribuidas o no literales (El País, Guterres/UPI, Bonmatí-Carrión, AASM), el error «incluso con horario de verano, en diciembre» y añade tabla resumen, tabla de Santiago el 21/12 y título SEO.
+Verificador NO APTO a la 2ª por una frase añadida en la corrección («Esa es hoy la postura oficial»), ya quitada; con 2 vueltas cumplidas no se publica. Build OK (159 páginas).
+Siguiente: lunes 7/12 N-8 (día más corto del año); el borrador solo necesita 1 vuelta del verificador para ir a `main`.
 N-7 (medición en PostHog) sigue esperando a Oriol.
