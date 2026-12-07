@@ -1,6 +1,6 @@
-# RESUMEN — última ejecución (2026-12-06)
+# RESUMEN — última ejecución (2026-12-07)
 
-N-11 (4/6): auditoría de «Los contraargumentos» SIN PUBLICAR (rama `borrador/2026-12-06`). Corrige cuatro citas mal atribuidas o no literales (El País, Guterres/UPI, Bonmatí-Carrión, AASM), el error «incluso con horario de verano, en diciembre» y añade tabla resumen, tabla de Santiago el 21/12 y título SEO.
-Verificador NO APTO a la 2ª por una frase añadida en la corrección («Esa es hoy la postura oficial»), ya quitada; con 2 vueltas cumplidas no se publica. Build OK (159 páginas).
-Siguiente: lunes 7/12 N-8 (día más corto del año); el borrador solo necesita 1 vuelta del verificador para ir a `main`.
+N-8 «Día más corto del año 2026: a qué hora amanece y anochece» (gl/es) SIN PUBLICAR: rama `borrador/2026-12-07`. Tabla de 52 ciudades el 21/12, solsticio a las 21:50 (OAN), dos gráficos nuevos (sol en 18 ciudades; Santiago dic-ene) y enlace desde la herramienta de amaneceres. Build OK (161 páginas).
+Verificador: cifras, tabla y fuentes correctas; NO APTO a la 2ª solo por un pronombre gallego (ya reescrito sin clítico). Con 2 vueltas cumplidas no se publica.
+Siguiente: 8/12, una vuelta del verificador sobre `borrador/2026-12-07` (plazo N-8 ≤10/12) y `borrador/2026-12-06` (contraargumentos) y fusionar.
 N-7 (medición en PostHog) sigue esperando a Oriol.
