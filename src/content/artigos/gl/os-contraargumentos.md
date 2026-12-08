@@ -1,88 +1,118 @@
 ---
-titulo: "Os contraargumentos, respondidos con honestidade"
-entradilla: "Antes de propoñer nada, hai que escoitar as obxeccións máis serias. Aquí van, na súa versión máis forte, con resposta honesta e sen agochar o que non sabemos."
+titulo: "Argumentos en contra de cambiar a hora de Galicia"
+entradilla: "As cinco obxeccións máis serias a cambiar a hora de Galicia, na súa versión máis forte e con resposta: fronteira horaria, turismo, verán, ciencia e Estado."
 data: 2026-09-27
-actualizado: 2026-11-30
+actualizado: 2026-12-06
 par: debate
 orde: 5
 seccion: debate
 fontes:
-  - titulo: "El País — ¿Por qué Europa no elimina el cambio de hora?"
+  - titulo: "El País — ¿Por qué Europa no elimina el cambio de hora? (24/10/2025)"
     url: "https://elpais.com/sociedad/2025-10-24/geopolitica-del-cambio-de-hora-una-economia-desincronizada-y-otros-temores-para-no-abolirlo-en-la-ue.html"
-    dato: "O bloqueo no Consello da UE responde ao medo a perder a sincronización do mercado interior"
+    dato: "Julio Guinea Bonillo: «Los países saben que desincronizar sus horarios puede acarrear pérdidas económicas importantes»"
   - titulo: "Comisión Europea, COM(2018) 639"
     url: "https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:52018PC0639"
-    dato: "84% das respostas na consulta pública pedían acabar co cambio de hora"
+    dato: "«Otros estudios también señalan los beneficios de un enfoque armonizado para el mercado interior y el riesgo de fragmentación que existe en su ausencia»"
   - titulo: "La Moncloa — Informe da Comisión para a reforma da hora oficial (2019)"
     url: "https://www.lamoncloa.gob.es/consejodeministros/paginas/enlaces/220319-enlacehorario.aspx"
-    dato: "O turismo representa arredor dun 12% do PIB; expertos favorables a manter fixo o horario de verán"
-  - titulo: "El Debate — Barómetro CIS abril 2026"
+    dato: "«La opinión de los expertos sobre el cambio de hora estacional no es unánime ni concluyente»; turismo «en torno a un 12% de nuestro PIB»"
+  - titulo: "RTVE — O Congreso propón estudar a hora de Londres (2013)"
+    url: "https://www.rtve.es/noticias/20130926/huso-horario-espana-conciliacion-laboral/751584.shtml"
+    dato: "O informe pedía «un estudio socioeconómico [...] de modo que se vuelva a vincular al que marca el huso horario de Greenwich»"
+  - titulo: "timeanddate.com — Santiago de Compostela, decembro 2026"
+    url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026"
+    dato: "21/12/2026: amencer ás 9:01"
+  - titulo: "El Debate — Barómetro do CIS de abril de 2026"
     url: "https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html"
-    dato: "66,4% preferiría o horario de verán, fronte a un 22% que prefire o de inverno"
-  - titulo: "El Español — Sánchez propón acabar co cambio de hora"
+    dato: "«el 66,4 % opta por el horario de verano»; «el 22 % manifiesta preferir el horario de invierno»"
+  - titulo: "El Español — Sánchez propón acabar co cambio de hora (21/10/2025)"
     url: "https://www.elespanol.com/espana/politica/20251021/sanchez-creo-comision-reforma-hora-recomendo-no-plantear-cambio-horario/1003743978702_0.html"
-    dato: "López Lluch: 'non hai ningún estudo serio sobre isto'; Martín Olalla: o impacto 'pódese mitigar'"
+    dato: "López Lluch: «no hay ningún estudio serio sobre esto»; Martín Olalla: «El impacto que tiene es tan pequeño que se puede mitigar»"
   - titulo: "AASM (2020) — Daylight saving time position statement"
     url: "https://aasm.org/advocacy/position-statements/daylight-saving-time-an-american-academy-of-sleep-medicine-position-statement/"
-    dato: "Pide abolir os cambios estacionais a favor dun horario fixo de inverno todo o ano"
-  - titulo: "Sociedade Española de Sono, vía Salud a Diario"
+    dato: "«these seasonal time changes should be abolished in favor of a fixed, national, year-round standard time»"
+  - titulo: "Sociedade Española de Sono, vía Salud a Diario (27/10/2018)"
     url: "https://www.saludadiario.es/profesionales/la-sociedad-espanola-de-sueno-aconseja-suprimir-los-cambios-horarios/"
-    dato: "Recomenda manter de forma permanente o horario de inverno (GMT+1)"
+    dato: "Aconsella que «se mantenga de forma permanente el horario de invierno (GMT+1)»"
+  - titulo: "Bonmatí-Carrión et al. (2022), Biology"
+    url: "https://www.mdpi.com/2079-7737/11/8/1130"
+    dato: "«higher desynchronization tended to occur in the Spaniards» (oeste de España fronte a Coimbra)"
   - titulo: "Archivo Digital UPM — ¿Es nuestro huso horario un problema?"
     url: "https://oa.upm.es/45296/1/CCG_2017_Es-nuestro-huso-horario-un-problema.pdf"
-    dato: "Dende 1922 Canarias ten unha hora distinta á da Península por decisión estatal"
+    dato: "«En 1922, en un decreto firmado por Alfonso XIII [...] se les aplicó a estas el huso 23, uno menos que el resto»"
+  - titulo: "BOE — Constitución Española, art. 87.2"
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229"
+    dato: "As asembleas das comunidades autónomas poden solicitar do Goberno un proxecto de lei ou remitir á Mesa do Congreso unha proposición de lei"
   - titulo: "BOE — Real Decreto 236/2002"
     url: "https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221"
-    dato: "O horario oficial español (e o seu cambio estacional) fíxase por real decreto do Estado"
+    dato: "O horario de verán en España regúlase por real decreto do Estado"
   - titulo: "UPI Archives — Portugal turns back the clock (1996)"
     url: "https://www.upi.com/Archives/1996/02/16/Portugal-turns-back-the-clock/1455824446800/"
-    dato: "Portugal abandonou a hora centroeuropea en 1996 tras un experimento de catro anos"
+    dato: "Portugal abandona «a four-year experiment with Central European Time» tras «fierce pressure from parents' associations»; Guterres: «It is wrong to go against nature»"
 ---
 
-Defender que Galicia adopte a hora de Greenwich obriga a escoitar, sen atallos, as obxeccións de quen pensa que é unha mala idea. Algunhas pesan máis do que parece a primeira vista; outras, miradas de preto, resultan menos sólidas; e hai polo menos unha onde a resposta honesta é que non temos unha resposta pechada.
+Hai cinco obxeccións serias a cambiar a hora de Galicia: que crearía unha fronteira horaria dentro de España, que o turismo prefire tardes longas, que a maioría da xente quere o horario de verán, que os expertos non se poñen de acordo e que non o decide Galicia senón o Estado. Aquí están na súa versión máis forte, co que respondemos e co que non sabemos. Algunhas pesan máis do que parece; outras, miradas de preto, son menos sólidas; e polo menos nunha a resposta honesta é que non hai resposta pechada.
+
+| Obxección | Canto pesa, ao noso xuízo | Que falta saber |
+|---|---|---|
+| Fronteira horaria dentro de España | Moito: é a máis seria | Se haberá un acordo para todo o Estado |
+| O turismo prefire o verán fixo | Algo, pero non é o que pedimos | O efecto no turismo de Galicia |
+| A xente prefire o horario de verán | Moito no político | Se a preferencia cambia con información |
+| Máis de 80 anos adaptados; ciencia dividida | Algo | O impacto na saúde medido en Galicia |
+| Decídeo o Estado, non Galicia | É un feito, non unha obxección ao fondo | Se abondaría un real decreto |
 
 ## "Habería unha fronteira horaria dentro do propio Estado"
 
-**Obxección.** Se Galicia mantivese o horario de inverno mentres o resto de España segue cambiando, habería ata unha hora de diferenza con Madrid ou Barcelona durante medio ano: horarios de traballo, televisión, transporte e mercados que hoxe funcionan en bloque compliaríanse. A UE recoñece este risco a nivel xeral: segundo [El País](https://elpais.com/sociedad/2025-10-24/geopolitica-del-cambio-de-hora-una-economia-desincronizada-y-otros-temores-para-no-abolirlo-en-la-ue.html), o bloqueo no Consello persiste porque "os países saben que desincronizar os seus horarios pode acarrear perdas económicas importantes", e escoller hora propia "conleva un risco: romper a sincronización do mercado interior". A Comisión Europea, en [COM(2018) 639](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:52018PC0639), fala directamente de "risco de fragmentación".
+**Obxección.** Se Galicia quedase no horario de inverno mentres o resto de España segue cambiando, habería unha hora de diferenza con Madrid ou Barcelona de finais de marzo a finais de outubro; coa hora de Portugal, todo o ano. Horarios de traballo, televisión, transporte e mercados que hoxe funcionan en bloque complicaríanse. O risco tamén se discute en Europa: en [El País](https://elpais.com/sociedad/2025-10-24/geopolitica-del-cambio-de-hora-una-economia-desincronizada-y-otros-temores-para-no-abolirlo-en-la-ue.html), o historiador Julio Guinea Bonillo explica así o bloqueo no Consello da UE: «Los países saben que desincronizar sus horarios puede acarrear pérdidas económicas importantes». E a Comisión Europea, en [COM(2018) 639](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:52018PC0639), cita estudos que sinalan «el riesgo de fragmentación» do mercado interior se cada país vai polo seu lado.
 
-**Que respondemos.** É a obxección máis seria e non a minimizamos. Galicia cunha hora propia tería unha fronteira horaria co resto da Península, e iso ten custos que hai que estudar. Por iso pedimos que se estude en serio e de maneira coordinada co Estado, non un cambio improvisado. A opción máis ampla, que toda España volva á hora de Greenwich, xa a expuxo o Congreso en 2013 ao propoñer volver á hora de Londres, e a opción máis modesta, deixar de adiantar o reloxo no verán, non crea ningunha fronteira interna se a aplica todo o Estado.
+**Que respondemos.** É a obxección máis seria e non a minimizamos. Galicia cunha hora propia tería unha fronteira horaria co resto da Península, e iso ten custos que hai que estudar. Por iso pedimos un estudo serio e coordinado co Estado, non un cambio improvisado. Hai dúas saídas sen fronteira interna. A máis ampla, que toda España volva á hora de Greenwich: en 2013 un informe aprobado no Congreso pediu ao Goberno un estudo «de modo que se vuelva a vincular al que marca el huso horario de Greenwich» ([RTVE](https://www.rtve.es/noticias/20130926/huso-horario-espana-conciliacion-laboral/751584.shtml)). A máis modesta, deixar de adiantar o reloxo no verán en todo o Estado.
 
-**Que non sabemos.** Se ese consenso estatal chegará a producirse: o informe de 2019 admite que "a opinión dos expertos [...] non é unánime nin concluínte", e sen vontade política clara, o risco dunha Galicia descolgada segue enriba da mesa.
+**Que non sabemos.** Se ese acordo para todo o Estado chegará. O informe de 2019 admite que «la opinión de los expertos sobre el cambio de hora estacional no es unánime ni concluyente» ([La Moncloa](https://www.lamoncloa.gob.es/consejodeministros/paginas/enlaces/220319-enlacehorario.aspx)), e sen vontade política o risco dunha Galicia descolgada segue enriba da mesa.
 
 ## "O verán fixo é bo para o turismo"
 
-**Obxección.** A Comisión de 2019, recollida por [La Moncloa](https://www.lamoncloa.gob.es/consejodeministros/paginas/enlaces/220319-enlacehorario.aspx), cita "expertos favorables a manter fixo o horario de verán, tendo en conta un previsible impacto negativo no sector turístico, que representa arredor dun 12% do noso PIB". Con ese peso económico, recortar tardes de sol parece caro.
+**Obxección.** O mesmo informe de 2019 recolle que hai «expertos favorables a mantener fijo el horario de verano, teniendo en cuenta un previsible impacto negativo en el sector turístico, que representa en torno a un 12% de nuestro PIB». Con ese peso económico, recortar tardes de sol parece caro.
 
-**Que respondemos.** O propio informe recoñece que esa postura "non é unánime nin concluínte". E o argumento turístico non borra o xeográfico: en Galicia, mesmo con horario de verán, en decembro o sol nace ás 9:01 e pon ás 18:02. Amañecer máis tarde en inverno ten un custo cotián que as estatísticas de turismo non recollen.
+**Que respondemos.** O argumento turístico pide o horario de verán todo o ano, e iso é xusto o que en Galicia máis se nota no inverno. En Santiago, o 21 de decembro o sol sae, co horario actual, ás [9:01](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026). Co verán fixo sairía unha hora máis tarde:
 
-**Que non sabemos.** Canto pesaría ese impacto turístico especificamente en Galicia con horario de inverno permanente: a única cifra que coñecemos é a xeral do 12% do PIB estatal.
+| Santiago, 21 de decembro | Amencer | Solpor |
+|---|---|---|
+| Hora de Portugal | 8:01 | 17:02 |
+| Horario actual (inverno, UTC+1) | 9:01 | 18:02 |
+| Verán todo o ano (UTC+2) | 10:01 | 19:02 |
+
+*Cálculo propio co método da NOAA para Santiago (42,88° N, 8,53° O); o amencer actual coincide con timeanddate.*
+
+Por iso a nosa proposta mínima non é o verán fixo senón quedar no horario de inverno. Ese mesmo informe recolle que outra parte dos expertos prefire o horario fixo de inverno «atendiendo, principalmente, a criterios de salud y uso de horas de sol».
+
+**Que non sabemos.** Canto pesaría o impacto no turismo de Galicia con horario de inverno todo o ano ou coa hora de Portugal. A única cifra que temos é a do 12 % do PIB de toda España.
 
 ## "A xente prefire o horario de verán"
 
-**Obxección.** É o dato máis incómodo: segundo o CIS de abril 2026, citado por [El Debate](https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html), un 66,4% dos españois prefire o horario de verán, fronte a un 22% que prefire o inverno. Defender a hora de Greenwich vai, hoxe, a contracorrente da opinión maioritaria.
+**Obxección.** É o dato máis incómodo. No barómetro do CIS de abril de 2026, segundo [El Debate](https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html), «el 66,4 % opta por el horario de verano» e «el 22 % manifiesta preferir el horario de invierno». Defender a hora de Greenwich vai, hoxe, contra a opinión maioritaria.
 
-**Que respondemos.** Admitímolo sen paliativos: a opinión pública actual está en contra. Pero preferir tardes longas non é o mesmo que dicir que ese horario é o máis saudable. A Sociedade Española de Sono, [recollida por Salud a Diario](https://www.saludadiario.es/profesionales/la-sociedad-espanola-de-sueno-aconseja-suprimir-los-cambios-horarios/), pide manter "de forma permanente o horario de inverno (GMT+1)", advertindo que con verán fixo "o amencer non se produciría antes das 9:30 horas durante o inverno" nalgunhas cidades. A AASM vai máis alá: pide "abolir" os cambios estacionais "a favor dun horario estándar fixo, nacional, de todo o ano" (é dicir, sen adianto de verán), porque o horario de verán "está menos aliñado coa bioloxía circadiana humana". Pódese preferir a sensación da tarde longa e, sen sabelo, escoller o horario peor aliñado co propio reloxo biolóxico.
+**Que respondemos.** Admitímolo sen paliativos: a opinión pública actual está en contra. Pero preferir tardes longas non é o mesmo que escoller o horario máis saudable. A Sociedade Española de Sono aconsellou en 2018 que «se mantenga de forma permanente el horario de invierno (GMT+1)» e advertiu que co de verán «en algunas ciudades españolas el amanecer no se produciría antes de las 9:30 horas durante el invierno» ([Salud a Diario](https://www.saludadiario.es/profesionales/la-sociedad-espanola-de-sueno-aconseja-suprimir-los-cambios-horarios/)). En Estados Unidos, a Academia Americana de Medicina do Sono ([AASM](https://aasm.org/advocacy/position-statements/daylight-saving-time-an-american-academy-of-sleep-medicine-position-statement/)) pide abolir os cambios «in favor of a fixed, national, year-round standard time» (un horario fixo de inverno todo o ano), porque o de verán «is less aligned with human circadian biology» (está peor aliñado coa bioloxía circadiana humana). Pódese preferir a tarde longa e, sen sabelo, escoller o horario peor aliñado co propio reloxo biolóxico.
 
-**Que non sabemos.** Se esa preferencia mudaría con máis información sobre o desfase solar, ou se é estable teña a información que teña. O CIS mide o que a xente quere, non por que o quere.
+**Que non sabemos.** Se esa preferencia cambiaría con máis información sobre o desfase solar ou seguiría igual. O CIS mide o que a xente quere, non por que o quere.
 
-**Velo co teu horario.** Ningún reloxo dá máis luz: só a move da mañá á tarde. Na ferramenta [Mañá ou tarde?](/ferramentas/luz/) escolles cidade, hora de saída e hora de remate, e ves cantos días sairías antes do amencer e cantos terías sol ao rematar con cada horario, verán todo o ano incluído.
+**Velo co teu horario.** Ningún reloxo dá máis luz: só a move da mañá á tarde. Na ferramenta [Mañá ou tarde?](/ferramentas/luz/) escolles cidade, a que hora saes e a que hora rematas, e ves cantos días sairías antes do amencer e cantos terías sol ao rematar con cada horario, verán todo o ano incluído.
 
-## "Xa levamos 80 anos adaptados e os científicos non se poñen de acordo"
+## "Levamos máis de 80 anos adaptados e os científicos non se poñen de acordo"
 
-**Obxección.** O informe de 2019 recolle que, tras 80 anos co horario actual, "a poboación española desenvolveu unha adecuación [...] e non hai suficientes razóns para modificalo". A iso súmanse voces concretas: Guillermo López Lluch afirma, segundo [El Español](https://www.elespanol.com/espana/politica/20251021/sanchez-creo-comision-reforma-hora-recomendo-no-plantear-cambio-horario/1003743978702_0.html), que "non hai ningún estudo serio sobre isto"; José María Martín Olalla, que o impacto "pódese mitigar". Non é un argumento menor.
+**Obxección.** O informe de 2019 di que os expertos «no plantean el cambio del huso horario» e que, «tras mantener el actual durante 80 años, la población española ha desarrollado una adecuación a ese horario y no hay suficientes razones para modificarlo». A súa proposta foi «no producir ningún cambio precipitado en los husos horarios mientras no exista un consenso compartido…» ([La Moncloa](https://www.lamoncloa.gob.es/consejodeministros/paginas/enlaces/220319-enlacehorario.aspx)). Hai voces concretas nesa liña: Guillermo López Lluch, catedrático da Universidade Pablo de Olavide, di en [El Español](https://www.elespanol.com/espana/politica/20251021/sanchez-creo-comision-reforma-hora-recomendo-no-plantear-cambio-horario/1003743978702_0.html) que «no hay ningún estudio serio sobre esto», e José María Martín Olalla, da Universidade de Sevilla, que «el impacto que tiene es tan pequeño que se puede mitigar». Non é un argumento menor.
 
-**Que respondemos.** Respectamos estas posicións como parte lexítima do debate científico. Pero hai outras voces en sentido oposto: Bonmatí-Carrión e colegas (Biology, 2022) compararon maiores en Lugo, Ponferrada e Huelva cos de Coimbra e atoparon "maior desincronización [...] nos españois" que nos portugueses. E a propia AASM, aínda recoñecendo que os efectos crónicos "non foron ben estudados", conclúe igualmente que o verán permanente está peor aliñado coa nosa bioloxía. Que un costume leve 80 anos non demostra que sexa óptimo.
+**Que respondemos.** Son posicións lexítimas do debate científico. Hai outras en sentido oposto. [Bonmatí-Carrión e colegas (Biology, 2022)](https://www.mdpi.com/2079-7737/11/8/1130) compararon persoas xubiladas de Lugo, Ponferrada e Huelva coas de Coimbra, que vive coa hora de Portugal, e observaron que a desincronización do ritmo circadiano «tended to occur» (tendía a ser maior) no grupo español. É unha tendencia en persoas maiores, non unha proba de dano. E a AASM, aínda que recoñece que os efectos crónicos do verán permanente «have not been well studied» (non se estudaron ben), conclúe igualmente que está peor aliñado coa nosa bioloxía. Que un costume dure 80 anos non demostra que sexa o mellor.
 
-**Que non sabemos.** Non coñecemos ningún estudo concluínte que mida o tamaño real do impacto sanitario en Galicia. López Lluch e Martín Olalla teñen argumentos serios; as fontes que recollemos apuntan na dirección contraria, pero finxir que a ciencia xa o resolveu sería deshonesto.
+**Que non sabemos.** Non coñecemos ningún estudo concluínte que mida o impacto real na saúde en Galicia. López Lluch e Martín Olalla teñen argumentos serios; as fontes que reunimos apuntan en dirección contraria, pero finxir que a ciencia xa o resolveu sería deshonesto. O que si está medido e o que non, en [Amenceres tardíos, sono e saúde](/artigos/amenceres-tardios-sono-e-saude/).
 
-## "Isto non o decide Galicia, decídeo Madrid"
+## "Isto non o decide Galicia, decídeo o Estado"
 
-**Obxección.** Aínda que houbese consenso galego, o horario non é competencia autonómica.
+**Obxección.** Aínda que houbese consenso en Galicia, a hora oficial non é competencia autonómica.
 
-**Que respondemos.** É certo: o horario oficial español, e o seu cambio estacional, fíxase por real decreto do Estado, como fai o [Real Decreto 236/2002](https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221). O precedente de Canarias mostra que si cabe un tratamento diferenciado: desde 1922 aplicóuselle "o fuso 23, un menos que o resto de España", segundo o [documento da UPM](https://oa.upm.es/45296/1/CCG_2017_Es-nuestro-huso-horario-un-problema.pdf) — decisión do Estado, non das illas.
+**Que respondemos.** É certo: o horario de verán regúlase por real decreto do Estado, hoxe o [Real Decreto 236/2002](https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221). Galicia pode pedilo por canles formais: o Parlamento de Galicia pode solicitar ao Goberno un proxecto de lei ou remitir ao Congreso unha proposición de lei ([CE, art. 87.2](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229)); explicámolo coas normas en [Quen pode cambiar a hora de Galicia? Decide o Estado](/artigos/quen-pode-cambiar-a-hora-de-galicia/). Canarias mostra que cabe unha hora distinta dentro de España: segundo o [documento da UPM](https://oa.upm.es/45296/1/CCG_2017_Es-nuestro-huso-horario-un-problema.pdf), en 1922 un decreto asinado por Afonso XIII aplicou ás illas «el huso 23, uno menos que el resto». Foi unha decisión do Estado, non das illas.
 
-**Que non sabemos.** Aínda non analizamos con fontes xurídicas as vías concretas polas que Galicia podería impulsar ese cambio; farémolo nun artigo propio. Preferimos non afirmar o que non está verificado e quedarnos co certo: a decisión final é estatal, e xa hai un precedente de trato diferenciado por territorio.
+**Que non sabemos.** Se ao Goberno lle abondaría un real decreto para dar a Galicia unha hora distinta ou se faría falta unha lei: non atopamos un informe xurídico que o diga. Tampouco localizamos na Gaceta de Madrid o decreto de 1922 de Canarias; citámolo a través da UPM.
 
 ## Por que seguimos pensando que paga a pena
 
-O risco de fragmentación, a preferencia maioritaria polo verán, as voces científicas prudentes, a competencia estatal: todo iso pesa. E segue habendo un feito xeográfico que non desaparece: Galicia está máis ao oeste, e iso xera un desfase solar real, medible en minutos e graos. Portugal viviu o experimento contrario e volveu atrás en 1996, cando Guterres recoñeceu que "hai vantaxes indubidables en achegar a hora legal á hora solar" e que "é un erro ir contra a natureza", segundo [UPI](https://www.upi.com/Archives/1996/02/16/Portugal-turns-back-the-clock/1455824446800/). A Sociedade Española de Sono e a AASM, cada unha co seu matiz, coinciden en que o horario actual non está ben aliñado coa nosa bioloxía. Sopesado todo xunto, séguenos parecendo máis peso do que teñen as obxeccións, mesmo recoñecendo, como aquí, onde son máis débiles do que un discurso pechado querería facer crer.
+O risco de fragmentación, a preferencia maioritaria polo verán, as voces científicas prudentes, a competencia do Estado: todo iso pesa. E segue en pé un feito xeográfico: Galicia está máis ao oeste, e iso xera un desfase solar real, medible en minutos e graos ([Galicia está ao oeste de Greenwich](/artigos/galicia-ao-oeste-de-greenwich/)). Portugal probou a hora centroeuropea e en 1996 abandonou «a four-year experiment» tras a presión das asociacións de nais e pais, que se queixaban de que os nenos ían á escola de noite, segundo [UPI](https://www.upi.com/Archives/1996/02/16/Portugal-turns-back-the-clock/1455824446800/), que recolle estas palabras de António Guterres, daquela primeiro ministro: «There are undoubted advantages in bringing legal time back closer to solar time» (hai vantaxes indubidables en volver achegar a hora legal á hora solar) e «It is wrong to go against nature» (é un erro ir contra a natureza). A Sociedade Española de Sono e a AASM, cada unha no seu país, coinciden en recomendar o horario de inverno todo o ano. Sopesado todo, séguenos parecendo que as razóns pesan máis ca as obxeccións, aínda recoñecendo, como aquí, onde as obxeccións son fortes.
