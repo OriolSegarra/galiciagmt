@@ -3,7 +3,7 @@
  * Uso: node scripts/figuras.ts
  */
 import { writeFileSync } from 'node:fs';
-import { amencer, hhmm } from '../src/lib/sol.ts';
+import { amencer, solpor, hhmm } from '../src/lib/sol.ts';
 import { cidades } from '../src/data/cidades.ts';
 
 const INK = '#111417', MUTED = '#6b6f74', RULE = '#cfc8b8', BLUE = '#0d3b66', SUN = '#e8a33d', PAPER = '#f3f0e8';
@@ -215,11 +215,95 @@ function lisboa(lang: L): string {
   return s;
 }
 
+// ---------- Figura 6: o día máis curto (21/12/2026), luz de leste a oeste ----------
+const curtas = ['Xirona', 'Palma', 'Barcelona', 'Valencia', 'Zaragoza', 'Murcia', 'Bilbao', 'Madrid', 'Granada', 'Valladolid', 'Sevilla', 'Oviedo', 'Badaxoz', 'Lugo', 'Ourense', 'A Coruña', 'Santiago', 'Vigo'];
+function diaCurto(lang: L): string {
+  const T = {
+    gl: { t: 'O día máis curto de 2026 (21 de decembro), de leste a oeste', s: 'Barra: horas de sol coa hora oficial actual (CET). Marca: mediodía solar.', fonte: 'Cálculo propio (método NOAA, ±1-2 min). Coordenadas: Wikidata.', desc: 'Gráfico: de que hora a que hora hai sol o 21 de decembro de 2026 en 18 cidades, de Xirona a Vigo' },
+    es: { t: 'El día más corto de 2026 (21 de diciembre), de este a oeste', s: 'Barra: horas de sol con la hora oficial actual (CET). Marca: mediodía solar.', fonte: 'Cálculo propio (método NOAA, ±1-2 min). Coordenadas: Wikidata.', desc: 'Gráfico: de qué hora a qué hora hay sol el 21 de diciembre de 2026 en 18 ciudades, de Girona a Vigo' },
+  }[lang];
+  const W = 760, rowH = 26, top = 96, left = 120, right = 54;
+  const H = top + curtas.length * rowH + 44;
+  const x0 = 7.5 * 60, x1 = 18.75 * 60;
+  const X = (m: number) => left + ((m - x0) / (x1 - x0)) * (W - left - right);
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.desc)}" ${FONT}>`;
+  s += `<rect width="${W}" height="${H}" fill="${PAPER}"/>`;
+  s += `<text x="20" y="32" font-size="20" font-weight="800" fill="${INK}">${esc(T.t)}</text>`;
+  s += `<text x="20" y="56" font-size="13" fill="${MUTED}">${esc(T.s)}</text>`;
+  for (let m = 8 * 60; m <= 18 * 60; m += 60) {
+    s += `<line x1="${X(m)}" x2="${X(m)}" y1="${top - 8}" y2="${top + curtas.length * rowH}" stroke="${RULE}" stroke-width="1"/>`;
+    s += `<text x="${X(m)}" y="${top - 14}" font-size="12" text-anchor="middle" fill="${MUTED}">${hhmm(m)}</text>`;
+  }
+  curtas.forEach((n, i) => {
+    const c = cidades.find((k) => k.gl === n)!;
+    const y = top + i * rowH + rowH / 2;
+    const a = amencer(dia, c.lat, c.lon, 'actual');
+    const p = solpor(dia, c.lat, c.lon, 'actual');
+    const gal = !!c.galicia;
+    const col = gal ? BLUE : INK;
+    const nome = lang === 'gl' ? c.gl : c.es;
+    s += `<text x="${left - 12}" y="${y + 4}" font-size="14" text-anchor="end" font-weight="${gal ? 800 : 500}" fill="${col}">${esc(nome)}</text>`;
+    s += `<rect x="${X(a)}" y="${y - 7}" width="${X(p) - X(a)}" height="14" fill="${gal ? BLUE : SUN}"/>`;
+    const mid = X((a + p) / 2);
+    s += `<line x1="${mid}" x2="${mid}" y1="${y - 7}" y2="${y + 7}" stroke="${gal ? PAPER : INK}" stroke-width="2"/>`;
+    s += `<text x="${X(a) - 6}" y="${y + 4}" font-size="11" text-anchor="end" fill="${col}">${hhmm(a)}</text>`;
+    s += `<text x="${X(p) + 6}" y="${y + 4}" font-size="11" fill="${col}">${hhmm(p)}</text>`;
+  });
+  s += `<text x="20" y="${H - 14}" font-size="11" fill="${MUTED}">${esc(T.fonte)}</text></svg>`;
+  return s;
+}
+
+// ---------- Figura 7: Santiago, do 1/12 ao 31/1: amencer e solpor ----------
+function santiagoInverno(lang: L): string {
+  const T = {
+    gl: { t: 'Santiago, de decembro a xaneiro: o amencer máis serodio chega en xaneiro', a: 'Amencer', p: 'Solpor', d21: '21/12', meses: ['1 dec', '15 dec', '1 xan', '15 xan', '31 xan'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), hora oficial actual (CET).', desc: 'Gráfico: hora do amencer e do solpor en Santiago cada día do 1 de decembro de 2026 ao 31 de xaneiro de 2027' },
+    es: { t: 'Santiago, de diciembre a enero: el amanecer más tardío llega en enero', a: 'Amanecer', p: 'Atardecer', d21: '21/12', meses: ['1 dic', '15 dic', '1 ene', '15 ene', '31 ene'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), hora oficial actual (CET).', desc: 'Gráfico: hora del amanecer y del atardecer en Santiago cada día del 1 de diciembre de 2026 al 31 de enero de 2027' },
+  }[lang];
+  const c = cidades.find((k) => k.gl === 'Santiago')!;
+  const N = 62;
+  const ds = Array.from({ length: N }, (_, i) => new Date(Date.UTC(2026, 11, 1 + i, 12)));
+  const am = ds.map((d) => amencer(d, c.lat, c.lon, 'actual'));
+  const so = ds.map((d) => solpor(d, c.lat, c.lon, 'actual'));
+  const W = 760, l = 60, r = 70, H = 480;
+  const X = (i: number) => l + (i / (N - 1)) * (W - l - r);
+  const panel = (vals: number[], y0: number, h: number, lo: number, hi: number, lab: string, col: string, ext: 'max' | 'min') => {
+    const Y = (m: number) => y0 + h - ((m - lo) / (hi - lo)) * h;
+    let o = `<text x="20" y="${y0 - 20}" font-size="14" font-weight="700" fill="${INK}">${esc(lab)}</text>`;
+    for (let m = lo; m <= hi; m += 10) {
+      o += `<line x1="${l}" x2="${W - r}" y1="${Y(m)}" y2="${Y(m)}" stroke="${RULE}"/>`;
+      o += `<text x="${l - 8}" y="${Y(m) + 4}" font-size="11" text-anchor="end" fill="${MUTED}">${hhmm(m)}</text>`;
+    }
+    o += `<polyline fill="none" stroke="${col}" stroke-width="3" points="${vals.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ')}"/>`;
+    const rr = vals.map((v) => Math.round(v));
+    const tgt = ext === 'max' ? Math.max(...rr) : Math.min(...rr);
+    const idx = rr.map((v, i) => (v === tgt ? i : -1)).filter((i) => i >= 0);
+    const mi = idx[Math.floor(idx.length / 2)];
+    o += `<circle cx="${X(mi)}" cy="${Y(vals[mi])}" r="5" fill="${SUN}"/>`;
+    o += `<text x="${X(mi)}" y="${Y(vals[mi]) + (ext === 'max' ? -12 : 20)}" font-size="12" font-weight="700" text-anchor="middle" fill="${INK}">${hhmm(tgt)}</text>`;
+    o += `<circle cx="${X(20)}" cy="${Y(vals[20])}" r="5" fill="${INK}"/>`;
+    o += `<text x="${X(20)}" y="${Y(vals[20]) + (ext === 'max' ? 20 : -12)}" font-size="12" text-anchor="middle" fill="${INK}">${esc(T.d21)}: ${hhmm(vals[20])}</text>`;
+    return o;
+  };
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.desc)}" ${FONT}>`;
+  s += `<rect width="${W}" height="${H}" fill="${PAPER}"/>`;
+  s += `<text x="20" y="32" font-size="20" font-weight="800" fill="${INK}">${esc(T.t)}</text>`;
+  s += panel(am, 100, 120, 8 * 60 + 40, 9 * 60 + 10, T.a, BLUE, 'max');
+  s += panel(so, 290, 120, 17 * 60 + 50, 18 * 60 + 50, T.p, INK, 'min');
+  [0, 14, 31, 45, 61].forEach((i, k) => {
+    s += `<line x1="${X(i)}" x2="${X(i)}" y1="${100}" y2="${410}" stroke="${RULE}" stroke-dasharray="2 3"/>`;
+    s += `<text x="${X(i)}" y="430" font-size="12" text-anchor="middle" fill="${MUTED}">${T.meses[k]}</text>`;
+  });
+  s += `<text x="20" y="${H - 14}" font-size="11" fill="${MUTED}">${esc(T.fonte)}</text></svg>`;
+  return s;
+}
+
 for (const lang of ['gl', 'es'] as const) {
   writeFileSync(`public/img/gradiente-amencer-${lang}.svg`, gradiente(lang));
   writeFileSync(`public/img/amencer-santiago-ano-${lang}.svg`, anual(lang));
   writeFileSync(`public/img/amencer-santiago-tres-horarios-${lang}.svg`, escenarios(lang));
   writeFileSync(`public/img/colexio-amencer-${lang}.svg`, colexio(lang));
   writeFileSync(`public/img/amencer-lisboa-santiago-${lang}.svg`, lisboa(lang));
+  writeFileSync(`public/img/dia-mais-curto-${lang}.svg`, diaCurto(lang));
+  writeFileSync(`public/img/santiago-inverno-${lang}.svg`, santiagoInverno(lang));
 }
 console.log('ok');
