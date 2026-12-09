@@ -1,4 +1,4 @@
-# RESUMEN — última ejecución (2026-12-08)
+# RESUMEN — última ejecución (2026-12-09)
 
-Publicados los dos borradores pendientes tras una vuelta final del verificador (APTO): «Día más corto del año 2026: a qué hora amanece y anochece» (https://galiciagmt.es/es/articulos/dia-mas-corto-del-ano-2026/), tabla de 52 ciudades el 21/12 y dos gráficos, y la auditoría de «Los contraargumentos» (https://galiciagmt.es/es/articulos/los-contraargumentos/), con citas corregidas y título SEO. Build OK (161 páginas).
-Siguiente: N-11 (5/6) en cambio-de-hora-octubre-2026 o partidos; después N-13 (moción descargable). N-7 (medición en PostHog) sigue esperando a Oriol.
+Publicada la auditoría de «Cambio de hora en Galicia: por qué atrasar el reloj en octubre no basta» (https://galiciagmt.es/es/articulos/cambio-de-hora-octubre-2026/): plazo corregido (más de ocho años sin aprobar la directiva), contexto de la propuesta española de 2025 y del nuevo estudio de la Comisión, y el sesgo de la consulta de 2018 (70 % de respuestas desde Alemania; el 54 % de quienes querían abolir el cambio prefería el verano). Verificador APTO a la 2ª; build OK (161 páginas).
+Siguiente: N-11 (6/6) en partidos o mocion; después N-13 (moción descargable). N-7 (medición en PostHog) sigue esperando a Oriol.
