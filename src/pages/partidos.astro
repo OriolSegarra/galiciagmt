@@ -1,5 +1,21 @@
 ---
 import Prose from '../views/Prose.astro';
+import { amencer, solpor, hhmm, type Escenario } from '../lib/sol';
+import { cidades } from '../data/cidades';
+
+const stgo = cidades.find((c) => c.es === 'Santiago')!;
+const inverno = new Date(Date.UTC(2026, 11, 21, 12));
+const veran = new Date(Date.UTC(2027, 5, 21, 12));
+const h = (d: Date, e: Escenario) => ({
+  a: hhmm(amencer(d, stgo.lat, stgo.lon, e)),
+  p: hhmm(solpor(d, stgo.lat, stgo.lon, e)),
+});
+const opc: { id: string; esc: Escenario }[] = [
+  { id: 'A', esc: 'portugal' },
+  { id: 'B', esc: 'senVeran' },
+  { id: 'C', esc: 'actual' },
+];
+const filas = opc.map((o) => ({ ...o, inv: h(inverno, o.esc), ver: h(veran, o.esc) }));
 ---
 
 <Prose
@@ -33,23 +49,51 @@ import Prose from '../views/Prose.astro';
       <tr>
         <th scope="row">A. Hora de Greenwich (Europe/Lisbon)</th>
         <td>Galicia pasa a UTC+0 en inverno e UTC+1 en verán, como Portugal e Canarias. En Portugal, segundo o <a href="https://oal.ul.pt/hora-legal/legislacao/">Observatório Astronómico de Lisboa</a>, a hora de inverno é UTC e a de verán UTC+1.</td>
-        <td>O 21 de decembro o sol sairía en Santiago ás 8:01 (<a href="/artigos/portugal-e-canarias/">cálculo propio</a>, restando unha hora ao dato de timeanddate). Hai precedentes: Canarias ten <a href="https://oa.upm.es/45296/1/CCG_2017_Es-nuestro-huso-horario-un-problema.pdf">unha hora menos desde 1922</a> e Portugal <a href="https://www.upi.com/Archives/1996/02/16/Portugal-turns-back-the-clock/1455824446800/">volveu á hora de Greenwich en 1996</a>.</td>
-        <td>O solpor adiántase unha hora: en Vigo, o 15 de xaneiro de 2027 pasaría das 18:26 ás 17:26 (<a href="/artigos/preguntas-frecuentes/">cálculo propio</a>). Crearía unha fronteira horaria terrestre co resto da Península, sen equivalente exacto en Portugal nin en Canarias (<a href="/artigos/portugal-e-canarias/">Portugal e Canarias</a>). Segundo o <a href="https://elpais.com/sociedad/2025-10-24/geopolitica-del-cambio-de-hora-una-economia-desincronizada-y-otros-temores-para-no-abolirlo-en-la-ue.html">El País</a>, escoller hora propia conleva o risco de romper a sincronización do mercado interior.</td>
+        <td>O 21 de decembro o sol sairía en Santiago ás 8:01 (<a href="/artigos/portugal-e-canarias/">cálculo propio</a>, restando unha hora ao dato de timeanddate). Hai precedentes: Canarias ten unha hora menos que a Península (segundo o <a href="https://oa.upm.es/45296/1/CCG_2017_Es-nuestro-huso-horario-un-problema.pdf">documento da UPM</a>, recibiu o seu fuso por decreto en 1922) e Portugal <a href="https://www.upi.com/Archives/1996/02/16/Portugal-turns-back-the-clock/1455824446800/">volveu á hora de Greenwich en 1996</a>.</td>
+        <td>O sol poríase unha hora antes no reloxo: en Vigo, o 15 de xaneiro de 2027 pasaría das <a href="https://www.timeanddate.com/sun/spain/vigo?month=1&amp;year=2027">18:27</a> ás 17:27 (restando unha hora; ver <a href="/artigos/preguntas-frecuentes/">Preguntas frecuentes</a>). Crearía unha fronteira horaria terrestre co resto da Península, sen equivalente exacto en Portugal nin en Canarias (<a href="/artigos/portugal-e-canarias/">Portugal e Canarias</a>). Segundo <a href="https://elpais.com/sociedad/2025-10-24/geopolitica-del-cambio-de-hora-una-economia-desincronizada-y-otros-temores-para-no-abolirlo-en-la-ue.html">El País</a>, escoller hora propia conleva o risco de romper a sincronización do mercado interior.</td>
       </tr>
       <tr>
         <th scope="row">B. UTC+1 todo o ano, sen horario de verán</th>
         <td>Galicia queda co horario de inverno actual e non adianta o reloxo en marzo.</td>
-        <td>A <a href="https://www.saludadiario.es/profesionales/la-sociedad-espanola-de-sueno-aconseja-suprimir-los-cambios-horarios/">Sociedade Española de Sono</a> recomenda manter de forma permanente o horario de inverno (GMT+1), e a <a href="https://aasm.org/advocacy/position-statements/daylight-saving-time-an-american-academy-of-sleep-medicine-position-statement/">AASM</a> pide un horario estándar fixo, nacional, todo o ano. Se o adopta todo o Estado, non crea fronteira interna co resto da Península, segundo <a href="/artigos/os-contraargumentos/">Os contraargumentos</a>.</td>
-        <td>Non resolve o amencer tardío de decembro: 9:01 en Santiago. Se o adoptase só Galicia, habería unha hora de diferenza con Madrid de marzo a outubro. O <a href="https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html">CIS de abril de 2026</a> recolle que un 66,4% preferiría o horario de verán fixo, fronte a un 22% que prefire o de inverno. Depende dunha decisión estatal e, en parte, do debate europeo, parado desde 2018.</td>
+        <td>A <a href="https://www.saludadiario.es/profesionales/la-sociedad-espanola-de-sueno-aconseja-suprimir-los-cambios-horarios/">Sociedade Española de Sono</a> recomendou en 2018 manter de forma permanente o horario de inverno (GMT+1), e a <a href="https://aasm.org/advocacy/position-statements/daylight-saving-time-an-american-academy-of-sleep-medicine-position-statement/">AASM</a> (Academia Americana de Medicina do Sono, EUA) pide un horario estándar fixo, nacional, todo o ano. Se o adopta todo o Estado, non crea fronteira interna co resto da Península, segundo <a href="/artigos/os-contraargumentos/">Os contraargumentos</a>.</td>
+        <td>Non resolve o amencer tardío de decembro: 9:01 en Santiago. Se o adoptase só Galicia, habería unha hora de diferenza con Madrid de marzo a outubro. O <a href="https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html">CIS de abril de 2026</a> recolle que un 66,4 % preferiría o horario de verán fixo, fronte a un 22 % que prefire o de inverno. Depende dunha decisión estatal e, en parte, do debate europeo: o Consello da UE <a href="https://www.consilium.europa.eu/es/policies/seasonal-time-changes/">non adoptou unha decisión</a> sobre a proposta de 2018.</td>
       </tr>
       <tr>
         <th scope="row">C. Manter a situación actual ou o que decida a UE</th>
         <td>Sen cambios en Galicia; se a UE aproba algún día acabar co cambio estacional, cada Estado escollería hora fixa.</td>
-        <td>O informe de 2019 recollido por <a href="https://www.lamoncloa.gob.es/consejodeministros/paginas/enlaces/220319-enlacehorario.aspx">La Moncloa</a> sinala que o turismo representa arredor dun 12% do PIB e cita expertos favorables a manter fixo o horario de verán. Segundo ese informe, a opinión dos expertos non é unánime nin concluínte. Non hai fronteira horaria. O CIS recolle unha maioría favorable ao horario de verán, aínda que un 65,7% preferiría acabar co cambio de hora (<a href="https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html">El Debate</a>).</td>
-        <td>Mantén o desfase solar de Galicia no inverno. Se a UE ou o Estado escolleran o verán permanente (UTC+2), o sol sairía en Santiago despois das 10:00 durante 32 días do ano, segundo o <a href="/artigos/cambio-de-hora-outubro-2026/">noso cálculo</a>.</td>
+        <td>O informe de 2019 recollido por <a href="https://www.lamoncloa.gob.es/consejodeministros/paginas/enlaces/220319-enlacehorario.aspx">La Moncloa</a> sinala que o turismo representa arredor dun 12 % do PIB e cita expertos favorables a manter fixo o horario de verán. Segundo ese informe, a opinión dos expertos non é unánime nin concluínte. Non hai fronteira horaria. Se a UE escollese o verán fixo, coincidiría co que prefire un 66,4 % no CIS de abril de 2026 (<a href="https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html">El Debate</a>).</td>
+        <td>Mantén o desfase solar de Galicia no inverno e o cambio de hora dúas veces ao ano, que un 65,7 % quere eliminar segundo o mesmo CIS (<a href="https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html">El Debate</a>). Se a UE ou o Estado escolleran o verán permanente (UTC+2), o sol sairía en Santiago despois das 10:00 durante 32 días do ano, segundo o <a href="/artigos/cambio-de-hora-outubro-2026/">noso cálculo</a>.</td>
       </tr>
     </tbody>
   </table>
+
+  <h2>Santiago con cada opción</h2>
+  <p>Amencer e solpor en Santiago o día máis curto e o máis longo do ano, con cada unha das tres opcións. A e B coinciden no verán; B e C coinciden no inverno.</p>
+  <table>
+    <caption class="visually-hidden">Amencer e solpor en Santiago o 21 de decembro de 2026 e o 21 de xuño de 2027 con cada opción</caption>
+    <thead>
+      <tr>
+        <th scope="col">Opción</th>
+        <th scope="col">21/12/2026 amence</th>
+        <th scope="col">21/12/2026 solpor</th>
+        <th scope="col">21/6/2027 amence</th>
+        <th scope="col">21/6/2027 solpor</th>
+      </tr>
+    </thead>
+    <tbody>
+      {filas.map((f) => (
+        <tr>
+          <th scope="row">{f.id}</th>
+          <td>{f.inv.a}</td>
+          <td>{f.inv.p}</td>
+          <td>{f.ver.a}</td>
+          <td>{f.ver.p}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>Cálculo propio co método da NOAA (marxe de ±1 minuto), o mesmo da <a href="/ferramentas/amencer/?esc=actual&amp;data=12-21&amp;lim=480&amp;cidade=santiago">ferramenta de amenceres</a>, que permite cambiar de data, cidade e horario.</p>
+
   <p>Hai obxeccións e dúbidas sen resolver en <a href="/artigos/os-contraargumentos/">Os contraargumentos</a>, por exemplo que non coñecemos un estudo concluínte do impacto sanitario en Galicia nin unha cifra do impacto turístico galego.</p>
 
   <h2>Quen decide e por que vía</h2>
@@ -57,8 +101,8 @@ import Prose from '../views/Prose.astro';
     <li><strong>Quen decide.</strong> O Estado. O <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229">artigo 149.1.12.ª da Constitución</a> reserva ao Estado a «determinación de la hora oficial». A base da hora legal é o tempo universal coordinado, segundo o <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-1992-26093">Real Decreto 1308/1992</a>, e o <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221">Real Decreto 236/2002</a> recoñece dúas horas oficiais (Península e Baleares, e Canarias) e regula o horario de verán, en transposición da Directiva 2000/84/CE.</li>
     <li><strong>Trámite.</strong> O Parlamento de Galicia pode pedirlle ao Goberno un proxecto de lei ou presentar unha proposición de lei ante a Mesa do Congreso (<a href="https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229">CE, art. 87.2</a>; <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-1981-9564">Estatuto, art. 10.1.f</a>). Non atopamos ningún informe xurídico que diga se abondaría cun real decreto ou se faría falta unha lei, nin a norma orixinal que fixou a hora de Canarias. Non o damos por sentado (<a href="/artigos/quen-pode-cambiar-a-hora-de-galicia/">Quen pode cambiar a hora de Galicia?</a>).</li>
     <li><strong>Concellos.</strong> Poden pedir ao Estado que estude a cuestión: temos unha <a href="/mocion/">moción modelo</a>. Non cambia a hora, só deixa constancia da petición.</li>
-    <li><strong>Parlamento e Xunta.</strong> Segundo o artigo citado, ningunha institución autonómica ou local pode fixar a hora de Galicia, pero nada impide pedila, aprobar iniciativas ou pronunciarse. Non temos fonte sobre o instrumento parlamentario concreto, polo que non o indicamos.</li>
-    <li><strong>Ruta europea.</strong> O cambio estacional vén dunha directiva da UE que España aplicou por real decreto. Unha decisión europea sobre o horario fixo cambiaría o marco, pero segue sen prazo (<a href="/artigos/cambio-de-hora-outubro-2026/">Por que atrasar o reloxo en outubro non basta</a>).</li>
+    <li><strong>Xunta e Parlamento.</strong> Ningunha institución autonómica ou local pode fixar a hora de Galicia: é competencia exclusiva do Estado (CE, art. 149.1.12.ª). A vía formal do Parlamento é a do punto «Trámite»; non atopamos ningunha norma que lle atribúa á Xunta un papel propio na hora oficial.</li>
+    <li><strong>Vía europea.</strong> O cambio estacional vén dunha directiva da UE que España aplicou por real decreto. Unha decisión europea sobre o horario fixo cambiaría o marco, pero segue sen prazo (<a href="/artigos/cambio-de-hora-outubro-2026/">Por que atrasar o reloxo en outubro non basta</a>).</li>
   </ul>
 
   <h2>Para comprobalo con datos</h2>
@@ -72,10 +116,10 @@ import Prose from '../views/Prose.astro';
 
   <h2>Que non afirmamos</h2>
   <ul>
-    <li>Non atribuímos postura a ningún partido, goberno ou persoa, nin citamos apoios. Non hai, nas fontes que citamos, ningunha lista de institucións que apoien ningunha opción.</li>
-    <li>Non dicimos que a hora de Greenwich sexa a preferida pola maioría: as cifras do CIS apuntan ao contrario.</li>
+    <li>Non atribuímos postura a ningún partido, goberno ou persoa, nin citamos apoios políticos. As dúas sociedades científicas da opción B recomendan un horario, pero non son institucións galegas nin falan en nome de partidos ou gobernos.</li>
+    <li>Non dicimos que a hora de Greenwich sexa a preferida pola maioría: no CIS, a maioría prefire o horario de verán (a enquisa non pregunta pola hora de Greenwich).</li>
     <li>Non dicimos que haxa un estudo concluínte sobre o impacto en saúde, economía ou turismo en Galicia.</li>
-    <li>Non indicamos o instrumento parlamentario nin o trámite exacto ante as Cortes, porque non os temos con fonte.</li>
+    <li>Non sabemos se abondaría cun real decreto ou se faría falta unha lei para darlle a Galicia outra hora: non atopamos un informe xurídico que o diga.</li>
     <li>Os cálculos de amencer e solpor son propios (método NOAA) e están explicados nos artigos enlazados.</li>
   </ul>
 </Prose>
