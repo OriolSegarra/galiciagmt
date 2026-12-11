@@ -1,0 +1,21 @@
+---
+/** Texto da moción modelo, xerado desde src/data/mocion.ts (fonte única). */
+import { mocion } from '../data/mocion';
+
+interface Props {
+  lang: 'gl' | 'es';
+}
+const m = mocion[Astro.props.lang];
+---
+
+<blockquote>
+  <p><strong>{m.titulo}</strong></p>
+  <p><strong>{m.exposicion}</strong></p>
+  {m.motivos.map((p) => (
+    <p>{p.map((a) => (typeof a === 'string' ? a : <a href={a.href}>{a.t}</a>))}</p>
+  ))}
+  <p><strong>{m.acordosTitulo}</strong></p>
+  <ol>
+    {m.acordos.map((a) => <li>{a}</li>)}
+  </ol>
+</blockquote>

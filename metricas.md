@@ -67,6 +67,7 @@ PostHog, visitantes únicos por día. Firmas = evento `sinatura_enviada`. Tally 
 | 2026-12-07 | 6 | 6 | 0 |
 | 2026-12-08 | 2 | 2 | 0 |
 | 2026-12-09 | 1 | 1 | 0 |
+| 2026-12-10 | 4 | 4 | 0 |
 
 Últimos 7 días, por página: `/` 33, `/sobre/` 5, `/ferramentas/` 3, `/artigos/` 2; el resto, 1 cada una. Procedencia: directo 29, galiciagmt.es 18, Google 4. Casi nadie pasa de la home (1 página vista por visitante).
 
