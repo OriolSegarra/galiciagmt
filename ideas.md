@@ -21,7 +21,7 @@ Estados: `pendiente` · `en curso` · `bloqueada` · `programada AAAA-MM-DD` · 
 | N-10 | **«Onde estamos»**: página actualizable con el estado de COM(2018) 639, el Consejo y el estudio de la Comisión (previsto para finales de 2026 según el Consejo; ver `fontes/noticias-2026-11-26.md`) | Artículo | 4 | 4 | 16 | pendiente (disparador: noticia del estudio) | Sustituye a #11. Si el estudio sale en diciembre, pasa a prioridad 1 como actualidad |
 | 13 | Imagen OG por artículo (generada en build) | Web | 4 | 3 | 12 | pendiente | Sube de impacto 3 a 4: si la difusión es por WhatsApp/redes, la vista previa importa |
 | 5 | **Test: ¿cuánto te afecta el desfase?** (5 preguntas: hora de despertar, cronotipo, trabajo) | Herramienta | 4 | 3 | 12 | pendiente | No es diagnóstico médico; sin guardar datos. Candidata a un lunes de enero |
-| 18 | Hoja de datos de 1 página (PDF) para imprimir | Campaña | 3 | 4 | 12 | pendiente | Combinable con N-13 (mismo script) |
+| 18 | Hoja de datos de 1 página (PDF) para imprimir | Campaña | 3 | 4 | 12 | hecha 2026-12-12 | `scripts/folla.ts` → `/descargas/folla-datos-{gl,es}.pdf`, enlazada desde /prensa/ |
 | 28 | Dossier para Xunta/Parlamento: opciones, costes y calendario de trámite (sin atribuir posturas) | Campaña | 4 | 3 | 12 | pendiente | Complementa `/partidos/` |
 | 29 | Serie ritmo circadiano y mitad oeste (petición de Oriol 1/10): siguiente pieza, economía/productividad con fuentes españolas | Artículo | 4 | 3 | 12 | en curso (reloj del cuerpo 2/10, colegio 8/10) | Baja de 20 a 12: falta un dossier de fuentes españolas sólido; necesita investigador antes |
 | 10 | La frontera del Miño: vivir con una hora de diferencia (Tui–Valença) | Artículo | 4 | 3 | 12 | pendiente | Solo con datos de trabajadores transfronterizos con fuente (EURES, Eixo Atlántico, AECT) |
@@ -37,6 +37,7 @@ Estados: `pendiente` · `en curso` · `bloqueada` · `programada AAAA-MM-DD` · 
 ## Hechas (resumen)
 | Fecha | Idea |
 |---|---|
+| 2026-12-12 | #18 hoja de datos en una página (PDF gl/es) |
 | 2026-12-10 | N-11 (6/6) auditoría de /partidos/ + tabla «Santiago con cada opción» (N-11 cerrada) |
 | 2026-12-09 | N-11 (5/6) auditoría de cambio-de-hora-octubre-2026 (consulta 2018: 70 % Alemania, 54 % prefería verano) |
 | 2026-12-08 | N-8 día más corto del año 2026 y N-11 (4/6) los-contraargumentos + SEO-2: borradores del 6 y 7/12 publicados |

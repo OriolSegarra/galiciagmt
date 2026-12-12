@@ -1,5 +1,5 @@
-# RESUMEN — última ejecución (2026-12-11)
+# RESUMEN — última ejecución (2026-12-12)
 
-Publicada la moción modelo descargable (N-13), en .docx y .pdf, gallego y castellano: https://galiciagmt.es/mocion/ (enlaces en «Descargar»). Los documentos llevan un encabezado editable y las 12 fuentes numeradas con su URL. El texto sale de un solo archivo (`src/data/mocion.ts`), así que la web y los documentos no pueden desincronizarse, y se ha alineado con las auditorías: Canarias/1922, BOE 1940, el estudio de 2022 como tendencia, SES y AASM.
+Publicada la hoja de datos de una página para imprimir o adjuntar (#18), en PDF, en gallego y en castellano: https://galiciagmt.es/descargas/folla-datos-es.pdf (enlazada desde https://galiciagmt.es/es/prensa/). Lleva un gráfico del amanecer del 21/12 de este a oeste, calculado con `sol.ts`, seis datos, los costes y lo que no sabemos, y 13 fuentes con URL. Se genera con `node scripts/folla.ts` a partir de `src/data/folla.ts`.
 Verificador APTO a la 2ª vuelta; build OK (161 páginas).
 Siguiente: lunes 14/12, imagen OG por artículo (#13) o test (#5). N-7 (medición en PostHog) sigue esperando a Oriol.
