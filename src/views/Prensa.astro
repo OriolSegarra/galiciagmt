@@ -125,6 +125,10 @@ const tx = gl
       pngLink: 'Vigo o 21 de decembro',
       pngEnd: '; o botón «Baixar imaxe» está debaixo do gráfico.',
       dataH: 'Datos citables',
+      sheetP: 'Para imprimir ou adxuntar: a',
+      sheetLink: 'folla de datos nunha páxina (PDF)',
+      sheetEnd: ', co gráfico do amencer de leste a oeste, seis datos, os custos e as 13 fontes coa súa URL. Tamén',
+      sheetOther: 'en castelán',
       dataP1: 'Os dez datos con fonte, o estado do expediente europeo e os erros que máis se repiten están na',
       dataGuide: 'Guía para contar o cambio de hora',
       dataP2: 'Para as opcións e os argumentos en contra, nunha páxina:',
@@ -158,6 +162,10 @@ const tx = gl
       pngLink: 'Vigo el 21 de diciembre',
       pngEnd: '; el botón «Descargar imagen» está debajo del gráfico.',
       dataH: 'Datos citables',
+      sheetP: 'Para imprimir o adjuntar: la',
+      sheetLink: 'hoja de datos en una página (PDF)',
+      sheetEnd: ', con el gráfico del amanecer de este a oeste, seis datos, los costes y las 13 fuentes con su URL. También',
+      sheetOther: 'en gallego',
       dataP1: 'Los diez datos con fuente, el estado del expediente europeo y los errores que más se repiten están en la',
       dataGuide: 'Guía para contar el cambio de hora',
       dataP2: 'Para las opciones y los argumentos en contra, en una página:',
@@ -216,6 +224,10 @@ const tool = gl ? '/ferramentas/amencer/' : '/es/herramientas/amanecer/';
 
   <h2>{tx.dataH}</h2>
   <ul>
+    <li>
+      {tx.sheetP} <a href={`/descargas/folla-datos-${lang}.pdf`} download>{tx.sheetLink}</a>{tx.sheetEnd}{' '}
+      <a href={`/descargas/folla-datos-${otherLang}.pdf`} download>{tx.sheetOther}</a>.
+    </li>
     <li>{tx.dataP1} <a href={guide}>{tx.dataGuide}</a>.</li>
     <li>{tx.dataP2} <a href={`${p}/partidos/`}>{tx.dataParties}</a>.</li>
     <li>{tx.dataP3} <a href={counter}>{tx.dataCounter}</a>.</li>
