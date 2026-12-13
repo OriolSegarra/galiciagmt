@@ -2,6 +2,17 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-13 (domingo)
+- **Tarea**: mejora de la web (SEO, temporada del solsticio): enlazar la pieza del día más corto del año (N-8) desde la home y desde las 104 páginas por ciudad, a 8 días del 21/12.
+- **Hecho**: PUBLICADO en `main` (973f9c6). En `src/views/Home.astro`, enlace nuevo bajo el bloque «El mismo día, la misma hora oficial» («El día más corto del año: amanecer y puesta en las 52 ciudades»). En `src/views/CidadeAmencer.astro`, enlace al final de la primera columna de cada página por ciudad (52 gl + 52 es). Antes solo enlazaba a la pieza la herramienta de amaneceres. Build OK (161 páginas). https://galiciagmt.es/es/ · https://galiciagmt.es/es/herramientas/amanecer/lugo/ → https://galiciagmt.es/es/articulos/dia-mas-corto-del-ano-2026/
+- **Por qué esta tarea**: Search Console (14/11-11/12): la pieza tiene 32 impresiones en pos. 7,3 y 0 clics, y estamos en su semana pico; las páginas por ciudad son las que más impresiones y clics reciben (Lugo 79 impr. y 2 clics, A Coruña 49 y 2), así que pasan autoridad y visitas al artículo. Una tarea pequeña y terminada en domingo, antes de la pieza grande del lunes.
+- **Verificador**: APTO a la 1ª vuelta. Nota suya: el commit 1aab556 del artículo decía «pendiente de 1 vuelta del verificador»; esa vuelta se hizo y la pieza se publicó el 8/12 (ver entrada de ese día).
+- **Qué funcionó**: usar `gsc.mjs --dim query,page --limit 1000` para ver qué consultas llegan a cada página (p. ej. «porque en portugal es una hora menos y en galicia no», 12 impr., pos. 7,5 → galicia-al-oeste).
+- **Qué no / aprendizajes**: casi todas las consultas de la pieza del solsticio salen anonimizadas en Search Console; con tan pocos datos, reescribir su snippet sería a ciegas. Medir los clics de la pieza después del 21/12.
+- **Pendiente / siguiente**: lunes 14/12, #13 (imagen OG por artículo) o #5 (test). Del 18 al 22/12, solo correcciones en N-8. N-7 sigue esperando a Oriol.
+- **Métricas** (PostHog): 12/12: 5 visitantes, 5 páginas vistas; 0 firmas. Noticias: nada nuevo en España/UE/Galicia en la semana; solo el estado de Washington (EE. UU.) estudia quedarse con la hora estándar (`fontes/noticias-2026-12-13.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-12 (sábado)
 - **Tarea**: #18, hoja de datos de una página para imprimir o adjuntar (PDF, gl/es).
 - **Hecho**: PUBLICADO en `main` (a55fcde). Texto en `src/data/folla.ts` (fuente única, con fuentes por clave numeradas por orden de aparición) y generador `node scripts/folla.ts` (pdfkit, determinista; falla si el contenido no cabe en una página A4) → `public/descargas/folla-datos-{gl,es}.pdf`. Contenido: qué se pide; gráfico de barras del amanecer el 21/12/2026 en 9 ciudades de este a oeste más «Santiago con la hora de Lisboa» (8:13 Girona → 9:01 Santiago; 8:01 con la hora de Lisboa), calculado en el script con `sol.ts` y `cidades.ts`; seis datos (34 min de mediodía solar, 9:01/7:50/8:01, 1940 y RD 236/2002, colegio 138/22 días, verano permanente 32 días/10:05, competencia del Estado y Consejo de la UE); «Lo que cuesta y lo que no sabemos» (Vigo 15/1/2027 18:27 → 17:27, CIS 66,4 % verano, frontera horaria sin cifra de coste, SES 2018 por el invierno fijo); 13 fuentes con URL. Enlazada desde «Datos citables» de `/prensa/` y `/es/prensa/`. Build OK (161 páginas). https://galiciagmt.es/descargas/folla-datos-es.pdf · https://galiciagmt.es/descargas/folla-datos-gl.pdf
