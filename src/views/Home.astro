@@ -39,6 +39,7 @@ const c = {
     cmpP: 'Case unha hora de diferenza entre dúas cidades con exactamente o mesmo reloxo. Coa hora de Portugal, Vigo tería o amencer ás 8:00.',
     cmpA: 'Xirona', cmpB: 'Vigo', cmpU: 'amencer, hora actual',
     cmpL: 'Ver Vigo coa hora de Portugal',
+    cmpD: 'O día máis curto do ano: amencer e solpor nas 52 cidades',
     cmpC: 'Amencer nas principais cidades galegas:',
     cmpS: 'Cálculo propio coas {noaa}, o mesmo método da {tool}; coordenadas de {wd}.',
     cmpN: 'ecuacións solares da NOAA', cmpT: 'ferramenta', cmpW: 'Wikidata',
@@ -66,6 +67,7 @@ const c = {
     cmpP: 'Casi una hora de diferencia entre dos ciudades con exactamente el mismo reloj. Con la hora de Portugal, Vigo tendría el amanecer a las 8:00.',
     cmpA: 'Girona', cmpB: 'Vigo', cmpU: 'amanecer, hora actual',
     cmpL: 'Ver Vigo con la hora de Portugal',
+    cmpD: 'El día más corto del año: amanecer y puesta en las 52 ciudades',
     cmpC: 'Amanecer en las principales ciudades gallegas:',
     cmpS: 'Cálculo propio con las {noaa}, el mismo método de la {tool}; coordenadas de {wd}.',
     cmpN: 'ecuaciones solares de la NOAA', cmpT: 'herramienta', cmpW: 'Wikidata',
@@ -118,6 +120,7 @@ const seo = {
     </div>
     <p class="cmpp">{c.cmpP}</p>
     <p class="council"><a href={r(lang, 'amencer') + '?esc=portugal&data=12-21&lim=510&cidade=vigo'}>{c.cmpL} →</a></p>
+    <p class="council"><a href={articleUrl(lang, lang === 'gl' ? 'dia-mais-curto-do-ano-2026' : 'dia-mas-corto-del-ano-2026')}>{c.cmpD} →</a></p>
     <p class="cmpp">{c.cmpC} {cidades.filter((x) => x.galicia).map((x, i) => <>{i > 0 ? ', ' : ''}<a href={r(lang, 'amencer') + slugCidade(x, lang) + '/'}>{lang === 'gl' ? x.gl : x.es}</a></>)}.</p>
     <p class="src">
       {c.cmpS.split(/(\{noaa\}|\{tool\}|\{wd\})/).map((x) =>
