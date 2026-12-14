@@ -1,4 +1,6 @@
 ---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Fontes from '../components/Fontes.astro';
@@ -19,8 +21,11 @@ const { Content } = await render(entry);
 const d = entry.data;
 
 const path = articleUrl(lang, slugOf(entry));
+/** Imaxe OG xerada por scripts/og.ts; se aínda non existe, cáese a /og.png. */
+const ogFile = `/og/${lang}/${slugOf(entry)}.png`;
+const image = existsSync(join(process.cwd(), 'public', ogFile)) ? ogFile : '/og.png';
 const schema = [
-  articleSchema({ lang, path, titulo: d.titulo, entradilla: d.entradilla, data: d.data, actualizado: d.actualizado }),
+  articleSchema({ lang, path, titulo: d.titulo, entradilla: d.entradilla, data: d.data, actualizado: d.actualizado, image }),
   ...(d.par === 'faq' ? [faqSchema(lang, entry.body ?? '')] : []),
 ];
 
@@ -29,7 +34,7 @@ const idx = all.findIndex((a) => a.id === entry.id);
 const more = [1, 2, 3].map((i) => all[(idx + i) % all.length]).filter((a) => a.id !== entry.id);
 ---
 
-<Base lang={lang} title={d.titulo} description={d.entradilla} alt={alt} type="article" schema={schema}>
+<Base lang={lang} title={d.titulo} description={d.entradilla} alt={alt} type="article" schema={schema} image={image}>
   <article class="wrap art">
     <header class="head">
       <p class="kicker">

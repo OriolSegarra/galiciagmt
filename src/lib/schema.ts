@@ -18,6 +18,8 @@ export function articleSchema(o: {
   entradilla: string;
   data: Date;
   actualizado?: Date;
+  /** Ruta da imaxe Open Graph (1200×630). */
+  image?: string;
 }) {
   return {
     '@context': CTX,
@@ -30,6 +32,7 @@ export function articleSchema(o: {
     author: orgRef(),
     publisher: orgRef(),
     mainEntityOfPage: { '@type': 'WebPage', '@id': abs(o.path) },
+    ...(o.image ? { image: { '@type': 'ImageObject', url: abs(o.image), width: 1200, height: 630 } } : {}),
   };
 }
 
