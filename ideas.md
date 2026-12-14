@@ -19,7 +19,7 @@ Estados: `pendiente` · `en curso` · `bloqueada` · `programada AAAA-MM-DD` · 
 | SEO-2 | **Títulos y entradillas** contra `SEO.md`: queda los-contraargumentos (como-funciona-el-reloj: entradillas 5/12) (quien-puede-cambiar hecha 3/12; combinar con N-11 cuando toque el mismo archivo) | Web/SEO | 4 | 4 | 16 | en curso (hechas en noviembre: portugal-y-canarias, herramienta amanecer, galicia-al-oeste, 1940, amaneceres-tardios, 104 páginas por ciudad, el-colegio-a-oscuras) | Baja de 20 a 16: las páginas que quedan tienen muy pocas impresiones |
 | N-13 | **Moción descargable** (.pdf y .docx, gl/es) desde `/mocion/`, generada en build o con script, con fuentes | Campaña | 4 | 4 | 16 | hecha 2026-12-11 | Cierra lo que faltaba de #2/#24. Los concellos necesitan algo que adjuntar, no una URL |
 | N-10 | **«Onde estamos»**: página actualizable con el estado de COM(2018) 639, el Consejo y el estudio de la Comisión (previsto para finales de 2026 según el Consejo; ver `fontes/noticias-2026-11-26.md`) | Artículo | 4 | 4 | 16 | pendiente (disparador: noticia del estudio) | Sustituye a #11. Si el estudio sale en diciembre, pasa a prioridad 1 como actualidad |
-| 13 | Imagen OG por artículo (generada en build) | Web | 4 | 3 | 12 | pendiente | Sube de impacto 3 a 4: si la difusión es por WhatsApp/redes, la vista previa importa |
+| 13 | Imagen OG por artículo | Web | 4 | 3 | 12 | hecha 2026-12-14 | `node scripts/og.ts` → `public/og/{gl,es}/<slug>.png`. El build no la genera: ejecutar el script al crear o retitular un artículo (sin PNG se usa og.png) |
 | 5 | **Test: ¿cuánto te afecta el desfase?** (5 preguntas: hora de despertar, cronotipo, trabajo) | Herramienta | 4 | 3 | 12 | pendiente | No es diagnóstico médico; sin guardar datos. Candidata a un lunes de enero |
 | 18 | Hoja de datos de 1 página (PDF) para imprimir | Campaña | 3 | 4 | 12 | hecha 2026-12-12 | `scripts/folla.ts` → `/descargas/folla-datos-{gl,es}.pdf`, enlazada desde /prensa/ |
 | 28 | Dossier para Xunta/Parlamento: opciones, costes y calendario de trámite (sin atribuir posturas) | Campaña | 4 | 3 | 12 | pendiente | Complementa `/partidos/` |
@@ -37,6 +37,7 @@ Estados: `pendiente` · `en curso` · `bloqueada` · `programada AAAA-MM-DD` · 
 ## Hechas (resumen)
 | Fecha | Idea |
 |---|---|
+| 2026-12-14 | #13 imagen Open Graph por artículo (24 PNG) |
 | 2026-12-13 | Enlaces a N-8 (día más corto) desde la home y las 104 páginas por ciudad |
 | 2026-12-12 | #18 hoja de datos en una página (PDF gl/es) |
 | 2026-12-10 | N-11 (6/6) auditoría de /partidos/ + tabla «Santiago con cada opción» (N-11 cerrada) |

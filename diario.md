@@ -2,6 +2,17 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-14 (lunes)
+- **Tarea**: pieza del lunes, #13: imagen Open Graph propia para cada artículo (24 PNG, gl/es).
+- **Hecho**: PUBLICADO en `main` (382f86f). Script nuevo `node scripts/og.ts` → `public/og/{gl,es}/<slug>.png` (1200×630, ~79 KB). Mismo diseño que `og.png` (antetítulo con la sección, titular en Schibsted Grotesk 850, la parte tras «:» o «?» en azul atlántico, reloj y banda inferior con «Galicia GMT» y «galiciagmt.es»). El texto se convierte en trazos con fontkit, así que no depende de las fuentes de la máquina. Salida determinista (mismo md5 en 3 ejecuciones). Si un titular no cabe en 4 líneas a 56 px, el script falla. `Base.astro`: prop `image`, `og:image:width/height/alt`, `twitter:image`. Si el PNG no existe, la página usa `/og.png`. `Article.astro` pasa su PNG, y el JSON-LD del artículo lleva `image` (ImageObject). fontkit y sharp, declarados en devDependencies. Build OK (161 páginas). Ejemplo: https://galiciagmt.es/og/es/dia-mas-corto-del-ano-2026.png (vista previa al compartir https://galiciagmt.es/es/articulos/dia-mas-corto-del-ano-2026/).
+- **Por qué esta tarea**: lunes = pieza grande. La difusión del 21/12 (día más corto) va a ir por WhatsApp/redes, y hasta hoy todos los artículos se veían con la misma tarjeta genérica.
+- **Verificador**: APTO a la 1ª vuelta (24 páginas apuntan a su PNG; 8 PNG revisados contra el `titulo`). No bloqueante: el reloj de la tarjeta lo considero marca (está en `og.png`), no icono decorativo.
+- **Qué funcionó**: fontkit + sharp, que ya estaban en node_modules: sin dependencias nuevas de sistema ni diferencias entre máquinas.
+- **Qué no / aprendizajes**: el subconjunto `latin-ext` de la fuente no trae A-Z; hay que usar `latin`. **Para Oriol**: el desarrollador no pudo añadir a CLAUDE.md la nota «tras crear o retitular un artículo, ejecutar `node scripts/og.ts` (el build no lo hace; sin PNG la página usa og.png)». Tampoco la añado yo: CLAUDE.md es tuyo. Mientras tanto queda apuntada aquí y en ideas.md (#13).
+- **Pendiente / siguiente**: del 15 al 17/12, la siguiente idea pendiente (#28 dossier para Xunta/Parlamento, o #5 test para un lunes de enero). Del 18 al 22/12, solo correcciones en N-8. N-7 sigue esperando a Oriol.
+- **Métricas** (PostHog): 13/12: 2 visitantes, 2 páginas vistas; semana 7-13/12: 21 cargas (17 la anterior); 0 firmas. Search Console (15/11-12/12): portugal-y-canarias es 472 impr. (9,2), herramienta es 306 (8,5), /es/ 205 (10,1). Fila semanal en `metricas.md` y sección en `seo-posicions.md`. Noticias: nada nuevo en España/UE/Galicia en la semana (`fontes/noticias-2026-12-14.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-13 (domingo)
 - **Tarea**: mejora de la web (SEO, temporada del solsticio): enlazar la pieza del día más corto del año (N-8) desde la home y desde las 104 páginas por ciudad, a 8 días del 21/12.
 - **Hecho**: PUBLICADO en `main` (973f9c6). En `src/views/Home.astro`, enlace nuevo bajo el bloque «El mismo día, la misma hora oficial» («El día más corto del año: amanecer y puesta en las 52 ciudades»). En `src/views/CidadeAmencer.astro`, enlace al final de la primera columna de cada página por ciudad (52 gl + 52 es). Antes solo enlazaba a la pieza la herramienta de amaneceres. Build OK (161 páginas). https://galiciagmt.es/es/ · https://galiciagmt.es/es/herramientas/amanecer/lugo/ → https://galiciagmt.es/es/articulos/dia-mas-corto-del-ano-2026/
