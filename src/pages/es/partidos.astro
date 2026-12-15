@@ -22,7 +22,7 @@ const filas = opc.map((o) => ({ ...o, inv: h(inverno, o.esc), ver: h(veran, o.es
   lang="es"
   kicker="Para partidos e instituciones"
   title="Para partidos e instituciones: las opciones en una página"
-  lede="Un resumen para quien tiene que opinar o decidir: tres opciones sobre la hora oficial de Galicia, con argumentos a favor y en contra, quién decide y qué se puede hacer. Sin posturas de partidos, gobiernos ni personas."
+  lede="Un resumen para quien tiene que opinar o decidir: tres opciones sobre la hora oficial de Galicia, con argumentos a favor y en contra, lo que se sabe de su coste, quién decide y qué se puede hacer. Sin posturas de partidos, gobiernos ni personas."
   alt="/partidos/"
 >
   <h2>La cuestión en cinco líneas</h2>
@@ -96,6 +96,17 @@ const filas = opc.map((o) => ({ ...o, inv: h(inverno, o.esc), ver: h(veran, o.es
 
   <p>Hay objeciones y dudas sin resolver en <a href="/es/articulos/los-contraargumentos/">Los contraargumentos</a>, por ejemplo que no conocemos un estudio concluyente del impacto sanitario en Galicia ni una cifra del impacto turístico gallego.</p>
 
+  <h2>Lo que costaría: qué está estudiado y qué no</h2>
+  <p>No hemos encontrado ninguna cifra de lo que costaría cambiar la hora de Galicia ni de lo que cuesta una frontera horaria dentro de un país europeo. Esto es lo que sí hay, y lo que demuestra cada cosa.</p>
+  <ul>
+    <li><strong>Una frontera horaria tiene costes.</strong> La Comisión Europea da por concluyente, en su <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52018PC0639">propuesta de 2018 (COM(2018) 639)</a>, que unos cambios de hora no coordinados entre Estados miembros perjudicarían al mercado interior «due to higher costs to cross-border trade, inconveniences and possible disruption in transport, communications and travel». Habla de diferencias entre Estados, no dentro de uno, y no da cifras. Si la adoptase solo Galicia, sería un argumento que considerar contra la opción A, aunque la propuesta no se refiere a regiones.</li>
+    <li><strong>El ahorro de energía del horario de verano.</strong> Según la misma propuesta, «the overall energy savings effect of summer-time is marginal», aunque los resultados «vary depending on factors such as geographical location», y la evidencia no es concluyente sobre si los beneficios del horario de verano superan a los inconvenientes. El <a href="https://www.europarl.europa.eu/thinktank/en/document/EPRS_STU(2017)611006">Servicio de Estudios del Parlamento Europeo (2017)</a> habla de «marginal savings in energy consumption» y añade que el horario de verano beneficia al mercado interior, sobre todo al transporte, y al ocio al aire libre.</li>
+    <li><strong>Portugal lo probó y lo deshizo.</strong> En 1992 Portugal continental adoptó la hora de Europa Central para «aproveitar as facilidades daí decorrentes ao nível económico e financeiro» de coincidir con el resto de la Comunidad, y en 1996 volvió a la de Greenwich. El <a href="https://diariodarepublica.pt/dr/detalhe/decreto-lei/17-1996-621299">Decreto-Lei 17/96</a> lo justifica así: los niños sufrieron «perturbações dos hábitos de sono», «não se revelou notória a pretendida redução nos consumos de energia eléctrica» y, por su posición geográfica, no es recomendable mantener la hora de Europa Central todo el año. Es la motivación del Gobierno portugués; el decreto no cita ningún estudio ni da cifras de consumo energético ni de coste.</li>
+    <li><strong>Luz por la tarde y sueño.</strong> En Estados Unidos, comparando a uno y otro lado de las fronteras de huso, una hora más de luz por la tarde se asocia a 19 minutos menos de sueño de media (<a href="https://pubmed.ncbi.nlm.nih.gov/31030116/">Giuntella y Mazzonna, 2019</a>). Mide el desfase entre reloj y sol, no el coste de cambiar la hora, y no es Galicia.</li>
+    <li><strong>El estudio que ya se pidió.</strong> En 2013 el Congreso aprobó un informe que pedía al Gobierno «un estudio socioeconómico para conocer la incidencia global de un posible cambio de huso horario en España» (<a href="https://www.rtve.es/noticias/20130926/huso-horario-espana-conciliacion-laboral/751584.shtml">RTVE</a>). El informe no era vinculante. No hemos encontrado ninguna fuente que diga que ese estudio se hiciera.</li>
+  </ul>
+  <p>Falta justo lo que necesitaría quien tiene que decidir: el coste de transición (horarios de transporte, sistemas informáticos, contratos), el efecto en las empresas gallegas de tener una hora distinta de la de Madrid, y datos de sueño y salud medidos en Galicia. Solicitar ese estudio no compromete con ninguna de las tres opciones.</p>
+
   <h2>Quién decide y por qué vía</h2>
   <ul>
     <li><strong>Quién decide.</strong> El Estado. El <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229">artículo 149.1.12.ª de la Constitución</a> reserva al Estado la «determinación de la hora oficial». La base de la hora legal es el tiempo universal coordinado, según el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-1992-26093">Real Decreto 1308/1992</a>, y el <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221">Real Decreto 236/2002</a> reconoce dos horas oficiales (Península y Baleares, y Canarias) y regula el horario de verano, en transposición de la Directiva 2000/84/CE.</li>
@@ -120,6 +131,7 @@ const filas = opc.map((o) => ({ ...o, inv: h(inverno, o.esc), ver: h(veran, o.es
     <li>No decimos que la hora de Greenwich sea la preferida por la mayoría: en el CIS, la mayoría prefiere el horario de verano (la encuesta no pregunta por la hora de Greenwich).</li>
     <li>No decimos que haya un estudio concluyente sobre el impacto en salud, economía o turismo en Galicia.</li>
     <li>No sabemos si bastaría un real decreto o haría falta una ley para dar a Galicia otra hora: no hemos encontrado un informe jurídico que lo diga.</li>
+    <li>No tenemos ninguna cifra de lo que costaría el cambio para Galicia, ni en una dirección ni en otra.</li>
     <li>Los cálculos de amanecer y puesta de sol son propios (método NOAA) y están explicados en los artículos enlazados.</li>
   </ul>
 </Prose>
