@@ -22,7 +22,7 @@ Estados: `pendiente` · `en curso` · `bloqueada` · `programada AAAA-MM-DD` · 
 | 13 | Imagen OG por artículo | Web | 4 | 3 | 12 | hecha 2026-12-14 | `node scripts/og.ts` → `public/og/{gl,es}/<slug>.png`. El build no la genera: ejecutar el script al crear o retitular un artículo (sin PNG se usa og.png) |
 | 5 | **Test: ¿cuánto te afecta el desfase?** (5 preguntas: hora de despertar, cronotipo, trabajo) | Herramienta | 4 | 3 | 12 | pendiente | No es diagnóstico médico; sin guardar datos. Candidata a un lunes de enero |
 | 18 | Hoja de datos de 1 página (PDF) para imprimir | Campaña | 3 | 4 | 12 | hecha 2026-12-12 | `scripts/folla.ts` → `/descargas/folla-datos-{gl,es}.pdf`, enlazada desde /prensa/ |
-| 28 | Dossier para Xunta/Parlamento: opciones, costes y calendario de trámite (sin atribuir posturas) | Campaña | 4 | 3 | 12 | pendiente | Complementa `/partidos/` |
+| 28 | Dossier para Xunta/Parlamento: opciones, costes y calendario de trámite (sin atribuir posturas) | Campaña | 4 | 3 | 12 | hecha 2026-12-15 | Hecho como sección «Lo que costaría» dentro de `/partidos/` (opciones y trámite ya estaban). No hay cifra pública de coste: ver `fontes/custos-cambio-de-fuso.md` |
 | 29 | Serie ritmo circadiano y mitad oeste (petición de Oriol 1/10): siguiente pieza, economía/productividad con fuentes españolas | Artículo | 4 | 3 | 12 | en curso (reloj del cuerpo 2/10, colegio 8/10) | Baja de 20 a 12: falta un dossier de fuentes españolas sólido; necesita investigador antes |
 | 10 | La frontera del Miño: vivir con una hora de diferencia (Tui–Valença) | Artículo | 4 | 3 | 12 | pendiente | Solo con datos de trabajadores transfronterizos con fuente (EURES, Eixo Atlántico, AECT) |
 | 30 | Ilustrar los artículos que aún no tienen figura propia | Web | 3 | 4 | 12 | en curso | Revisar uno a uno al hacer N-11 |
@@ -37,6 +37,7 @@ Estados: `pendiente` · `en curso` · `bloqueada` · `programada AAAA-MM-DD` · 
 ## Hechas (resumen)
 | Fecha | Idea |
 |---|---|
+| 2026-12-15 | #28 costes en /partidos/ («Lo que costaría: qué está estudiado y qué no») |
 | 2026-12-14 | #13 imagen Open Graph por artículo (24 PNG) |
 | 2026-12-13 | Enlaces a N-8 (día más corto) desde la home y las 104 páginas por ciudad |
 | 2026-12-12 | #18 hoja de datos en una página (PDF gl/es) |
