@@ -85,8 +85,13 @@ const { lang } = Astro.props;
     letter-spacing: -0.04em;
     line-height: 1;
   }
+  /* O acento sol non chega a 3:1 sobre papel para texto: a cifra vai en azul
+     e o sol queda como filete baixo ela. */
   .solar .time {
-    color: var(--sun);
+    color: var(--blue);
+    justify-self: start;
+    padding-bottom: 0.08em;
+    border-bottom: 0.08em solid var(--sun);
   }
   .gap {
     margin-top: 1.2rem;

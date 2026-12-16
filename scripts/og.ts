@@ -17,7 +17,7 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const FONT_FILE = ROOT + 'node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2';
 
 const W = 1200, H = 630;
-const PAPER = '#f3f0e8', INK = '#111417', BLUE = '#0d3b66', SUN = '#e8a33d', MUTED = '#6b6f74';
+const PAPER = '#f3f0e8', INK = '#111417', BLUE = '#0d3b66', SUN = '#e8a33d', MUTED = '#62666b';
 const LEFT = 72, RIGHT = 72;
 const BAND_H = 90;
 const BAND_Y = H - BAND_H;

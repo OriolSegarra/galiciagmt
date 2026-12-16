@@ -15,29 +15,41 @@ import { POSTHOG_HOST, POSTHOG_KEY } from '../config';
 }
 
 <script>
-  import posthog from 'posthog-js';
-
+  // PostHog (~90 KB) cárgase cun import dinámico nun bloque aparte: o script do
+  // módulo xa é diferido e non bloquea o primeiro pintado. Non se espera ao
+  // `load` para perder o mínimo de visitas curtas.
   const el = document.getElementById('ph-config');
   if (el && !navigator.webdriver) {
     const { key, host } = JSON.parse(el.textContent || '{}');
-    posthog.init(key, {
-      api_host: host,
-      persistence: 'memory',
-      person_profiles: 'identified_only',
-      disable_session_recording: true,
-      capture_pageview: true,
-      capture_pageleave: true,
-    });
+    let posthog: typeof import('posthog-js').default | undefined;
+    let pendentes = 0;
 
     // Tally avisa por postMessage cando se envía o formulario embebido.
     window.addEventListener('message', (e) => {
       if (typeof e.data !== 'string' || !e.data.includes('Tally.FormSubmitted')) return;
       try {
         const d = JSON.parse(e.data);
-        if (d.event === 'Tally.FormSubmitted') posthog.capture('sinatura_enviada', { lang: document.documentElement.lang });
+        if (d.event !== 'Tally.FormSubmitted') return;
+        if (posthog) posthog.capture('sinatura_enviada', { lang: document.documentElement.lang });
+        else pendentes++;
       } catch {
         /* mensaxe doutra orixe */
       }
     });
+
+    const start = async () => {
+      const mod = await import('posthog-js');
+      posthog = mod.default;
+      posthog.init(key, {
+        api_host: host,
+        persistence: 'memory',
+        person_profiles: 'identified_only',
+        disable_session_recording: true,
+        capture_pageview: true,
+        capture_pageleave: true,
+      });
+      for (; pendentes > 0; pendentes--) posthog.capture('sinatura_enviada', { lang: document.documentElement.lang });
+    };
+    start();
   }
 </script>

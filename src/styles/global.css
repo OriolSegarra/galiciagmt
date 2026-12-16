@@ -11,7 +11,7 @@
   --paper-2: #e9e4d8;
   --ink: #111417;
   --ink-2: #3d4248;
-  --muted: #6b6f74;
+  --muted: #62666b;
   --rule: #cfc8b8;
   --blue: #0d3b66;
   --blue-ink: #0a2d4e;
@@ -53,6 +53,10 @@ img,
 svg {
   display: block;
   max-width: 100%;
+}
+
+img {
+  height: auto;
 }
 
 a {

@@ -6,7 +6,7 @@ import { writeFileSync } from 'node:fs';
 import { amencer, solpor, hhmm } from '../src/lib/sol.ts';
 import { cidades } from '../src/data/cidades.ts';
 
-const INK = '#111417', MUTED = '#6b6f74', RULE = '#cfc8b8', BLUE = '#0d3b66', SUN = '#e8a33d', PAPER = '#f3f0e8';
+const INK = '#111417', MUTED = '#62666b', RULE = '#cfc8b8', BLUE = '#0d3b66', SUN = '#e8a33d', PAPER = '#f3f0e8';
 const FONT = "font-family=\"'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif\"";
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
