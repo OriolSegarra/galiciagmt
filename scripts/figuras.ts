@@ -297,6 +297,42 @@ function santiagoInverno(lang: L): string {
   return s;
 }
 
+// ---------- Figura 8: solpor en Santiago todo o ano (o custo honesto: tardes de verán) ----------
+function solporAnual(lang: L): string {
+  const T = {
+    gl: { t: 'Solpor en Santiago ao longo de 2026', cet: 'Hora actual: CET en inverno, CEST en verán', gmt: 'Hora de Lisboa: UTC+0 en inverno, UTC+1 en verán', meses: ['X', 'F', 'M', 'A', 'M', 'X', 'X', 'A', 'S', 'O', 'N', 'D'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), aplicando o horario de verán da UE.', desc: 'Gráfico: hora do solpor en Santiago cada día de 2026 coa hora actual e coa de Lisboa; no verán o sol ponse unha hora antes coa hora de Lisboa' },
+    es: { t: 'Puesta de sol en Santiago a lo largo de 2026', cet: 'Hora actual: CET en invierno, CEST en verano', gmt: 'Hora de Lisboa: UTC+0 en invierno, UTC+1 en verano', meses: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), aplicando el horario de verano de la UE.', desc: 'Gráfico: hora de la puesta de sol en Santiago cada día de 2026 con la hora actual y con la de Lisboa; en verano el sol se pone una hora antes con la hora de Lisboa' },
+  }[lang];
+  const c = cidades.find((k) => k.gl === 'Santiago')!;
+  const W = 760, H = 430, l = 56, r = 24, top = 100, bot = 50;
+  const y0 = 16 * 60, y1 = 23 * 60;
+  const X = (i: number) => l + (i / 364) * (W - l - r);
+  const Y = (m: number) => top + ((y1 - m) / (y1 - y0)) * (H - top - bot);
+  const vals = (e: 'actual' | 'portugal') => Array.from({ length: 365 }, (_, i) => solpor(new Date(Date.UTC(2026, 0, 1 + i, 12)), c.lat, c.lon, e));
+  const path = (v: number[]) => v.map((m, i) => `${i === 0 || Math.abs(m - v[i - 1]) > 30 ? 'M' : 'L'}${X(i).toFixed(1)} ${Y(m).toFixed(1)}`).join(' ');
+  const va = vals('actual'), vp = vals('portugal');
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.desc)}" ${FONT}>`;
+  s += `<rect width="${W}" height="${H}" fill="${PAPER}"/>`;
+  s += `<text x="20" y="32" font-size="20" font-weight="800" fill="${INK}">${esc(T.t)}</text>`;
+  s += `<line x1="24" x2="48" y1="56" y2="56" stroke="${INK}" stroke-width="3"/><text x="56" y="60" font-size="13" fill="${INK}">${esc(T.cet)}</text>`;
+  s += `<line x1="24" x2="48" y1="78" y2="78" stroke="${SUN}" stroke-width="3"/><text x="56" y="82" font-size="13" fill="${INK}">${esc(T.gmt)}</text>`;
+  for (let m = y0; m <= y1; m += 60) {
+    s += `<line x1="${l}" x2="${W - r}" y1="${Y(m)}" y2="${Y(m)}" stroke="${RULE}"/><text x="${l - 8}" y="${Y(m) + 4}" font-size="12" text-anchor="end" fill="${MUTED}">${m / 60}:00</text>`;
+  }
+  const ini = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  ini.forEach((d, i) => { s += `<text x="${X(d + 15)}" y="${H - 24}" font-size="12" text-anchor="middle" fill="${MUTED}">${T.meses[i]}</text>`; });
+  s += `<path d="${path(vp)}" fill="none" stroke="${SUN}" stroke-width="2.5"/>`;
+  s += `<path d="${path(va)}" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
+  // 21 de xuño (índice 171) en cada liña
+  const xi = 171;
+  for (const [v, col, dy] of [[va, INK, -10], [vp, BLUE, 20]] as const) {
+    s += `<circle cx="${X(xi)}" cy="${Y(v[xi])}" r="5" fill="${col === INK ? INK : SUN}"/>`;
+    s += `<text x="${X(xi)}" y="${Y(v[xi]) + dy}" font-size="12" font-weight="700" text-anchor="middle" fill="${col}">21/6: ${hhmm(v[xi])}</text>`;
+  }
+  s += `<text x="20" y="${H - 2}" font-size="10" fill="${MUTED}">${esc(T.fonte)}</text></svg>`;
+  return s;
+}
+
 for (const lang of ['gl', 'es'] as const) {
   writeFileSync(`public/img/gradiente-amencer-${lang}.svg`, gradiente(lang));
   writeFileSync(`public/img/amencer-santiago-ano-${lang}.svg`, anual(lang));
@@ -305,5 +341,6 @@ for (const lang of ['gl', 'es'] as const) {
   writeFileSync(`public/img/amencer-lisboa-santiago-${lang}.svg`, lisboa(lang));
   writeFileSync(`public/img/dia-mais-curto-${lang}.svg`, diaCurto(lang));
   writeFileSync(`public/img/santiago-inverno-${lang}.svg`, santiagoInverno(lang));
+  writeFileSync(`public/img/solpor-santiago-ano-${lang}.svg`, solporAnual(lang));
 }
 console.log('ok');

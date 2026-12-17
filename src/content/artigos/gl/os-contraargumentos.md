@@ -2,7 +2,7 @@
 titulo: "Argumentos en contra de cambiar a hora de Galicia"
 entradilla: "As cinco obxeccións máis serias a cambiar a hora de Galicia, na súa versión máis forte e con resposta: fronteira horaria, turismo, verán, ciencia e Estado."
 data: 2026-09-27
-actualizado: 2026-12-06
+actualizado: 2026-12-17
 par: debate
 orde: 5
 seccion: debate
@@ -22,6 +22,12 @@ fontes:
   - titulo: "timeanddate.com — Santiago de Compostela, decembro 2026"
     url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026"
     dato: "21/12/2026: amencer ás 9:01"
+  - titulo: "NOAA — ecuacións de posición solar"
+    url: "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+    dato: "Método de cálculo do amencer e do solpor usado nas figuras e nos recontos de días"
+  - titulo: "timeanddate.com — Santiago de Compostela, xuño 2026"
+    url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=6&year=2026"
+    dato: "21/6/2026: solpor ás 22:16"
   - titulo: "El Debate — Barómetro do CIS de abril de 2026"
     url: "https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html"
     dato: "«el 66,4 % opta por el horario de verano»; «el 22 % manifiesta preferir el horario de invierno»"
@@ -90,6 +96,12 @@ Por iso a nosa proposta mínima non é o verán fixo senón quedar no horario de
 ## "A xente prefire o horario de verán"
 
 **Obxección.** É o dato máis incómodo. No barómetro do CIS de abril de 2026, segundo [El Debate](https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html), «el 66,4 % opta por el horario de verano» e «el 22 % manifiesta preferir el horario de invierno». Defender a hora de Greenwich vai, hoxe, contra a opinión maioritaria.
+
+Unha explicación posible é a luz da tarde no verán. En Santiago, o 21 de xuño o sol ponse co horario actual ás [22:16](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=6&year=2026). Coa hora de Portugal poríase ás 21:16, e o mesmo pasaría se Galicia quedase todo o ano no horario de inverno (UTC+1), porque no verán as dúas opcións dan a mesma hora. Segundo o noso cálculo ([método da NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF)), en 2026 o sol ponse en Santiago ás 21:00 ou máis tarde durante 159 días co horario actual e 65 coa hora de Portugal; ás 22:00 ou máis tarde, 65 días agora e ningún coa hora de Portugal.
+
+![Gráfico: hora do solpor en Santiago cada día de 2026 coa hora actual e coa hora de Lisboa; o 21 de xuño, 22:16 fronte a 21:16](/img/solpor-santiago-ano-gl.svg)
+
+*Cálculo propio co [método da NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) para Santiago; o solpor do 21 de xuño coincide con timeanddate.*
 
 **Que respondemos.** Admitímolo sen paliativos: a opinión pública actual está en contra. Pero preferir tardes longas non é o mesmo que escoller o horario máis saudable. A Sociedade Española de Sono aconsellou en 2018 que «se mantenga de forma permanente el horario de invierno (GMT+1)» e advertiu que co de verán «en algunas ciudades españolas el amanecer no se produciría antes de las 9:30 horas durante el invierno» ([Salud a Diario](https://www.saludadiario.es/profesionales/la-sociedad-espanola-de-sueno-aconseja-suprimir-los-cambios-horarios/)). En Estados Unidos, a Academia Americana de Medicina do Sono ([AASM](https://aasm.org/advocacy/position-statements/daylight-saving-time-an-american-academy-of-sleep-medicine-position-statement/)) pide abolir os cambios «in favor of a fixed, national, year-round standard time» (un horario fixo de inverno todo o ano), porque o de verán «is less aligned with human circadian biology» (está peor aliñado coa bioloxía circadiana humana). Pódese preferir a tarde longa e, sen sabelo, escoller o horario peor aliñado co propio reloxo biolóxico.
 
