@@ -1,5 +1,5 @@
-# RESUMEN — última ejecución (2026-12-16)
+# RESUMEN — última ejecución (2026-12-17)
 
-Auditoría Lighthouse (#20): 8 de 9 páginas a 100 en rendimiento, accesibilidad, buenas prácticas y SEO (móvil). Gris secundario más oscuro (contraste AA), el naranja ya no se usa para texto, PostHog con import dinámico, preload de la fuente y figuras con dimensiones (sin saltos). https://galiciagmt.es/
-Verificador APTO a la 1ª; build OK (161 páginas). Noticias: nada nuevo. 15/12: 2 visitantes, 0 firmas. #10 (frontera del Miño) bloqueada por falta de fuentes; dossier en `fontes/fronteira-minho.md`.
-Siguiente: 17/12, #30 o SEO-2; del 18 al 22/12, solo correcciones en N-8. N-7 y la nota de `scripts/og.ts` en CLAUDE.md siguen esperando a Oriol.
+Figura nueva en los contraargumentos (#30): puesta de sol en Santiago todo 2026 con la hora actual y con la de Lisboa (21/6: 22:16 frente a 21:16; 159 frente a 65 días con puesta a las 21:00 o más tarde). Enseña el coste real de la propuesta. https://galiciagmt.es/es/articulos/los-contraargumentos/
+Verificador APTO a la 2ª; build OK (161 páginas). Noticias: nada nuevo; el estudio de la Comisión no ha salido. 16/12: 3 visitantes, 0 firmas.
+Siguiente: del 18 al 22/12, solo correcciones en N-8 (día más corto); después, #30 en el resto de artículos. N-7 y la nota de `scripts/og.ts` en CLAUDE.md siguen esperando a Oriol.

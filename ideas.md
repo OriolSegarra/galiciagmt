@@ -25,7 +25,7 @@ Estados: `pendiente` · `en curso` · `bloqueada` · `programada AAAA-MM-DD` · 
 | 28 | Dossier para Xunta/Parlamento: opciones, costes y calendario de trámite (sin atribuir posturas) | Campaña | 4 | 3 | 12 | hecha 2026-12-15 | Hecho como sección «Lo que costaría» dentro de `/partidos/` (opciones y trámite ya estaban). No hay cifra pública de coste: ver `fontes/custos-cambio-de-fuso.md` |
 | 29 | Serie ritmo circadiano y mitad oeste (petición de Oriol 1/10): siguiente pieza, economía/productividad con fuentes españolas | Artículo | 4 | 3 | 12 | en curso (reloj del cuerpo 2/10, colegio 8/10) | Baja de 20 a 12: falta un dossier de fuentes españolas sólido; necesita investigador antes |
 | 10 | La frontera del Miño: vivir con una hora de diferencia (Tui–Valença) | Artículo | 4 | 3 | 12 | bloqueada (16/12: sin fuente de problemas horarios ni cifra oficial de trabajadores) | Dossier en `fontes/fronteira-minho.md`: tráfico OTEP firme; falta lo demás. No reabrir sin una pista nueva |
-| 30 | Ilustrar los artículos que aún no tienen figura propia | Web | 3 | 4 | 12 | en curso | Revisar uno a uno al hacer N-11 |
+| 30 | Ilustrar los artículos que aún no tienen figura propia | Web | 3 | 4 | 12 | en curso (17/12: os-contraargumentos, puesta de sol en Santiago todo el año; quedan quen-pode-cambiar, 1940, amenceres-tardios, FAQ) | Revisar uno a uno al hacer N-11 |
 | 6 | Mapa de apoyos (concellos/entidades con acuerdo o declaración pública enlazada) | Herramienta | 5 | 2 | 10 | bloqueada (no hay ningún apoyo público documentado) | No crear la página vacía |
 | 20 | Accesibilidad y rendimiento: auditoría Lighthouse | Web | 2 | 4 | 8 | hecha 2026-12-16 | 8 de 9 páginas a 100 en las 4 categorías; ver `auditoria-lighthouse-2026-12-16.md` |
 | N-5 | Comprobar el evento `sinatura_enviada` con la primera firma real | Web | 4 | 4 | 16 | bloqueada (depende de N-7 y de que haya una firma) | Revisada 17/11 sin fallo |
@@ -37,6 +37,7 @@ Estados: `pendiente` · `en curso` · `bloqueada` · `programada AAAA-MM-DD` · 
 ## Hechas (resumen)
 | Fecha | Idea |
 |---|---|
+| 2026-12-17 | #30 (parcial) figura de la puesta de sol en Santiago (hora actual vs. Lisboa) en los contraargumentos |
 | 2026-12-16 | #20 auditoría Lighthouse (contraste, PostHog diferido, preload de la fuente, dimensiones de figuras) |
 | 2026-12-15 | #28 costes en /partidos/ («Lo que costaría: qué está estudiado y qué no») |
 | 2026-12-14 | #13 imagen Open Graph por artículo (24 PNG) |
