@@ -2,6 +2,7 @@
 titulo: "Día máis curto do ano 2026: a que hora amence e anoitece"
 entradilla: "O día máis curto do ano é o 21 de decembro. En Galicia amence cara ás 9:00 e anoitece cara ás 18:00; en Xirona e Barcelona o sol sae ás 8:13 e ás 8:14."
 data: 2026-12-07
+actualizado: 2026-12-18
 par: dia-mais-curto-2026
 orde: 11
 seccion: xeografia
@@ -128,4 +129,4 @@ Ordenadas de oeste a leste, coa hora oficial actual e o noso cálculo ([método 
 
 ## O que non sabemos con exactitude
 
-As horas da táboa son un cálculo propio cunha precisión de ±1-2 minutos e refírense ao centro de cada cidade. Nun concello grande, ou nunha aldea a uns quilómetros, o amencer pode variar algún minuto. Os datos de timeanddate para Santiago serven de contraste e coinciden co noso cálculo dentro desa marxe.
+As horas da táboa son un cálculo propio cunha precisión de ±1-2 minutos e refírense ao centro de cada cidade. Nun concello grande, ou nunha aldea a uns quilómetros, o amencer pode variar algún minuto. Os datos de timeanddate para Santiago serven de contraste e coinciden co noso cálculo dentro desa marxe. As horas de luz calcúlanse cos segundos e non restando as dúas columnas redondeadas, así que nalgunhas filas difiren nun minuto desa resta: na Coruña, das 9:03 ás 18:00 sairían 8 h 57, e a táboa dá 8 h 58.
