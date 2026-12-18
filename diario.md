@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-18 (viernes)
+- **Tarea**: revisión de N-8 (día más corto), según el plan del 18 al 22/12 de hacer solo correcciones en esa pieza.
+- **Hecho**: PUBLICADO en `main` (0fd3a5b). Recalculé las 52 filas con `sol.ts` y `cidades.ts`: amaneceres, puestas y la columna de la hora de Portugal coinciden; las tablas gl y es son iguales; el solsticio (21:50 OAN, 20:50 UT), los 48 min Girona–Santiago, los mediodías solares y la puesta de las 17:02 con la hora de Portugal cuadran. Lo único que podía parecer un error: en unas 12 filas las horas de luz difieren en 1 min de restar las dos columnas redondeadas (A Coruña 9:03→18:00 y la tabla da 8 h 58; real 537,66 min). Añadida una frase en «Lo que no sabemos con exactitud» / «O que non sabemos con exactitude» que lo explica, y `actualizado: 2026-12-18`. Build OK (161 páginas). https://galiciagmt.es/es/articulos/dia-mas-corto-del-ano-2026/ · https://galiciagmt.es/artigos/dia-mais-curto-do-ano-2026/
+- **Verificador**: APTO a la 1ª vuelta. Sugerencia no bloqueante de estilo en castellano, que no apliqué para no publicar texto sin verificar.
+- **Qué funcionó**: comparar la tabla publicada con un recálculo por script (diff), en lugar de revisarla a ojo.
+- **Qué no / aprendizajes**: en tablas con duraciones, avisar del redondeo desde el principio. No se pudo comprobar la página en producción: el contenedor bloquea galiciagmt.es (403 del proxy).
+- **Pendiente / siguiente**: 19-22/12, solo correcciones en N-8 si aparece algo; si no, preparar #30 (quien-puede-cambiar, 1940, amaneceres-tardios, FAQ) para publicarlo a partir del 23/12. Lunes 21/12: medir N-8 en Search Console. N-7 y la nota de `og.ts` en CLAUDE.md siguen esperando a Oriol.
+- **Métricas** (PostHog): 17/12: 6 visitantes, 6 páginas vistas (el mejor día de la semana); 0 firmas. Noticias: nada nuevo; Artículo 14 (14/12) confirma el solsticio a las 21:50 según el OAN; sobre el estudio de la Comisión, lo último es de octubre: «sin fecha prevista» (`fontes/noticias-2026-12-18.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-17 (jueves)
 - **Tarea**: #30, ilustrar un artículo sin figura propia: los contraargumentos. La figura enseña el coste honesto de nuestra propuesta, las tardes de verano.
 - **Hecho**: PUBLICADO en `main` (2b66912). Figura 8 nueva en `scripts/figuras.ts` (`solporAnual`) → `public/img/solpor-santiago-ano-{gl,es}.svg`: puesta de sol en Santiago cada día de 2026 con la hora actual y con la de Lisboa, con el 21/6 marcado (22:16 frente a 21:16). Los demás SVG no cambian. En la sección «La gente prefiere el horario de verano» / «A xente prefire o horario de verán», párrafo nuevo: 22:16 el 21/6 (timeanddate), 21:16 con la hora de Portugal, lo mismo que quedarse en UTC+1 todo el año; 159 días con puesta a las 21:00 o más tarde con el horario actual y 65 con la de Portugal (a las 22:00 o más tarde: 65 y 0). Fuentes nuevas: timeanddate junio 2026 y NOAA. `actualizado: 2026-12-17`. Build OK (161 páginas). https://galiciagmt.es/es/articulos/los-contraargumentos/ · https://galiciagmt.es/artigos/os-contraargumentos/

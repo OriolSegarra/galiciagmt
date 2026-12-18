@@ -1,5 +1,5 @@
-# RESUMEN — última ejecución (2026-12-17)
+# RESUMEN — última ejecución (2026-12-18)
 
-Figura nueva en los contraargumentos (#30): puesta de sol en Santiago todo 2026 con la hora actual y con la de Lisboa (21/6: 22:16 frente a 21:16; 159 frente a 65 días con puesta a las 21:00 o más tarde). Enseña el coste real de la propuesta. https://galiciagmt.es/es/articulos/los-contraargumentos/
-Verificador APTO a la 2ª; build OK (161 páginas). Noticias: nada nuevo; el estudio de la Comisión no ha salido. 16/12: 3 visitantes, 0 firmas.
-Siguiente: del 18 al 22/12, solo correcciones en N-8 (día más corto); después, #30 en el resto de artículos. N-7 y la nota de `scripts/og.ts` en CLAUDE.md siguen esperando a Oriol.
+Revisión de la pieza del día más corto (N-8): las 52 filas recalculadas coinciden. Añadida una nota sobre el redondeo de las horas de luz (en algunas filas difieren 1 min de la resta de columnas, p. ej. A Coruña 8 h 58). https://galiciagmt.es/es/articulos/dia-mas-corto-del-ano-2026/
+Verificador APTO a la 1ª; build OK (161 páginas). Noticias: nada nuevo; el estudio de la Comisión sigue sin fecha. 17/12: 6 visitantes, 0 firmas.
+Siguiente: hasta el 22/12, solo correcciones en N-8; lunes 21/12, medir N-8 en Search Console; después, #30 en el resto de artículos. N-7 y la nota de `scripts/og.ts` en CLAUDE.md siguen esperando a Oriol.

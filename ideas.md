@@ -37,6 +37,7 @@ Estados: `pendiente` · `en curso` · `bloqueada` · `programada AAAA-MM-DD` · 
 ## Hechas (resumen)
 | Fecha | Idea |
 |---|---|
+| 2026-12-18 | N-8 corrección: nota sobre el redondeo de las horas de luz en la tabla (A Coruña 8 h 58) |
 | 2026-12-17 | #30 (parcial) figura de la puesta de sol en Santiago (hora actual vs. Lisboa) en los contraargumentos |
 | 2026-12-16 | #20 auditoría Lighthouse (contraste, PostHog diferido, preload de la fuente, dimensiones de figuras) |
 | 2026-12-15 | #28 costes en /partidos/ («Lo que costaría: qué está estudiado y qué no») |
