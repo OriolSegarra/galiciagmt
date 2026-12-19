@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-19 (sábado)
+- **Tarea**: #30, figura para el artículo de amaneceres tardíos. No apareció nada que corregir en N-8 y esta pieza va de lo mismo (los amaneceres de invierno), así que la publico ya en lugar de esperar al 23/12.
+- **Hecho**: PUBLICADO en `main` (a2ba806). Figura 9 nueva en `scripts/figuras.ts` (`amencerTardio`) → `public/img/amencer-tardio-cidades-{gl,es}.svg`: calendario de 2026 con una franja por ciudad (10 ciudades de oeste a este, como la tabla) que marca los días con amanecer entre las 8:30 y las 9:00 y después de las 9:00, con el total a la derecha (Vigo 113 … Palma 0). Los demás SVG no cambian. Párrafo nuevo bajo la tabla: en Santiago, del 1/1 al 17/2, del 2 al 24/10 y del 19/11 al 31/12; el corte del 25/10 es el fin del horario de verano; Madrid, 21-24/10 y 15/12-25/1; margen de ±1 día. `actualizado: 2026-12-19`. Build OK (161 páginas). https://galiciagmt.es/es/articulos/amaneceres-tardios-sueno-y-salud/ · https://galiciagmt.es/artigos/amenceres-tardios-sono-e-saude/
+- **Verificador**: NO APTO a la 1ª (Madrid acababa el 25/1 y no el 26/1; el aria-label del SVG decía «hasta marzo» y no hay días en marzo). APTO a la 2ª.
+- **Qué funcionó**: un calendario en franjas enseña a la vez cuántos días y cuándo caen, y se ve el salto del 25/10. Unir los días seguidos en un solo rectángulo evita las rayas del antialiasing.
+- **Qué no / aprendizajes**: al sacar rangos de un script que imprime el primer día que *deja* de cumplirse, restar uno al escribir la fecha final (lo hice bien con Santiago y mal con Madrid).
+- **Pendiente / siguiente**: 20-22/12, solo correcciones en N-8; lunes 21/12, medir N-8 en Search Console. Después, #30 sigue con quen-pode-cambiar, 1940 y FAQ. Para N-12: el DOUE C/2026/1660 da el calendario de 2027 (28/3 y 31/10). N-7 y la nota de `og.ts` en CLAUDE.md siguen esperando a Oriol.
+- **Métricas** (PostHog): 18/12: 5 visitantes, 5 páginas vistas; 0 firmas. Noticias: nada nuevo verificado en la semana (`fontes/noticias-2026-12-19.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-18 (viernes)
 - **Tarea**: revisión de N-8 (día más corto), según el plan del 18 al 22/12 de hacer solo correcciones en esa pieza.
 - **Hecho**: PUBLICADO en `main` (0fd3a5b). Recalculé las 52 filas con `sol.ts` y `cidades.ts`: amaneceres, puestas y la columna de la hora de Portugal coinciden; las tablas gl y es son iguales; el solsticio (21:50 OAN, 20:50 UT), los 48 min Girona–Santiago, los mediodías solares y la puesta de las 17:02 con la hora de Portugal cuadran. Lo único que podía parecer un error: en unas 12 filas las horas de luz difieren en 1 min de restar las dos columnas redondeadas (A Coruña 9:03→18:00 y la tabla da 8 h 58; real 537,66 min). Añadida una frase en «Lo que no sabemos con exactitud» / «O que non sabemos con exactitude» que lo explica, y `actualizado: 2026-12-18`. Build OK (161 páginas). https://galiciagmt.es/es/articulos/dia-mas-corto-del-ano-2026/ · https://galiciagmt.es/artigos/dia-mais-curto-do-ano-2026/
