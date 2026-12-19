@@ -333,7 +333,54 @@ function solporAnual(lang: L): string {
   return s;
 }
 
+// ---------- Figura 9: calendario dos amenceres despois das 8:30 e das 9:00 en dez cidades ----------
+function amencerTardio(lang: L): string {
+  const T = {
+    gl: { t: 'Días de 2026 nos que o sol sae tarde', a: 'Entre as 8:30 e as 9:00', b: 'Despois das 9:00', d: 'días', meses: ['X', 'F', 'M', 'A', 'M', 'X', 'X', 'A', 'S', 'O', 'N', 'D'], nota: 'Coa hora de Portugal, ningunha das dez cidades tería un só día marcado.', fonte: 'Cálculo propio (método NOAA, ±1-2 min), hora oficial actual co horario de verán da UE. Coordenadas: Wikidata.', desc: 'Gráfico: para dez cidades de oeste a leste, os días de 2026 nos que o sol sae despois das 8:30 e despois das 9:00 coa hora oficial actual; as cidades galegas acumulan máis de cen días entre outubro e febreiro, Barcelona, Valencia e Palma ningún' },
+    es: { t: 'Días de 2026 en los que el sol sale tarde', a: 'Entre las 8:30 y las 9:00', b: 'Después de las 9:00', d: 'días', meses: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], nota: 'Con la hora de Portugal, ninguna de las diez ciudades tendría un solo día marcado.', fonte: 'Cálculo propio (método NOAA, ±1-2 min), hora oficial actual con el horario de verano de la UE. Coordenadas: Wikidata.', desc: 'Gráfico: para diez ciudades de oeste a este, los días de 2026 en los que el sol sale después de las 8:30 y después de las 9:00 con la hora oficial actual; las ciudades gallegas acumulan más de cien días entre octubre y febrero, Barcelona, Valencia y Palma ninguno' },
+  }[lang];
+  const lista = ['Vigo', 'Santiago', 'A Coruña', 'Ourense', 'Lugo', 'Sevilla', 'Madrid', 'Valencia', 'Barcelona', 'Palma'];
+  const W = 760, l = 110, r = 70, top = 104, fila = 30, alto = 18;
+  const H = top + lista.length * fila + 64;
+  const X = (i: number) => l + (i / 365) * (W - l - r);
+  const cw = (W - l - r) / 365;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.desc)}" ${FONT}>`;
+  s += `<rect width="${W}" height="${H}" fill="${PAPER}"/>`;
+  s += `<text x="20" y="32" font-size="20" font-weight="800" fill="${INK}">${esc(T.t)}</text>`;
+  s += `<rect x="24" y="48" width="16" height="12" fill="${BLUE}" fill-opacity="0.35"/><text x="48" y="59" font-size="13" fill="${INK}">${esc(T.a)}</text>`;
+  s += `<rect x="236" y="48" width="16" height="12" fill="${BLUE}"/><text x="260" y="59" font-size="13" fill="${INK}">${esc(T.b)}</text>`;
+  const ini = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+  ini.forEach((d, i) => {
+    s += `<line x1="${X(d)}" x2="${X(d)}" y1="${top - 6}" y2="${top + lista.length * fila - 6}" stroke="${RULE}"/>`;
+    s += `<text x="${X(d + 15)}" y="${top - 12}" font-size="12" text-anchor="middle" fill="${MUTED}">${T.meses[i]}</text>`;
+  });
+  lista.forEach((n, k) => {
+    const c = cidades.find((q) => q.gl === n || q.es === n)!;
+    const y = top + k * fila;
+    // nivel de cada día: 0 antes das 8:30, 1 despois das 8:30, 2 despois das 9:00; os días seguidos co mesmo nivel van nun só rectángulo
+    const nivel = Array.from({ length: 365 }, (_, i) => {
+      const m = amencer(new Date(Date.UTC(2026, 0, 1 + i, 12)), c.lat, c.lon, 'actual');
+      return m > 540 ? 2 : m > 510 ? 1 : 0;
+    });
+    const n830 = nivel.filter((v) => v > 0).length;
+    for (let i = 0; i < 365; ) {
+      let j = i;
+      while (j < 365 && nivel[j] === nivel[i]) j++;
+      if (nivel[i] > 0) s += `<rect x="${X(i).toFixed(2)}" y="${y}" width="${((j - i) * cw).toFixed(2)}" height="${alto}" fill="${BLUE}"${nivel[i] === 2 ? '' : ' fill-opacity="0.35"'}/>`;
+      i = j;
+    }
+    s += `<line x1="${l}" x2="${W - r}" y1="${y + alto}" y2="${y + alto}" stroke="${RULE}"/>`;
+    s += `<text x="${l - 10}" y="${y + 14}" font-size="13" text-anchor="end" fill="${INK}"${c.galicia ? ' font-weight="700"' : ''}>${esc(lang === 'gl' ? c.gl : c.es)}</text>`;
+    s += `<text x="${W - r + 8}" y="${y + 14}" font-size="13" fill="${INK}" font-weight="700">${n830}</text>`;
+  });
+  s += `<text x="${W - r + 8}" y="${top - 12}" font-size="11" fill="${MUTED}">&gt; 8:30</text>`;
+  s += `<text x="20" y="${H - 30}" font-size="13" fill="${INK}">${esc(T.nota)}</text>`;
+  s += `<text x="20" y="${H - 10}" font-size="10" fill="${MUTED}">${esc(T.fonte)}</text></svg>`;
+  return s;
+}
+
 for (const lang of ['gl', 'es'] as const) {
+  writeFileSync(`public/img/amencer-tardio-cidades-${lang}.svg`, amencerTardio(lang));
   writeFileSync(`public/img/gradiente-amencer-${lang}.svg`, gradiente(lang));
   writeFileSync(`public/img/amencer-santiago-ano-${lang}.svg`, anual(lang));
   writeFileSync(`public/img/amencer-santiago-tres-horarios-${lang}.svg`, escenarios(lang));

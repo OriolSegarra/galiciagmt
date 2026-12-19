@@ -2,7 +2,7 @@
 titulo: "Jet lag social e saúde: os amenceres tardíos de Galicia"
 entradilla: "Hai indicios de que vivir co reloxo adiantado ao sol desordena o ritmo do corpo e quita algo de sono, pero en Galicia só hai un estudo, pequeno e con xubilados."
 data: 2026-09-27
-actualizado: 2026-11-21
+actualizado: 2026-12-19
 par: saude
 orde: 3
 seccion: saude
@@ -58,6 +58,10 @@ A táboa conta os días de 2026 nos que o sol sae despois das 8:30 e despois das
 | Palma | 0 | 0 | 0 | 0 |
 
 Nas cidades galegas, o sol sae despois das 8:30 en máis de cen días ao ano; en Barcelona, Valencia ou Palma, en ningún. Coa hora de Portugal, ningunha das dez pasaría das 8:30. Que o sol saia tarde non proba por si só un dano para a saúde: é o punto de partida da pregunta que tentan responder os estudos de abaixo. Para ver como afecta ao horario escolar, mira [o colexio ás escuras](/artigos/o-colexio-a-escuras/).
+
+![Gráfico: para dez cidades de oeste a leste, os días de 2026 nos que o sol sae despois das 8:30 e despois das 9:00 coa hora oficial actual; as cidades galegas acumulan máis de cen días entre outubro e febreiro, Barcelona, Valencia e Palma ningún](/img/amencer-tardio-cidades-gl.svg)
+
+O gráfico mostra cando caen eses días. En Santiago, do 1 de xaneiro ao 17 de febreiro, do 2 ao 24 de outubro e do 19 de novembro ao 31 de decembro. O corte do 25 de outubro é o fin do horario de verán, que adianta o amencer unha hora; menos dun mes despois, o sol volve saír despois das 8:30. En Madrid son 46 días: do 21 ao 24 de outubro e do 15 de decembro ao 25 de xaneiro. Coa marxe do cálculo (±1-2 minutos), cada data pode moverse un día.
 
 ## O estudo máis próximo a Galicia: Lugo fronte a Coimbra
 
