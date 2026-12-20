@@ -2,7 +2,7 @@
 titulo: "Franco e o cambio de hora de 1940: por que nunca se desfixo"
 entradilla: "En marzo de 1940, co Goberno de Franco, unha orde adiantou o reloxo unha hora para ir de acordo con outros países europeos. Era provisional e nunca se desfixo."
 data: 2026-09-27
-actualizado: 2026-11-20
+actualizado: 2026-12-20
 par: historia
 orde: 2
 seccion: historia
@@ -73,6 +73,10 @@ O que se pode afirmar cos documentos na man é menos rechamante: a orde ditouse 
 | Desde 1974 | UTC+1 | UTC+2 |
 
 Elaboración propia a partir da táboa de cambios de hora do [Real Observatorio de la Armada](https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/cienciaobservatorio/prefLang-es/06Hora--02cambioshoraoficial) (adiantos e atrasos desde 1918) e do [documento UPM](https://oa.upm.es/45296/1/CCG_2017_Es-nuestro-huso-horario-un-problema.pdf) (Greenwich desde 1901). Na táboa do Observatorio, o adianto de 1940 non ten atraso, nin ese ano nin despois: desde entón a base é UTC+1. Para 1937 e 1938 a táboa recolle por separado o publicado no BOE e na Gaceta de la República. Canarias, cunha hora menos, non entra na táboa.
+
+O mesmo en imaxe, un ano por columna. A franxa do inverno é clara (UTC+0) ata 1935, gris durante a Guerra Civil e, desde 1940, xa non volve ser clara. A combinación que houbo entre abril de 1939 e marzo de 1940, UTC+0 no inverno e UTC+1 no verán, é a que ten hoxe Portugal continental ([Portugal e Canarias](/artigos/portugal-e-canarias/)).
+
+![Gráfico: hora legal de España cada ano de 1901 a 2026, no inverno e no verán; ata 1935 o inverno é UTC+0, de 1936 a 1939 a Guerra Civil deixa unha hora distinta en cada zona e desde 1940 é UTC+1](/img/hora-legal-espana-gl.svg)
 
 O cambio quedou rexistrado tamén na táboa histórica do Real Observatorio de la Armada, que enumera os cambios de hora oficial en España desde 1918. Na fila correspondente a 1940 aparece o adianto —"Sábado 16 Marzo 23:00"— pero a columna do atraso dese ano queda baleira: non houbo volta atrás ([Real Observatorio de la Armada](https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/cienciaobservatorio/prefLang-es/06Hora--02cambioshoraoficial)).
 

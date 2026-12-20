@@ -2,7 +2,7 @@
 titulo: "Franco y el cambio de hora de 1940: por qué nunca se deshizo"
 entradilla: "En marzo de 1940, con el Gobierno de Franco, una orden adelantó el reloj una hora para ir de acuerdo con otros países europeos. Era provisional y nunca se deshizo."
 data: 2026-09-27
-actualizado: 2026-11-20
+actualizado: 2026-12-20
 par: historia
 orde: 2
 seccion: historia
@@ -73,6 +73,10 @@ Lo que se puede afirmar con los documentos en la mano es menos llamativo: la ord
 | Desde 1974 | UTC+1 | UTC+2 |
 
 Elaboración propia a partir de la tabla de cambios de hora del [Real Observatorio de la Armada](https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/cienciaobservatorio/prefLang-es/06Hora--02cambioshoraoficial) (adelantos y atrasos desde 1918) y del [documento UPM](https://oa.upm.es/45296/1/CCG_2017_Es-nuestro-huso-horario-un-problema.pdf) (Greenwich desde 1901). En la tabla del Observatorio, el adelanto de 1940 no tiene atraso, ni ese año ni después: desde entonces la base es UTC+1. Para 1937 y 1938 la tabla recoge por separado lo publicado en el BOE y en la Gaceta de la República. Canarias, con una hora menos, no entra en la tabla.
+
+Lo mismo en imagen, un año por columna. La franja del invierno es clara (UTC+0) hasta 1935, gris durante la Guerra Civil y, desde 1940, ya no vuelve a ser clara. La combinación que hubo entre abril de 1939 y marzo de 1940, UTC+0 en invierno y UTC+1 en verano, es la que tiene hoy Portugal continental ([Portugal y Canarias](/es/articulos/portugal-y-canarias/)).
+
+![Gráfico: hora legal de España cada año de 1901 a 2026, en invierno y en verano; hasta 1935 el invierno es UTC+0, de 1936 a 1939 la Guerra Civil deja una hora distinta en cada zona y desde 1940 es UTC+1](/img/hora-legal-espana-es.svg)
 
 El cambio quedó registrado también en la tabla histórica del Real Observatorio de la Armada, que enumera los cambios de hora oficial en España desde 1918. En la fila correspondiente a 1940 aparece el adelanto —"Sábado 16 Marzo 23:00"— pero la columna del atraso de ese año queda vacía: no hubo vuelta atrás ([Real Observatorio de la Armada](https://armada.defensa.gob.es/ArmadaPortal/page/Portal/ArmadaEspannola/cienciaobservatorio/prefLang-es/06Hora--02cambioshoraoficial)).
 

@@ -379,7 +379,62 @@ function amencerTardio(lang: L): string {
   return s;
 }
 
+// ---------- Figura 10: hora legal de España por ano, 1901-2026 (inverno e verán) ----------
+// Datos: táboa de cambios de hora do Real Observatorio da Armada (desde 1918) e documento UPM 2017 (Greenwich desde 1901).
+// -1 = Guerra Civil, distinta en cada zona (1936-1938; inverno de 1939, ata abril).
+function horaLegal(ano: number, vera: boolean): number {
+  if (ano >= 1936 && ano <= 1938) return -1;
+  if (ano === 1939 && !vera) return -1;
+  if (!vera) return ano >= 1940 ? 1 : 0;
+  if ([1918, 1919, 1924, 1926, 1927, 1928, 1929, 1939, 1940, 1941, 1947, 1948].includes(ano)) return 1;
+  if ((ano >= 1942 && ano <= 1946) || ano === 1949 || ano >= 1974) return 2;
+  if (ano >= 1950) return 1;
+  return 0;
+}
+
+function historia(lang: L): string {
+  const T = {
+    gl: { t: 'A hora legal de España, 1901-2026', inv: 'Inverno', ver: 'Verán', guerra: 'Guerra Civil: distinta en cada zona', orde: '16/3/1940: adiántase o reloxo e non se volve atrasar', nota: 'Hora de Portugal: UTC+0 no inverno e UTC+1 no verán, como España de abril de 1939 a marzo de 1940.', fonte: 'Fontes: Real Observatorio de la Armada (cambios desde 1918) e documento UPM, 2017 (hora de Greenwich desde 1901). Sen Canarias.', desc: 'Gráfico: hora legal de España cada ano de 1901 a 2026 no inverno e no verán; ata 1935 o inverno é UTC+0, de 1936 a 1939 a Guerra Civil deixa unha hora distinta en cada zona e desde 1940 é UTC+1; desde 1974 o verán é UTC+2' },
+    es: { t: 'La hora legal de España, 1901-2026', inv: 'Invierno', ver: 'Verano', guerra: 'Guerra Civil: distinta en cada zona', orde: '16/3/1940: se adelanta el reloj y no se vuelve a atrasar', nota: 'Hora de Portugal: UTC+0 en invierno y UTC+1 en verano, como España de abril de 1939 a marzo de 1940.', fonte: 'Fuentes: Real Observatorio de la Armada (cambios desde 1918) y documento UPM, 2017 (hora de Greenwich desde 1901). Sin Canarias.', desc: 'Gráfico: hora legal de España cada año de 1901 a 2026 en invierno y en verano; hasta 1935 el invierno es UTC+0, de 1936 a 1939 la Guerra Civil deja una hora distinta en cada zona y desde 1940 es UTC+1; desde 1974 el verano es UTC+2' },
+  }[lang];
+  const A0 = 1901, A1 = 2026, n = A1 - A0 + 1;
+  const W = 760, l = 84, r = 20, top = 128, alto = 34, gap = 14, H = top + 2 * alto + gap + 96;
+  const cw = (W - l - r) / n;
+  const X = (a: number) => l + (a - A0) * cw;
+  const op = ['0.18', '0.55', '1'];
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.desc)}" ${FONT}>`;
+  s += `<rect width="${W}" height="${H}" fill="${PAPER}"/>`;
+  s += `<text x="20" y="32" font-size="20" font-weight="800" fill="${INK}">${esc(T.t)}</text>`;
+  ['UTC+0', 'UTC+1', 'UTC+2'].forEach((k, i) => {
+    s += `<rect x="${24 + i * 100}" y="48" width="16" height="12" fill="${BLUE}" fill-opacity="${op[i]}"/><text x="${48 + i * 100}" y="59" font-size="13" fill="${INK}">${k}</text>`;
+  });
+  s += `<rect x="324" y="48" width="16" height="12" fill="${RULE}"/><text x="348" y="59" font-size="13" fill="${INK}">${esc(T.guerra)}</text>`;
+  [[T.inv, false], [T.ver, true]].forEach(([nome, vera], k) => {
+    const y = top + k * (alto + gap);
+    for (let a = A0; a <= A1; ) {
+      const v = horaLegal(a, vera as boolean);
+      let b = a;
+      while (b <= A1 && horaLegal(b, vera as boolean) === v) b++;
+      s += `<rect x="${X(a).toFixed(2)}" y="${y}" width="${((b - a) * cw).toFixed(2)}" height="${alto}" fill="${v < 0 ? RULE : BLUE}"${v < 0 ? '' : ` fill-opacity="${op[v]}"`}/>`;
+      a = b;
+    }
+    s += `<text x="${l - 10}" y="${y + alto / 2 + 5}" font-size="13" text-anchor="end" fill="${INK}" font-weight="700">${esc(nome as string)}</text>`;
+  });
+  const yb = top + 2 * alto + gap;
+  for (const a of [1901, 1920, 1940, 1960, 1980, 2000, 2026]) {
+    const x = X(a) + cw / 2;
+    s += `<line x1="${x}" x2="${x}" y1="${yb}" y2="${yb + 5}" stroke="${MUTED}"/><text x="${x}" y="${yb + 19}" font-size="12" text-anchor="middle" fill="${MUTED}">${a}</text>`;
+  }
+  const x40 = X(1940);
+  s += `<line x1="${x40}" x2="${x40}" y1="${top - 30}" y2="${yb}" stroke="${INK}" stroke-width="2"/>`;
+  s += `<text x="${x40 + 6}" y="${top - 18}" font-size="12" font-weight="700" fill="${INK}">${esc(T.orde)}</text>`;
+  s += `<text x="20" y="${H - 30}" font-size="13" fill="${INK}">${esc(T.nota)}</text>`;
+  s += `<text x="20" y="${H - 10}" font-size="10" fill="${MUTED}">${esc(T.fonte)}</text></svg>`;
+  return s;
+}
+
 for (const lang of ['gl', 'es'] as const) {
+  writeFileSync(`public/img/hora-legal-espana-${lang}.svg`, historia(lang));
   writeFileSync(`public/img/amencer-tardio-cidades-${lang}.svg`, amencerTardio(lang));
   writeFileSync(`public/img/gradiente-amencer-${lang}.svg`, gradiente(lang));
   writeFileSync(`public/img/amencer-santiago-ano-${lang}.svg`, anual(lang));
