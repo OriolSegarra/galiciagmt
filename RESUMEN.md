@@ -1,5 +1,6 @@
-# RESUMEN — última ejecución (2026-12-20)
+# RESUMEN — última ejecución (2026-12-21)
 
-Figura nueva en el artículo de 1940 (#30): la hora legal de España cada año de 1901 a 2026, invierno y verano; desde el 16/3/1940 el invierno no vuelve a UTC+0. https://galiciagmt.es/es/articulos/por-que-cambiamos-de-hora-en-1940/
-Verificador APTO a la 2ª; build OK (161 páginas). Noticias: Bruselas critica el bloqueo; el estudio de la Comisión sigue sin fecha. 19/12: 5 visitantes, 0 firmas.
-Siguiente: lunes 21/12, medir N-8 en Search Console y pieza del lunes (#5 test o #30 en quien-puede-cambiar/FAQ). N-7 y la nota de `scripts/og.ts` en CLAUDE.md siguen esperando a Oriol.
+Pieza del lunes: test «¿Cuánto te afecta el desfase horario?» (#5): jet lag social con el método MCTQ, tu reloj frente al sol y días saliendo de noche con la hora actual y la de Portugal. https://galiciagmt.es/es/herramientas/desfase/
+Verificador APTO a la 2ª; build OK (163 páginas). Las respuestas no llegan a la analítica (before_send en PostHog).
+Semana 14-20/12: 25 cargas, 10 desde Google (6 a la pieza del día más corto, 4 clics en Search Console). 0 firmas. Sin noticias nuevas.
+Siguiente: SEO-2 de portugal-y-canarias (959 impresiones, 0 clics). N-7 y la nota de `scripts/og.ts` en CLAUDE.md siguen esperando a Oriol.
