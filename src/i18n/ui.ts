@@ -13,6 +13,7 @@ export const routes = {
   hora: { gl: '/ferramentas/hora/', es: '/es/herramientas/hora/' },
   concello: { gl: '/ferramentas/concello/', es: '/es/herramientas/concello/' },
   luz: { gl: '/ferramentas/luz/', es: '/es/herramientas/luz/' },
+  desfase: { gl: '/ferramentas/desfase/', es: '/es/herramientas/desfase/' },
   asinao: { gl: '/asinao/', es: '/es/firmalo/' },
   mocion: { gl: '/mocion/', es: '/es/mocion/' },
   partidos: { gl: '/partidos/', es: '/es/partidos/' },

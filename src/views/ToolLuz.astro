@@ -46,6 +46,7 @@ const c = {
     contraSlug: 'os-contraargumentos',
     amencer: 'A que hora amence en cada cidade',
     concello: 'A que hora amence no teu concello',
+    desfase: 'Mide o teu jet lag social: test de 5 preguntas',
     methodH: 'Método',
     method: `Cálculo propio para os 365 días de ${ANO_LUZ} coas ecuacións de posición solar da NOAA e as coordenadas de cada cidade en Wikidata. Contamos só o amencer e o solpor (centro do sol a 90,833° do cénit, que inclúe a refracción e o tamaño do disco); non contamos o crepúsculo, a claridade que xa hai un pouco antes do amencer e un pouco despois do solpor. «Antes do amencer» quere dicir que á hora de saír o sol aínda non saíu; «sol ao rematar», que á hora de rematar aínda non se puxo. Hora actual: UTC+1 no inverno e UTC+2 no verán, do último domingo de marzo ao último de outubro (Real Decreto 236/2002). Hora de Portugal: UTC+0 e UTC+1 coas mesmas datas. Inverno todo o ano: UTC+1 sen cambios. Verán todo o ano: UTC+2 sen cambios, que é o anterior máis 60 minutos. Contamos todos os días, tamén fins de semana e festivos. As horas da táboa redondéanse ao minuto, polo que un solpor ás 18:00 pode caer uns segundos despois das 18:00 e contar como día con sol.`,
     shareH: 'Comparte o teu caso',
@@ -82,6 +83,7 @@ const c = {
     contraSlug: 'los-contraargumentos',
     amencer: 'A qué hora amanece en cada ciudad',
     concello: 'A qué hora amanece en tu concello',
+    desfase: 'Mide tu jet lag social: test de 5 preguntas',
     methodH: 'Método',
     method: `Cálculo propio para los 365 días de ${ANO_LUZ} con las ecuaciones de posición solar de la NOAA y las coordenadas de cada ciudad en Wikidata. Contamos solo el amanecer y la puesta de sol (centro del sol a 90,833° del cénit, que incluye la refracción y el tamaño del disco); no contamos el crepúsculo, la claridad que ya hay un poco antes del amanecer y un poco después de la puesta. «Antes del amanecer» quiere decir que a la hora de salir el sol aún no ha salido; «sol al terminar», que a la hora de terminar aún no se ha puesto. Hora actual: UTC+1 en invierno y UTC+2 en verano, del último domingo de marzo al último de octubre (Real Decreto 236/2002). Hora de Portugal: UTC+0 y UTC+1 con las mismas fechas. Invierno todo el año: UTC+1 sin cambios. Verano todo el año: UTC+2 sin cambios, que es lo anterior más 60 minutos. Contamos todos los días, también fines de semana y festivos. Las horas de la tabla se redondean al minuto, así que una puesta a las 18:00 puede caer unos segundos después de las 18:00 y contar como día con sol.`,
     shareH: 'Comparte tu caso',
@@ -196,6 +198,7 @@ const fontes = [
         <li><a href={articleUrl(lang, c.contraSlug)}>{c.contra} →</a></li>
         <li><a href={r(lang, 'amencer')}>{c.amencer} →</a></li>
         <li><a href={r(lang, 'concello')}>{c.concello} →</a></li>
+        <li><a href={r(lang, 'desfase')}>{c.desfase} →</a></li>
       </ul>
     </section>
 

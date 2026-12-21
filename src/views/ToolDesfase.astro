@@ -1,0 +1,526 @@
+---
+/*
+  Ferramenta: «Test: canto che afecta o desfase horario?».
+  Render en build do estado por defecto (Santiago; traballo 23:30–7:30, libres 0:30–9:30; sae 8:00, remata 18:00).
+  O script só recalcula ao cambiar as entradas. Cálculo: src/lib/desfase.ts, src/lib/luz.ts e src/lib/sol.ts (NOAA).
+  Non se garda nin se envía nada: a sección leva `ph-no-capture` para que o autocapture de PostHog non rexistre
+  os cambios nos selectores, e a dirección non se reescribe soa (a ligazón para compartir é opcional).
+*/
+import Base from '../layouts/Base.astro';
+import Fontes from '../components/Fontes.astro';
+import Cta from '../components/Cta.astro';
+import { webAppSchema } from '../lib/schema';
+import { articleUrl, r, type Lang } from '../i18n/ui';
+import { WIKIDATA_SRC, cidades, slugCidade } from '../data/cidades';
+import { ANO_LUZ, calcularLuz, horas, TEXTOS_LUZ } from '../lib/luz';
+import { calcularDesfase, calcularSol, ETIQUETAS_ESCALA, reloxo, resultados } from '../lib/desfase';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const gl = lang === 'gl';
+
+const c = {
+  gl: {
+    kicker: 'Ferramenta · Test',
+    title: 'Test: canto che afecta o desfase horario? Jet lag social e hora de Galicia',
+    h1: 'Canto che afecta o desfase horario?',
+    lede: 'Cinco preguntas sobre o teu sono e o teu horario. O test calcula o teu jet lag social en horas e minutos, a que hora solar durmes de verdade na túa cidade e cantos días saes da casa de noite coa hora actual e coa de Portugal.',
+    privado: 'Todo se calcula no teu navegador. Non gardamos nin enviamos as túas respostas.',
+    p1: 'Cidade',
+    p2: 'Días de traballo ou clase',
+    p3: 'Días libres, sen espertador',
+    deitaL: 'Á hora á que te deitas',
+    esperta: 'Á hora á que espertas',
+    p4: 'Saes da casa os días de traballo ás',
+    p5: 'Rematas o traballo ou as clases ás',
+    aviso: 'Non é un diagnóstico médico. Se durmes mal de xeito habitual, consulta co teu médico.',
+    aH: 'O teu jet lag social',
+    aLede: 'Diferenza entre o punto medio do teu sono os días de traballo e os días libres',
+    aCap: 'Escala das 18:00 ás 14:00 do día seguinte. En negro, o sono dos días de traballo; en azul, o dos días libres. As marcas laranxas son os puntos medios; a liña que as une é o teu jet lag social.',
+    aCtx1: 'Dito de forma simple: é como se cada fin de semana o corpo fixese unha viaxe curta a outra zona horaria e volvese o luns. ',
+    aCtx2a: 'Na base de datos do equipo de Till Roenneberg, o 69 % das persoas declaran polo menos 1 h de jet lag social e un terzo, 2 h ou máis (',
+    aCtx2b: '). Esa base non é unha mostra de España, e non atopamos ningunha medición publicada para Galicia.',
+    bH: 'O teu reloxo fronte ao sol',
+    bNota: 'Mediodía solar: o momento entre o amencer e o solpor, cando o sol está máis alto. Hora solar: a hora que marcaría un reloxo co mediodía ás 12:00.',
+    cH: 'Saír de noite, rematar con sol',
+    cLede: `Co teu horario de saída e de remate, días de ${ANO_LUZ}.`,
+    cReves:
+      'Este é o reverso: coa hora de Portugal hai menos días saíndo de noite, pero tamén menos días con sol ao rematar. Ningún reloxo dá máis luz; só a move entre a mañá e a tarde.',
+    lenda: ['Saes antes do amencer', 'Hai sol ao rematar', 'Cambio de hora'],
+    cNota: `Días de ${ANO_LUZ} (365), con todos os fins de semana e festivos. Supón que mantés as mesmas horas de reloxo en todos os escenarios.`,
+    shareH: 'Comparte o resultado',
+    share: 'Esta ligazón garda as túas cinco respostas na dirección. Só se comparte se ti a copias ou a envías.',
+    copiar: 'Copiar ligazón',
+    copiado: 'Ligazón copiada',
+    noscript: 'Sen JavaScript vese só o exemplo por defecto: Santiago, deitándose ás 23:30 e espertando ás 7:30 os días de traballo, e ás 0:30 e 9:30 os libres.',
+    limH: 'O que non che di este test',
+    lim: [
+      'O jet lag social ten moitas causas: os horarios de traballo e de escola, o cronotipo de cada persoa (hai quen é de mañá e quen é de noite), as pantallas e o lecer nocturno. O fuso horario é unha delas, pero este test non pode separar canto pesa cada unha.',
+      'Cambiar a hora oficial só move a luz respecto ao reloxo. Se a túa empresa ou o teu colexio moven o horario á vez, o teu día non cambia.',
+      'O cálculo do terceiro bloque supón que mantés as mesmas horas de reloxo (saír ás 8:00 segue sendo saír ás 8:00) en todos os escenarios.',
+    ],
+    relH: 'Para saber máis',
+    rel: [
+      ['como-funciona-o-reloxo-do-corpo', 'Como funciona o reloxo do corpo'],
+      ['amenceres-tardios-sono-e-saude', 'Amenceres tardíos, sono e saúde'],
+      ['os-contraargumentos', 'Argumentos en contra de cambiar a hora de Galicia'],
+    ],
+    luz: 'Mañá ou tarde? Que reloxo che dá máis luz',
+    methodH: 'Método',
+    method: [
+      'Punto medio do sono = hora de deitarse + metade da duración do sono; se o sono cruza a medianoite, a duración cóntase ata a mañá seguinte (deitarse ás 23:30 e espertar ás 7:30 dá 8 h e punto medio ás 3:30). MSW é o punto medio nos días de traballo e MSF nos días libres, que é a referencia para asignar o cronotipo (<a href="https://www.cell.com/current-biology/fulltext/S0960-9822(04)00928-5" rel="noopener">Roenneberg e outros, 2004</a>). Jet lag social = |MSF − MSW|, a «primeira aproximación» de <a href="https://doi.org/10.1080/07420520500545979" rel="noopener">Wittmann e outros (2006)</a>. Non aplicamos a corrección por débeda de sono (MSFsc) que usa o cuestionario completo.',
+      `Mediodía solar = punto medio entre o amencer e o solpor do 15 de xaneiro e do 15 de xullo de ${ANO_LUZ}, coas <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" rel="noopener">ecuacións da NOAA</a> (centro do sol a 90,833° do cénit) e as coordenadas de Wikidata. O teu punto medio en hora solar = MSF − (mediodía solar coa hora actual − 12:00), calculado por separado para xaneiro e para xullo, sen facer media.`,
+      'Hora actual: UTC+1 no inverno e UTC+2 no verán, do último domingo de marzo ao último de outubro (<a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221" rel="noopener">Real Decreto 236/2002</a>). Hora de Portugal: UTC+0 e UTC+1 coas mesmas datas. Inverno todo o ano: UTC+1 sen cambios.',
+      `Días saíndo antes do amencer e con sol ao rematar: os 365 días de ${ANO_LUZ}, co mesmo cálculo da ferramenta «Mañá ou tarde?». Todas as horas redondéanse ao minuto.`,
+    ],
+  },
+  es: {
+    kicker: 'Herramienta · Test',
+    title: 'Test de jet lag social: ¿cuánto te afecta el desfase horario?',
+    h1: '¿Cuánto te afecta el desfase horario?',
+    lede: 'Cinco preguntas sobre tu sueño y tu horario. El test calcula tu jet lag social en horas y minutos, a qué hora solar duermes de verdad en tu ciudad y cuántos días sales de casa de noche con la hora actual y con la de Portugal.',
+    privado: 'Todo se calcula en tu navegador. No guardamos ni enviamos tus respuestas.',
+    p1: 'Ciudad',
+    p2: 'Días de trabajo o clase',
+    p3: 'Días libres, sin despertador',
+    deitaL: 'Hora a la que te acuestas',
+    esperta: 'Hora a la que te despiertas',
+    p4: 'Sales de casa los días de trabajo a las',
+    p5: 'Terminas el trabajo o las clases a las',
+    aviso: 'No es un diagnóstico médico. Si duermes mal de forma habitual, consulta con tu médico.',
+    aH: 'Tu jet lag social',
+    aLede: 'Diferencia entre el punto medio de tu sueño los días de trabajo y los días libres',
+    aCap: 'Escala de las 18:00 a las 14:00 del día siguiente. En negro, el sueño de los días de trabajo; en azul, el de los días libres. Las marcas naranjas son los puntos medios; la línea que las une es tu jet lag social.',
+    aCtx1: 'Dicho de forma simple: es como si cada fin de semana el cuerpo hiciera un viaje corto a otra zona horaria y volviera el lunes. ',
+    aCtx2a: 'En la base de datos del equipo de Till Roenneberg, el 69 % de las personas declara al menos 1 h de jet lag social y un tercio, 2 h o más (',
+    aCtx2b: '). Esa base no es una muestra de España, y no hemos encontrado ninguna medición publicada para Galicia.',
+    bH: 'Tu reloj frente al sol',
+    bNota: 'Mediodía solar: el momento entre el amanecer y la puesta de sol, cuando el sol está más alto. Hora solar: la hora que marcaría un reloj con el mediodía a las 12:00.',
+    cH: 'Salir de noche, terminar con sol',
+    cLede: `Con tu hora de salida y de fin, días de ${ANO_LUZ}.`,
+    cReves:
+      'Este es el reverso: con la hora de Portugal hay menos días saliendo de noche, pero también menos días con sol al terminar. Ningún reloj da más luz; solo la mueve entre la mañana y la tarde.',
+    lenda: ['Sales antes del amanecer', 'Hay sol al terminar', 'Cambio de hora'],
+    cNota: `Días de ${ANO_LUZ} (365), con todos los fines de semana y festivos. Supone que mantienes las mismas horas de reloj en todos los escenarios.`,
+    shareH: 'Comparte el resultado',
+    share: 'Este enlace guarda tus cinco respuestas en la dirección. Solo se comparte si tú lo copias o lo envías.',
+    copiar: 'Copiar enlace',
+    copiado: 'Enlace copiado',
+    noscript: 'Sin JavaScript solo se ve el ejemplo por defecto: Santiago, acostándose a las 23:30 y despertándose a las 7:30 los días de trabajo, y a las 0:30 y 9:30 los libres.',
+    limH: 'Lo que no te dice este test',
+    lim: [
+      'El jet lag social tiene muchas causas: los horarios de trabajo y de escuela, el cronotipo de cada persona (hay quien es de mañana y quien es de noche), las pantallas y el ocio nocturno. El huso horario es una de ellas, pero este test no puede separar cuánto pesa cada una.',
+      'Cambiar la hora oficial solo mueve la luz respecto al reloj. Si tu empresa o tu colegio mueven el horario a la vez, tu día no cambia.',
+      'El cálculo del tercer bloque supone que mantienes las mismas horas de reloj (salir a las 8:00 sigue siendo salir a las 8:00) en todos los escenarios.',
+    ],
+    relH: 'Para saber más',
+    rel: [
+      ['como-funciona-el-reloj-del-cuerpo', 'Cómo funciona el reloj del cuerpo'],
+      ['amaneceres-tardios-sueno-y-salud', 'Amaneceres tardíos, sueño y salud'],
+      ['los-contraargumentos', 'Argumentos en contra de cambiar la hora de Galicia'],
+    ],
+    luz: '¿Mañana o tarde? Qué reloj te da más luz',
+    methodH: 'Método',
+    method: [
+      'Punto medio del sueño = hora de acostarse + mitad de la duración del sueño; si el sueño cruza la medianoche, la duración se cuenta hasta la mañana siguiente (acostarse a las 23:30 y despertarse a las 7:30 da 8 h y punto medio a las 3:30). MSW es el punto medio en los días de trabajo y MSF en los días libres, que es la referencia para asignar el cronotipo (<a href="https://www.cell.com/current-biology/fulltext/S0960-9822(04)00928-5" rel="noopener">Roenneberg y otros, 2004</a>). Jet lag social = |MSF − MSW|, la «primera aproximación» de <a href="https://doi.org/10.1080/07420520500545979" rel="noopener">Wittmann y otros (2006)</a>. No aplicamos la corrección por deuda de sueño (MSFsc) que usa el cuestionario completo.',
+      `Mediodía solar = punto medio entre el amanecer y la puesta de sol del 15 de enero y del 15 de julio de ${ANO_LUZ}, con las <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" rel="noopener">ecuaciones de la NOAA</a> (centro del sol a 90,833° del cénit) y las coordenadas de Wikidata. Tu punto medio en hora solar = MSF − (mediodía solar con la hora actual − 12:00), calculado por separado para enero y para julio, sin hacer media.`,
+      'Hora actual: UTC+1 en invierno y UTC+2 en verano, del último domingo de marzo al último de octubre (<a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221" rel="noopener">Real Decreto 236/2002</a>). Hora de Portugal: UTC+0 y UTC+1 con las mismas fechas. Invierno todo el año: UTC+1 sin cambios.',
+      `Días saliendo antes del amanecer y con sol al terminar: los 365 días de ${ANO_LUZ}, con el mismo cálculo de la herramienta «¿Mañana o tarde?». Todas las horas se redondean al minuto.`,
+    ],
+  },
+}[lang];
+
+// Horas das preguntas, en minutos (deitarse de 20:00 a 5:00; espertar de 4:00 a 14:00).
+const DEITAR = horas(1200, 1740, 15).map((m) => m % 1440);
+const ESPERTAR = horas(240, 840, 15);
+const SAIDAS = horas(360, 600, 15);
+const FINS = horas(780, 1260, 30);
+const DEF = { cidade: cidades.find((x) => x.gl === 'Santiago')!, dt: 1410, et: 450, dl: 30, el: 570, s: 480, f: 1080 };
+const nomeDef = gl ? DEF.cidade.gl : DEF.cidade.es;
+
+const des = calcularDesfase(DEF.dt, DEF.et, DEF.dl, DEF.el);
+const sol = calcularSol(DEF.cidade.lat, DEF.cidade.lon, des.libre.medio);
+const luz = calcularLuz(DEF.cidade.lat, DEF.cidade.lon, DEF.s, DEF.f);
+const res = resultados(lang, nomeDef, des, sol, luz, DEF.s, DEF.f);
+
+const qDef = `?c=${slugCidade(DEF.cidade, lang)}&dt=${reloxo(DEF.dt)}&et=${reloxo(DEF.et)}&dl=${reloxo(DEF.dl)}&el=${reloxo(DEF.el)}&s=${reloxo(DEF.s)}&f=${reloxo(DEF.f)}`;
+const cfg = { lang, def: slugCidade(DEF.cidade, lang), copiado: c.copiado, copiar: c.copiar };
+const diasMes = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+const selects = (id: string, label: string, opts: number[], def: number) => ({ id, label, opts, def });
+const p2 = [selects('df-dt', c.deitaL, DEITAR, DEF.dt), selects('df-et', c.esperta, ESPERTAR, DEF.et)];
+const p3 = [selects('df-dl', c.deitaL, DEITAR, DEF.dl), selects('df-el', c.esperta, ESPERTAR, DEF.el)];
+
+const roenneberg2012 = 'https://www.cell.com/current-biology/fulltext/S0960-9822(12)00325-9';
+const fontes = [
+  {
+    titulo: 'Wittmann, Dinich, Merrow e Roenneberg (2006), Chronobiology International',
+    url: 'https://doi.org/10.1080/07420520500545979',
+    dato: gl
+      ? 'Como primeira aproximación, o jet lag social pódese cuantificar como a diferenza absoluta entre o punto medio do sono nos días de traballo (MSW) e nos días libres (MSF)'
+      : 'Como primera aproximación, el jet lag social puede cuantificarse como la diferencia absoluta entre el punto medio del sueño en los días de trabajo (MSW) y en los días libres (MSF)',
+  },
+  {
+    titulo: 'Roenneberg et al. (2012), «Social Jetlag and Obesity», Current Biology',
+    url: roenneberg2012,
+    dato: gl
+      ? 'Un terzo da poboación da súa base de datos ten 2 h ou máis de jet lag social e o 69 % declara polo menos 1 h'
+      : 'Un tercio de la población de su base de datos tiene 2 h o más de jet lag social y el 69 % declara al menos 1 h',
+  },
+  {
+    titulo: 'Roenneberg et al. (2004), «A marker for the end of adolescence», Current Biology',
+    url: 'https://www.cell.com/current-biology/fulltext/S0960-9822(04)00928-5',
+    dato: gl
+      ? 'O punto medio do sono nos días libres (MSF), sen obrigas sociais, é a referencia para asignar o cronotipo'
+      : 'El punto medio del sueño en los días libres (MSF), sin obligaciones sociales, es la referencia para asignar el cronotipo',
+  },
+  {
+    titulo: 'NOAA — General Solar Position Calculations',
+    url: 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF',
+    dato: gl ? 'Ecuacións de amencer e solpor (cénit 90,833°)' : 'Ecuaciones de amanecer y puesta de sol (cénit 90,833°)',
+  },
+  {
+    titulo: gl ? 'BOE — Real Decreto 236/2002, hora de verán' : 'BOE — Real Decreto 236/2002, hora de verano',
+    url: 'https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221',
+    dato: gl ? 'Verán: do último domingo de marzo ao último de outubro' : 'Verano: del último domingo de marzo al último de octubre',
+  },
+  {
+    titulo: 'Wikidata — coordenadas (P625)',
+    url: WIKIDATA_SRC,
+    dato: gl ? 'Lonxitude e latitude de cada cidade (CC0)' : 'Longitud y latitud de cada ciudad (CC0)',
+  },
+];
+
+const description = gl
+  ? 'Cinco preguntas e tes o teu jet lag social en horas e minutos, a que hora solar durmes na túa cidade e cantos días saes de noite coa hora actual e coa de Portugal.'
+  : 'Cinco preguntas y tienes tu jet lag social en horas y minutos, a qué hora solar duermes en tu ciudad y cuántos días sales de noche con la hora actual y con la de Portugal.';
+---
+
+<Base
+  schema={webAppSchema({ lang, path: r(lang, 'desfase'), name: c.h1, description })}
+  lang={lang}
+  title={c.title}
+  description={description}
+  alt={r(gl ? 'es' : 'gl', 'desfase')}
+>
+  <div class="wrap page">
+    <header class="head">
+      <p class="kicker"><a href={r(lang, 'ferramentas')}>{c.kicker}</a></p>
+      <h1>{c.h1}</h1>
+      <p class="lede">{c.lede}</p>
+      <p class="priv">{c.privado}</p>
+    </header>
+
+    <section class="df ph-no-capture" data-cfg={JSON.stringify(cfg)} aria-labelledby="df-a-h">
+      <div class="preg">
+        <div class="q">
+          <span class="qn" aria-hidden="true">1</span>
+          <div class="campo">
+            <label class="kicker" for="df-c">{c.p1}</label>
+            <select id="df-c">
+              {cidades.map((x) => (
+                <option value={slugCidade(x, lang)} selected={x === DEF.cidade}>{gl ? x.gl : x.es}</option>
+              ))}
+            </select>
+          </div>
+        </div>
+        {
+          [
+            [2, c.p2, p2],
+            [3, c.p3, p3],
+          ].map(([n, leg, sels]) => (
+            <div class="q" role="group" aria-labelledby={`df-p${n}`}>
+              <span class="qn" aria-hidden="true">{n}</span>
+              <div class="campo">
+                <p class="kicker leg" id={`df-p${n}`}>{leg as string}</p>
+                <div class="par">
+                  {(sels as ReturnType<typeof selects>[]).map((s) => (
+                    <div class="campo">
+                      <label for={s.id}>{s.label}</label>
+                      <select id={s.id}>
+                        {s.opts.map((m) => <option value={m} selected={m === s.def}>{reloxo(m)}</option>)}
+                      </select>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))
+        }
+        <div class="q">
+          <span class="qn" aria-hidden="true">4</span>
+          <div class="campo">
+            <label class="kicker" for="df-s">{c.p4}</label>
+            <select id="df-s">
+              {SAIDAS.map((m) => <option value={m} selected={m === DEF.s}>{reloxo(m)}</option>)}
+            </select>
+          </div>
+        </div>
+        <div class="q">
+          <span class="qn" aria-hidden="true">5</span>
+          <div class="campo">
+            <label class="kicker" for="df-f">{c.p5}</label>
+            <select id="df-f">
+              {FINS.map((m) => <option value={m} selected={m === DEF.f}>{reloxo(m)}</option>)}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <p class="aviso" role="note">{c.aviso}</p>
+      <noscript><p class="nota">{c.noscript}</p></noscript>
+
+      <section class="bloque" aria-labelledby="df-a-h">
+        <h2 id="df-a-h" class="gh"><span class="bn">A</span> {c.aH}</h2>
+        <p class="big" aria-live="polite"><span data-r="jetlag">{res.jetlag}</span></p>
+        <p class="sub1">{c.aLede}</p>
+        <p data-r="sentido">{res.sentido}</p>
+        <figure class="graf">
+          <div class="sono" data-r-html="sono" set:html={res.sono} />
+          <div class="escala" aria-hidden="true">
+            {ETIQUETAS_ESCALA.map((e, i) => (
+              <span class={i === 0 ? 'ini' : i === ETIQUETAS_ESCALA.length - 1 ? 'fin' : ''} style={`left:${e.pct}%`}>{e.txt}</span>
+            ))}
+          </div>
+          <figcaption>{c.aCap}</figcaption>
+        </figure>
+        <p><b data-r="grupo">{res.grupo}</b></p>
+        <p class="ctx">{c.aCtx1}{c.aCtx2a}<a href={roenneberg2012} rel="noopener">Roenneberg et al., 2012</a>{c.aCtx2b}</p>
+      </section>
+
+      <section class="bloque" aria-labelledby="df-b-h">
+        <h2 id="df-b-h" class="gh"><span class="bn">B</span> {c.bH}</h2>
+        <p data-r="resumoB">{res.resumoB}</p>
+        <table data-r-html="taboaSol" set:html={res.taboaSol} />
+        <p class="tnota">{c.bNota}</p>
+      </section>
+
+      <section class="bloque" aria-labelledby="df-c-h">
+        <h2 id="df-c-h" class="gh"><span class="bn">C</span> {c.cH}</h2>
+        <p class="sub1">{c.cLede}</p>
+        <p data-r="resumoC">{res.resumoC}</p>
+        <figure class="graf">
+          <ul class="lenda">
+            <li><span class="sw e"></span>{c.lenda[0]}</li>
+            <li><span class="sw l"></span>{c.lenda[1]}</li>
+            <li><span class="sw s"></span>{c.lenda[2]}</li>
+          </ul>
+          <div class="fxs" data-r-html="graficoC" set:html={res.graficoC} />
+          <div class="meses" aria-hidden="true" style={`grid-template-columns:${diasMes.map((d) => d + 'fr').join(' ')}`}>
+            {TEXTOS_LUZ[lang].meses.map((m) => <span>{m.charAt(0).toUpperCase()}</span>)}
+          </div>
+        </figure>
+        <table data-r-html="taboaC" set:html={res.taboaC} />
+        <p class="tnota">{c.cNota}</p>
+        <p class="reves">{c.cReves}</p>
+      </section>
+
+      <section class="bloque share" aria-labelledby="df-sh-h">
+        <h2 id="df-sh-h" class="kicker">{c.shareH}</h2>
+        <p>{c.share}</p>
+        <p class="sharel"><a data-share href={qDef}>{qDef}</a></p>
+        <button type="button" data-copiar>{c.copiar}</button>
+        <span class="nota" data-copiado aria-live="polite"></span>
+      </section>
+    </section>
+
+    <section class="contexto">
+      <h2>{c.limH}</h2>
+      {c.lim.map((p) => <p>{p}</p>)}
+      <h3 class="kicker">{c.relH}</h3>
+      <ul class="links">
+        {c.rel.map(([slug, txt]) => <li><a href={articleUrl(lang, slug)}>{txt} →</a></li>)}
+        <li><a href={r(lang, 'luz')}>{c.luz} →</a></li>
+      </ul>
+    </section>
+
+    <div class="notes">
+      <section>
+        <h2 class="kicker">{c.methodH}</h2>
+        {c.method.map((p) => <p set:html={p} />)}
+      </section>
+    </div>
+
+    <Fontes lang={lang} fontes={fontes} />
+  </div>
+  <Cta lang={lang} />
+</Base>
+
+<script>
+  import { cidades, slugCidade } from '../data/cidades';
+  import { calcularLuz, lerHora } from '../lib/luz';
+  import { calcularDesfase, calcularSol, reloxo, resultados } from '../lib/desfase';
+
+  const root = document.querySelector<HTMLElement>('.df')!;
+  const cfg = JSON.parse(root.dataset.cfg!) as { lang: 'gl' | 'es'; def: string; copiado: string; copiar: string };
+  const L = cfg.lang;
+  const sel = (id: string) => root.querySelector<HTMLSelectElement>('#df-' + id)!;
+  const S = { c: sel('c'), dt: sel('dt'), et: sel('et'), dl: sel('dl'), el: sel('el'), s: sel('s'), f: sel('f') };
+  const share = root.querySelector<HTMLAnchorElement>('[data-share]')!;
+  const copiar = root.querySelector<HTMLButtonElement>('[data-copiar]')!;
+  const copiado = root.querySelector<HTMLElement>('[data-copiado]')!;
+
+  const busca = (slug: string) => cidades.find((x) => slugCidade(x, 'gl') === slug || slugCidade(x, 'es') === slug);
+  const ponValor = (s: HTMLSelectElement, v: number | null) => {
+    if (v !== null && [...s.options].some((o) => Number(o.value) === v)) s.value = String(v);
+  };
+
+  function render() {
+    const cid = busca(S.c.value) ?? busca(cfg.def)!;
+    const v = (s: HTMLSelectElement) => Number(s.value);
+    const nome = L === 'gl' ? cid.gl : cid.es;
+    const des = calcularDesfase(v(S.dt), v(S.et), v(S.dl), v(S.el));
+    const sol = calcularSol(cid.lat, cid.lon, des.libre.medio);
+    const luz = calcularLuz(cid.lat, cid.lon, v(S.s), v(S.f));
+    const res = resultados(L, nome, des, sol, luz, v(S.s), v(S.f)) as Record<string, string>;
+    root.querySelectorAll<HTMLElement>('[data-r]').forEach((el) => (el.textContent = res[el.dataset.r!]));
+    root.querySelectorAll<HTMLElement>('[data-r-html]').forEach((el) => (el.innerHTML = res[el.dataset.rHtml!]));
+    // Sen codificar os dous puntos, para que a ligazón se lea ben ao citala.
+    const q =
+      `?c=${slugCidade(cid, L)}&dt=${reloxo(v(S.dt))}&et=${reloxo(v(S.et))}&dl=${reloxo(v(S.dl))}` +
+      `&el=${reloxo(v(S.el))}&s=${reloxo(v(S.s))}&f=${reloxo(v(S.f))}`;
+    share.href = location.pathname + q;
+    share.textContent = location.origin + location.pathname + q;
+    copiado.textContent = '';
+  }
+
+  const q = new URLSearchParams(location.search);
+  const qc = busca((q.get('c') ?? '').toLowerCase());
+  if (qc) S.c.value = slugCidade(qc, L);
+  for (const k of ['dt', 'et', 'dl', 'el', 's', 'f'] as const) ponValor(S[k], lerHora(q.get(k)));
+  render();
+  for (const s of Object.values(S)) s.addEventListener('change', render);
+  copiar.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(share.textContent ?? '');
+      copiado.textContent = cfg.copiado;
+    } catch {
+      copiado.textContent = '';
+    }
+  });
+</script>
+
+<style>
+  .page { padding-top: 3rem; }
+  .head { max-width: 52rem; margin-bottom: 2.2rem; }
+  .kicker a { color: inherit; text-decoration: none; }
+  h1 {
+    margin: 0.8rem 0 1rem;
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    letter-spacing: -0.045em;
+    line-height: 0.98;
+    font-weight: 800;
+  }
+  .lede { font-size: 1.2rem; color: var(--ink-2); max-width: 52ch; margin: 0; }
+  .priv { font-size: 0.9rem; color: var(--muted); margin: 0.8rem 0 0; }
+
+  .df { max-width: 52rem; }
+  .preg { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .q {
+    display: grid;
+    grid-template-columns: 2rem 1fr;
+    gap: 0 0.8rem;
+    border-top: 1px solid var(--rule);
+    padding: 0.9rem 0;
+  }
+  .q:first-child { border-top: 0; }
+  .qn { font-size: 1.6rem; font-weight: 300; color: var(--muted); line-height: 1; }
+  .leg { margin: 0 0 0.1rem; }
+  .campo { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+  .par label { font-size: 0.85rem; color: var(--ink-2); }
+  select {
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--paper);
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    padding: 0.45rem 0.6rem;
+    min-height: 2.75rem;
+    width: 100%;
+  }
+  select:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .nota { color: var(--ink-2); font-size: 0.9rem; }
+
+  .aviso { margin: 1.4rem 0 0; padding: 0.7rem 0 0.7rem 0.9rem; border-left: 3px solid var(--ink); font-weight: 600; max-width: 62ch; }
+
+  .bloque { margin-top: 2.6rem; border-top: 1px solid var(--ink); padding-top: 1rem; }
+  .bloque p { max-width: 62ch; }
+  .gh { font-size: clamp(1.3rem, 3.5vw, 1.8rem); letter-spacing: -0.03em; margin: 0 0 0.6rem; }
+  .bn { color: var(--muted); font-weight: 300; margin-right: 0.3rem; }
+  .big { font-size: clamp(2.6rem, 9vw, 4rem); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 0.4rem 0 0.3rem; font-variant-numeric: tabular-nums; }
+  .sub1 { color: var(--ink-2); font-size: 0.95rem; margin: 0 0 0.8rem; }
+  .ctx { font-size: 0.95rem; color: var(--ink-2); }
+
+  .graf { margin: 1.2rem 0 1rem; }
+  .sono :global(.sfila) { margin: 0 0 0.3rem; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .sono :global(.sfila span) { color: var(--ink-2); }
+  .sono :global(.sfila.l b) { color: var(--blue); }
+  .sono :global(svg) { display: block; width: 100%; height: 74px; margin-top: 0.5rem; }
+  .escala { position: relative; height: 1.2rem; border-top: 1px solid var(--ink); font-size: 0.72rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .escala span { position: absolute; top: 0.2rem; transform: translateX(-50%); }
+  .escala span:nth-child(even) { display: none; }
+  .escala .ini { transform: none; }
+  .escala .fin { transform: translateX(-100%); }
+  figcaption { font-size: 0.88rem; color: var(--ink-2); margin-top: 0.8rem; max-width: 62ch; }
+
+  .lenda { list-style: none; padding: 0; margin: 0 0 1rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.2rem; font-size: 0.88rem; color: var(--ink-2); }
+  .lenda li { display: flex; align-items: center; gap: 0.4rem; }
+  .sw { display: inline-block; width: 1.1rem; height: 0.6rem; }
+  .sw.e { background: var(--ink); }
+  .sw.l { background: var(--blue); }
+  .sw.s { width: 3px; height: 0.9rem; background: var(--sun); }
+  .fxs :global(.fx) { border-top: 1px solid var(--rule); padding-block: 0.6rem 0.7rem; }
+  .fxs :global(.fxh) { margin: 0 0 0.4rem; font-size: 0.95rem; }
+  .fxs :global(.fxh span) { color: var(--muted); font-size: 0.85rem; }
+  .fxs :global(svg) { width: 100%; height: 30px; }
+  .fxs :global(.fxn) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.1rem 1rem; margin: 0.35rem 0 0; font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+  .fxs :global(.fxn .l) { color: var(--blue); }
+  .meses { display: grid; border-top: 1px solid var(--ink); padding-top: 0.25rem; font-size: 0.75rem; color: var(--muted); }
+  .meses span { text-align: center; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; font-variant-numeric: tabular-nums; table-layout: fixed; margin-top: 0.8rem; }
+  table :global(th), table :global(td) { text-align: left; padding: 0.45rem 0.4rem 0.45rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; overflow-wrap: anywhere; }
+  table :global(thead th) { font-weight: 600; font-size: 0.75rem; color: var(--ink-2); vertical-align: bottom; border-bottom-color: var(--ink); }
+  table :global(thead th:first-child) { width: 30%; }
+  table :global(tbody th) { font-weight: 600; }
+  table :global(.n) { font-size: 1.15rem; font-weight: 700; }
+  table :global(.sub) { display: block; font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+  .tnota { font-size: 0.85rem; color: var(--ink-2); margin: 0.6rem 0 0; }
+  .reves { margin-top: 1rem; font-weight: 600; }
+
+  .share p { margin: 0 0 0.6rem; }
+  .sharel { font-size: 0.85rem; overflow-wrap: anywhere; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--paper);
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    border-radius: 0;
+    padding: 0.5rem 0.9rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    margin-right: 0.8rem;
+  }
+
+  .contexto { max-width: 52rem; margin-top: 3rem; border-top: 1px solid var(--ink); padding-top: 1.2rem; }
+  .contexto h2 { font-size: clamp(1.3rem, 3.5vw, 1.8rem); letter-spacing: -0.03em; margin: 0 0 0.8rem; }
+  .contexto p { margin: 0 0 0.9rem; max-width: 62ch; }
+  .contexto h3 { margin: 1.6rem 0 0.6rem; }
+  .links { list-style: none; padding: 0; margin: 0; font-weight: 600; }
+  .links li + li { margin-top: 0.4rem; }
+
+  .notes { max-width: 52rem; margin-top: 3rem; font-size: 0.95rem; color: var(--ink-2); }
+  .notes h2 { margin: 0 0 0.6rem; }
+  .notes p { margin: 0 0 0.8rem; max-width: 70ch; }
+
+  @media (min-width: 640px) {
+    .escala span:nth-child(even) { display: inline; }
+  }
+</style>

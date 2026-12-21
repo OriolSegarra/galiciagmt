@@ -47,6 +47,15 @@ import { POSTHOG_HOST, POSTHOG_KEY } from '../config';
         disable_session_recording: true,
         capture_pageview: true,
         capture_pageleave: true,
+        // O test do desfase garda as respostas na URL para compartir: non as mandamos á analítica.
+        before_send: (ev) => {
+          const props = ev?.properties ?? {};
+          for (const k of Object.keys(props)) {
+            const v = props[k];
+            if (typeof v === 'string' && v.includes('/desfase/') && v.includes('?')) props[k] = v.split('?')[0];
+          }
+          return ev;
+        },
       });
       for (; pendentes > 0; pendentes--) posthog.capture('sinatura_enviada', { lang: document.documentElement.lang });
     };
