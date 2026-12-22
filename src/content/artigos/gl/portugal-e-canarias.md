@@ -1,8 +1,8 @@
 ---
-titulo: "Por que Portugal ten unha hora menos ca España e Galicia"
-entradilla: "En Portugal é unha hora menos ca en España porque usa a hora de Greenwich, mentres a Península usa a centroeuropea. Cambia o reloxo o mesmo día ca España, ten a mesma hora ca Canarias e probou a CET de 1992 a 1996."
+titulo: "En Portugal é unha hora menos ca en España: por que"
+entradilla: "Se en Galicia ou en Madrid son as 12:00, en Lisboa e no Porto son as 11:00, no inverno e no verán. Portugal usa a hora de Greenwich; España, a centroeuropea."
 data: 2026-09-27
-actualizado: 2026-11-28
+actualizado: 2026-12-22
 par: comparativa
 orde: 4
 seccion: comparativa
@@ -42,7 +42,7 @@ fontes:
     dato: "Coordenadas tomadas de Wikidata (propiedade P625, CC0) e recollidas en src/data/cidades.ts"
 ---
 
-En Portugal é unha hora menos ca en España, e polo tanto ca en Galicia, porque a súa hora oficial é a de Greenwich, mentres que España leva a centroeuropea (CET) dende a orde de 1940, que [explicamos noutro artigo](/artigos/por-que-cambiamos-de-hora-en-1940/). Portugal probou a CET entre 1992 e 1996 e abandonouna ([UPI, 1996](https://www.upi.com/Archives/1996/02/16/Portugal-turns-back-the-clock/1455824446800/)). O resultado vese no amencer: o 21 de decembro sae ás 7:50 en [Lisboa](https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026) e ás 9:01 en [Santiago](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026), como amosa a [ferramenta de amenceres](/ferramentas/amencer/?esc=actual&data=12-21&lim=510&cidade=santiago).
+En Portugal continental é unha hora menos ca na España peninsular durante todo o ano: se en Galicia ou en Madrid son as 12:00, en Lisboa e no Porto son as 11:00, a mesma hora ca en Canarias. A razón é que a súa hora oficial é a de Greenwich, mentres que España leva a centroeuropea (CET) dende a orde de 1940, que [explicamos noutro artigo](/artigos/por-que-cambiamos-de-hora-en-1940/). Portugal probou a CET entre 1992 e 1996 e abandonouna ([UPI, 1996](https://www.upi.com/Archives/1996/02/16/Portugal-turns-back-the-clock/1455824446800/)). O resultado vese no amencer: o 21 de decembro sae ás 7:50 en [Lisboa](https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026) e ás 9:01 en [Santiago](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026), como amosa a [ferramenta de amenceres](/ferramentas/amencer/?esc=actual&data=12-21&lim=510&cidade=santiago).
 
 Cando se fala de que Galicia use a hora de Greenwich, adoita saír a mesma obxección: "iso sería un lío". Pero xa temos dous exemplos reais, moi preto de nós, de territorios que viven cunha hora distinta á do seu entorno: Portugal, un país veciño, e Canarias, parte de España. Un, segundo as asociacións de nais e pais que presionaron para cambialo, saíu mal e rectificouse. O outro leva máis dun século funcionando, aínda que non sen debate. Paga a pena mirar os dous con calma antes de sacar conclusións.
 
@@ -50,13 +50,13 @@ Cando se fala de que Galicia use a hora de Greenwich, adoita saír a mesma obxec
 
 Si. Portugal e España adiantan e atrasan o reloxo o mesmo día e no mesmo instante, porque a [Directiva 2000/84/CE](https://eur-lex.europa.eu/legal-content/ES/TXT/?uri=CELEX:32000L0084) fixa o cambio «en todos los Estados miembros a la 1 de la madrugada, hora universal» do último domingo de marzo e do último de outubro. O que cambia é a hora de partida. En Portugal continental, a hora legal «coincide com o tempo universal coordenado (UTC)» no inverno e vai sesenta minutos por diante no verán ([Decreto-Lei 17/96](https://diariodarepublica.pt/dr/detalhe/decreto-lei/17-1996-621299)). En España, o [Real Decreto 236/2002](https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221) sitúa ese mesmo cambio ás dúas da madrugada peninsulares, «la una hora de la madrugada en Canarias». Como ese instante é a 1:00 UTC, a Península vai en UTC+1 no inverno e Canarias, igual ca Portugal, en UTC+0 (conta propia a partir das dúas normas).
 
-| | Inverno | Verán |
-|---|---|---|
-| Galicia e resto da Península | UTC+1 | UTC+2 |
-| Portugal continental | UTC+0 | UTC+1 |
-| Canarias | UTC+0 | UTC+1 |
+| | Inverno | Verán | Se en Galicia son as 12:00 |
+|---|---|---|---|
+| Galicia e resto da España peninsular | UTC+1 | UTC+2 | 12:00 |
+| Portugal continental | UTC+0 | UTC+1 | 11:00 |
+| Canarias | UTC+0 | UTC+1 | 11:00 |
 
-Por iso Portugal e Canarias teñen sempre a mesma hora, e Galicia sempre unha máis. O próximo cambio é o 28 de marzo de 2027, como contamos nas [preguntas frecuentes](/artigos/preguntas-frecuentes/); a que hora sería agora en cada lado pódese ver no [reloxo de Galicia e Portugal](/ferramentas/hora/).
+Por iso Portugal continental e Canarias teñen sempre a mesma hora, e Galicia sempre unha máis. O próximo cambio é o 28 de marzo de 2027, como contamos nas [preguntas frecuentes](/artigos/preguntas-frecuentes/); a que hora sería agora en cada lado pódese ver no [reloxo de Galicia e Portugal](/ferramentas/hora/).
 
 ## A mesma luz con dous reloxos: o oeste de España
 
