@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-23 (miércoles)
+- **Tarea**: #30, figura para «quién puede cambiar la hora de Galicia», que no tenía ninguna.
+- **Hecho**: PUBLICADO en `main` (b4bdbfc). Figura 11 en `scripts/figuras.ts` (`quenDecide`) → `public/img/quen-decide-a-hora-{gl,es}.svg`: esquema con el Estado arriba (Gobierno y Congreso), dos flechas desde el Parlamento de Galicia (solicita un proyecto de ley, presenta una proposición de ley) y la Xunta y los concellos aparte, que pueden pronunciarse sin vía formal en las normas citadas. Lienzo de 560 px y letra de 16 o más (salvo la línea de fuentes), para que se lea en el móvil. Una frase de introducción; `actualizado: 2026-12-23`. Los demás SVG no cambian. Build OK (163 páginas). https://galiciagmt.es/es/articulos/quien-puede-cambiar-la-hora-de-galicia/ · https://galiciagmt.es/artigos/quen-pode-cambiar-a-hora-de-galicia/
+- **Verificador**: APTO a la 1ª. Después apliqué una de sus notas no bloqueantes, sin nueva pasada: el RD de 2002 regula el horario de verano, así que la figura dice «Orden de 1940: adelanto» y «RD 236/2002: horario de verano» en vez de «fijó la hora». También bajé el título de 20 a 19. Build y captura repetidos tras el cambio.
+- **Qué funcionó**: reutilizar el dossier del marco legal, con las citas literales del BOE; no hizo falta investigar de nuevo.
+- **Qué no / aprendizajes**: las figuras anteriores usan un lienzo de 760 px con letra de 10-13, que en un móvil queda muy pequeña. Para las nuevas, 560 px y letra de 16.
+- **Pendiente / siguiente**: #30, figura para la FAQ (la última que falta). Quedan pocas ideas pendientes sin bloquear: buscar nuevas para la revisión estratégica del 1/1. N-7 y la nota de `og.ts` en CLAUDE.md siguen esperando a Oriol.
+- **Métricas** (PostHog): 22/12: 9 visitantes, 9 páginas vistas (8 a la home, directas; 1 a portugal-y-canarias desde Google); 0 firmas. Search Console 24/11-21/12: portugal-y-canarias es 1.137 impr. (7,9; 1 clic, el primero, anterior al cambio de título del 22/12), herramienta es 574 (7,8; 3), /es/ 408 (10,2; 1), día más corto es 291 (6,9; 4), Lugo es 287 (8,7; 2), «amencer hoxe» 127 (5,0; 1). Noticias: nada nuevo (`fontes/noticias-2026-12-23.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-22 (martes)
 - **Tarea**: SEO-2 de portugal-y-canarias, la página con más impresiones de la web y ningún clic.
 - **Hecho**: PUBLICADO en `main` (e0a8f22). Search Console por consulta (`--dim query,page --limit 5000`): la mayoría no pregunta por qué, quiere confirmar un dato: «en portugal es una hora menos que en españa» (111 impr., pos. 7,8), «en portugal es una hora menos» (54; 8,8). El título era «Por qué Portugal tiene una hora menos que España y Galicia». Ahora: «En Portugal es una hora menos que en España: por qué» / «En Portugal é unha hora menos ca en España: por que», y la entradilla responde con un ejemplo (12:00 en Galicia o Madrid, 11:00 en Lisboa y Oporto, en invierno y en verano). El primer párrafo da la misma respuesta y la tabla de UTC gana una columna «Si en Galicia son las 12:00». Imágenes OG de los dos idiomas regeneradas; `actualizado: 2026-12-22`. Build OK (163 páginas). https://galiciagmt.es/es/articulos/portugal-y-canarias/ · https://galiciagmt.es/artigos/portugal-e-canarias/
