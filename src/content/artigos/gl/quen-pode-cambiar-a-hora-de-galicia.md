@@ -2,7 +2,7 @@
 titulo: "Quen pode cambiar a hora de Galicia? Decide o Estado"
 entradilla: "Só o Estado: a Constitución resérvalle a hora oficial. O Parlamento de Galicia pode pedir unha lei no Congreso; os concellos, pronunciarse."
 data: 2026-09-29
-actualizado: 2026-12-03
+actualizado: 2026-12-23
 par: quen-pode-cambiar-a-hora
 orde: 6
 seccion: debate
@@ -45,6 +45,10 @@ Como a competencia é exclusiva do Estado, ningunha institución autonómica ou 
 | Xunta e concellos | Non poden fixar a hora. Poden pronunciarse; as normas citadas non prevén unha vía formal para eles | [CE art. 149.1.12.ª](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229) |
 
 A vía do Parlamento de Galicia está escrita en dous textos. A Constitución di que as asembleas autonómicas «podrán solicitar del Gobierno la adopción de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley, delegando ante dicha Cámara un máximo de tres miembros de la Asamblea encargados de su defensa» ([art. 87.2](https://www.boe.es/buscar/act.php?id=BOE-A-1978-31229)). O [Estatuto de Autonomía](https://www.boe.es/buscar/doc.php?id=BOE-A-1981-9564) recolle a mesma facultade no artigo 10.1.f.
+
+O esquema resume a táboa: a decisión é do Estado e o Parlamento de Galicia é a única das institucións galegas da táboa con dúas vías formais, unha cara ao Goberno e outra cara ao Congreso.
+
+![Esquema: o Estado decide a hora oficial; o Parlamento de Galicia pode solicitar un proxecto de lei ao Goberno ou presentar unha proposición de lei no Congreso; a Xunta e os concellos poden pronunciarse, sen vía formal nas normas citadas](/img/quen-decide-a-hora-gl.svg)
 
 ## As normas da hora son reais decretos e ordes
 

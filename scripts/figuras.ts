@@ -433,7 +433,60 @@ function historia(lang: L): string {
   return s;
 }
 
+// ---------- Figura 11: quen decide a hora oficial e quen a pode pedir ----------
+// Base: CE arts. 87.2 e 149.1.12.ª, Estatuto de Galicia art. 10.1.f, Orde do 7/3/1940 e RD 236/2002 (ver fontes/marco-legal-hora-oficial.md).
+function quenDecide(lang: L): string {
+  const T = {
+    gl: {
+      t: 'Quen decide a hora de Galicia e quen a pode pedir',
+      n1: 'Decide: o Estado', b1: 'Competencia exclusiva (Constitución, art. 149.1.12.ª)',
+      gob: ['Goberno de España', 'Orde de 1940: adianto', 'RD 236/2002: horario', 'de verán'],
+      con: ['Congreso', 'Recibe na súa Mesa', 'as proposicións de lei', 'autonómicas'],
+      f1: ['solicita un', 'proxecto de lei'], f2: ['presenta unha', 'proposición de lei'],
+      n2: 'Pode pedilo por unha vía formal', par: 'Parlamento de Galicia', parb: 'Constitución, art. 87.2 · Estatuto, art. 10.1.f',
+      n3: 'Poden pronunciarse', xun: 'Xunta e concellos', xunb: 'Sen vía formal nas normas citadas',
+      fonte: 'Fontes: Constitución, Estatuto de Galicia, Orde do 7/3/1940 e RD 236/2002 (BOE).',
+      desc: 'Esquema: o Estado decide a hora oficial; o Parlamento de Galicia pode solicitar un proxecto de lei ao Goberno ou presentar unha proposición de lei no Congreso; a Xunta e os concellos poden pronunciarse, sen vía formal nas normas citadas',
+    },
+    es: {
+      t: 'Quién decide la hora de Galicia y quién la puede pedir',
+      n1: 'Decide: el Estado', b1: 'Competencia exclusiva (Constitución, art. 149.1.12.ª)',
+      gob: ['Gobierno de España', 'Orden de 1940: adelanto', 'RD 236/2002: horario', 'de verano'],
+      con: ['Congreso', 'Recibe en su Mesa', 'las proposiciones de ley', 'autonómicas'],
+      f1: ['solicita un', 'proyecto de ley'], f2: ['presenta una', 'proposición de ley'],
+      n2: 'Puede pedirlo por una vía formal', par: 'Parlamento de Galicia', parb: 'Constitución, art. 87.2 · Estatuto, art. 10.1.f',
+      n3: 'Pueden pronunciarse', xun: 'Xunta y concellos', xunb: 'Sin vía formal en las normas citadas',
+      fonte: 'Fuentes: Constitución, Estatuto de Galicia, Orden de 7/3/1940 y RD 236/2002 (BOE).',
+      desc: 'Esquema: el Estado decide la hora oficial; el Parlamento de Galicia puede solicitar un proyecto de ley al Gobierno o presentar una proposición de ley en el Congreso; la Xunta y los concellos pueden pronunciarse, sin vía formal en las normas citadas',
+    },
+  }[lang];
+  // Lenzo estreito e letra grande: a 390 px segue sendo lexible.
+  const W = 560, H = 632, m = 20, bw = 252, x2 = W - m - bw;
+  const txt = (x: number, y: number, t: string, size: number, fill: string, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${esc(t)}</text>`;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.desc)}" ${FONT}>`;
+  s += `<rect width="${W}" height="${H}" fill="${PAPER}"/>`;
+  s += txt(m, 34, T.t, 19, INK, 'font-weight="800"');
+  s += txt(m, 74, T.n1, 18, BLUE, 'font-weight="800"') + txt(m, 96, T.b1, 16, INK);
+  [[m, T.gob], [x2, T.con]].forEach(([x, ls]) => {
+    s += `<rect x="${x}" y="110" width="${bw}" height="112" fill="${BLUE}"/>`;
+    (ls as string[]).forEach((t, i) => { s += txt((x as number) + 14, 138 + i * 23, t, i ? 16 : 19, PAPER, i ? '' : 'font-weight="800"'); });
+  });
+  // Frechas do Parlamento de Galicia cara ao Goberno e ao Congreso
+  [[m + 34, T.f1], [x2 + 34, T.f2]].forEach(([x, ls]) => {
+    const a = x as number;
+    s += `<line x1="${a}" x2="${a}" y1="340" y2="240" stroke="${INK}" stroke-width="2"/><path d="M${a - 8} 242 L${a} 226 L${a + 8} 242 Z" fill="${INK}"/>`;
+    (ls as string[]).forEach((t, i) => { s += txt(a + 16, 280 + i * 21, t, 16, INK, 'font-weight="700"'); });
+  });
+  s += `<rect x="${m}" y="340" width="${W - 2 * m}" height="100" fill="none" stroke="${BLUE}" stroke-width="2"/>`;
+  s += txt(m + 14, 368, T.n2, 16, BLUE, 'font-weight="700"') + txt(m + 14, 396, T.par, 20, INK, 'font-weight="800"') + txt(m + 14, 422, T.parb, 16, INK);
+  s += `<rect x="${m}" y="476" width="${W - 2 * m}" height="100" fill="none" stroke="${MUTED}" stroke-dasharray="5 5"/>`;
+  s += txt(m + 14, 504, T.n3, 16, MUTED, 'font-weight="700"') + txt(m + 14, 532, T.xun, 20, INK, 'font-weight="800"') + txt(m + 14, 558, T.xunb, 16, INK);
+  s += txt(m, H - 18, T.fonte, 13, MUTED) + '</svg>';
+  return s;
+}
+
 for (const lang of ['gl', 'es'] as const) {
+  writeFileSync(`public/img/quen-decide-a-hora-${lang}.svg`, quenDecide(lang));
   writeFileSync(`public/img/hora-legal-espana-${lang}.svg`, historia(lang));
   writeFileSync(`public/img/amencer-tardio-cidades-${lang}.svg`, amencerTardio(lang));
   writeFileSync(`public/img/gradiente-amencer-${lang}.svg`, gradiente(lang));
