@@ -4,7 +4,7 @@ entradilla: "Dez respostas curtas sobre o que pide a campaña, por que Galicia n
 data: 2026-10-13
 par: faq
 orde: 9
-actualizado: 2026-12-04
+actualizado: 2026-12-24
 seccion: debate
 fontes:
   - titulo: "Wikipedia — Santiago de Compostela"
@@ -13,6 +13,9 @@ fontes:
   - titulo: "timeanddate.com — Santiago de Compostela, decembro 2026"
     url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026"
     dato: "O 21/12/2026 o sol sae en Santiago ás 9:01 e ponse ás 18:02"
+  - titulo: "timeanddate.com — Santiago de Compostela, xuño 2027"
+    url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=6&year=2027"
+    dato: "O 21/6/2027 o sol sae en Santiago ás 6:55 e ponse ás 22:16"
   - titulo: "timeanddate.com — Lisboa, decembro 2026"
     url: "https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026"
     dato: "O 21/12/2026 o sol sae en Lisboa ás 7:50"
@@ -70,6 +73,10 @@ fontes:
 
 Que Galicia pase á hora de Lisboa e Canarias (UTC+0 no inverno e UTC+1 no verán, co cambio de hora nas mesmas datas ca agora) ou, como mínimo, que quede todo o ano no horario de inverno actual (UTC+1), sen adiantar o reloxo cada marzo. Non pedimos o horario de verán permanente: no inverno atrasaría os amenceres unha hora máis ca hoxe. En Santiago, o 21 de decembro o sol sae ás [9:01](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026); co verán todo o ano sairía ás 10:01 (conta propia: unha hora máis). Pódese comparar en [Mañá ou tarde?](/ferramentas/luz/). A posición completa está en [Por que atrasar o reloxo en outubro non basta](/artigos/cambio-de-hora-outubro-2026/).
 
+A figura compara os catro horarios en Santiago nos dous solsticios. Coa hora de Portugal amence antes e tamén anoitece antes, no inverno e no verán. Co inverno todo o ano, decembro queda como está e en xuño o sol ponse unha hora antes.
+
+![Gráfico de barras: en Santiago, o 21 de decembro de 2026 o sol sae ás 9:01 e ponse ás 18:02 co horario actual e co inverno todo o ano, 8:01 e 17:02 coa hora de Portugal, 10:01 e 19:02 co verán todo o ano; o 21 de xuño de 2027, 6:55 e 22:16 co horario actual e co verán todo o ano, 5:55 e 21:16 coa hora de Portugal e co inverno todo o ano](/img/luz-catro-horarios-gl.svg)
+
 ## Por que Galicia nota máis o desfase?
 
 Porque está máis ao oeste. O documento da [UPM](https://oa.upm.es/45296/1/CCG_2017_Es-nuestro-huso-horario-un-problema.pdf) di que a España, agás Canarias e parte do oeste de Galicia, lle corresponde o fuso GMT+0, e que o oeste galego está no fuso 23, o mesmo que Canarias. Santiago está a [8,54° oeste](https://en.wikipedia.org/wiki/Santiago_de_Compostela): a 4 minutos por grao, o mediodía solar chega uns 34 minutos despois que en Greenwich (conta propia, 8,54 × 4 minutos; o mediodía solar real depende do día, véxase [timeanddate](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026)). Detalles en [Galicia está ao oeste de Greenwich](/artigos/galicia-ao-oeste-de-greenwich/).
@@ -88,7 +95,7 @@ Probou o contrario e rectificou. Segundo a [UPI](https://www.upi.com/Archives/19
 
 ## Non perderemos luz da tarde?
 
-Sí, e é a obxección máis directa. Coa hora de Lisboa o sol poñeríase unha hora antes: no exemplo que calculamos para Vigo, o 15 de xaneiro de 2027 o solpor pasaría das [18:27](https://www.timeanddate.com/sun/spain/vigo?month=1&year=2027) ás 17:27 (conta propia: restar unha hora ao dato de timeanddate). Para unha familia que sae do traballo ás 18:00 ou unha rapaza que adestra á tarde, iso resta luz útil. A cambio, o 21 de decembro o sol sairía en Santiago ás 8:01 en vez de ás [9:01](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026), segundo o noso cálculo (restar unha hora ao dato de timeanddate); en Lisboa sae ás [7:50](https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026). É un intercambio. Está desenvolvido en [Os contraargumentos](/artigos/os-contraargumentos/).
+Si, e é a obxección máis directa. Coa hora de Lisboa o sol poñeríase unha hora antes: no exemplo que calculamos para Vigo, o 15 de xaneiro de 2027 o solpor pasaría das [18:27](https://www.timeanddate.com/sun/spain/vigo?month=1&year=2027) ás 17:27 (conta propia: restar unha hora ao dato de timeanddate). Para unha familia que sae do traballo ás 18:00 ou unha rapaza que adestra á tarde, iso resta luz útil. A cambio, o 21 de decembro o sol sairía en Santiago ás 8:01 en vez de ás [9:01](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026), segundo o noso cálculo (restar unha hora ao dato de timeanddate); en Lisboa sae ás [7:50](https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026). É un intercambio. Está desenvolvido en [Os contraargumentos](/artigos/os-contraargumentos/).
 
 ## Pero a maioría non prefire o horario de verán?
 

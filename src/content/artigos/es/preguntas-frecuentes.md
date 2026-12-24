@@ -4,7 +4,7 @@ entradilla: "Diez respuestas cortas sobre qué pide la campaña, por qué Galici
 data: 2026-10-13
 par: faq
 orde: 9
-actualizado: 2026-12-04
+actualizado: 2026-12-24
 seccion: debate
 fontes:
   - titulo: "Wikipedia — Santiago de Compostela"
@@ -13,6 +13,9 @@ fontes:
   - titulo: "timeanddate.com — Santiago de Compostela, diciembre 2026"
     url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026"
     dato: "El 21/12/2026 el sol sale en Santiago a las 9:01 y se pone a las 18:02"
+  - titulo: "timeanddate.com — Santiago de Compostela, junio 2027"
+    url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=6&year=2027"
+    dato: "El 21/6/2027 el sol sale en Santiago a las 6:55 y se pone a las 22:16"
   - titulo: "timeanddate.com — Lisboa, diciembre 2026"
     url: "https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026"
     dato: "El 21/12/2026 el sol sale en Lisboa a las 7:50"
@@ -69,6 +72,10 @@ fontes:
 ## ¿Qué pide la campaña?
 
 Que Galicia pase a la hora de Lisboa y Canarias (UTC+0 en invierno y UTC+1 en verano, con el cambio de hora en las mismas fechas que ahora) o, como mínimo, que se quede todo el año en el horario de invierno actual (UTC+1), sin adelantar el reloj cada marzo. No pedimos el horario de verano permanente: en invierno retrasaría los amaneceres una hora más que hoy. En Santiago, el 21 de diciembre el sol sale a las [9:01](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026); con el verano todo el año saldría a las 10:01 (cuenta propia: una hora más). Se puede comparar en [¿Mañana o tarde?](/es/herramientas/luz/). La posición completa está en [Por qué atrasar el reloj en octubre no basta](/es/articulos/cambio-de-hora-octubre-2026/).
+
+La figura compara los cuatro horarios en Santiago en los dos solsticios. Con la hora de Portugal amanece antes y también anochece antes, en invierno y en verano. Con el invierno todo el año, diciembre queda como está y en junio el sol se pone una hora antes.
+
+![Gráfico de barras: en Santiago, el 21 de diciembre de 2026 el sol sale a las 9:01 y se pone a las 18:02 con el horario actual y con el invierno todo el año, 8:01 y 17:02 con la hora de Portugal, 10:01 y 19:02 con el verano todo el año; el 21 de junio de 2027, 6:55 y 22:16 con el horario actual y con el verano todo el año, 5:55 y 21:16 con la hora de Portugal y con el invierno todo el año](/img/luz-catro-horarios-es.svg)
 
 ## ¿Por qué Galicia nota más el desfase?
 

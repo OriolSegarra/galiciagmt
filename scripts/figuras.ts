@@ -485,7 +485,56 @@ function quenDecide(lang: L): string {
   return s;
 }
 
+// ---------- Figura 12: luz en Santiago nos dous solsticios con catro horarios (FAQ) ----------
+function catroHorarios(lang: L): string {
+  const T = {
+    gl: {
+      t: 'Santiago: do amencer ao solpor con catro horarios',
+      d: ['21 de decembro de 2026', '21 de xuño de 2027'],
+      o: ['Horario actual', 'Hora de Portugal', 'Inverno todo o ano (UTC+1)', 'Verán todo o ano (UTC+2)'],
+      pide: 'o que pide a campaña', min: 'mínimo que pide', non: 'non o pide',
+      fonte: 'Cálculo propio (método NOAA, ±1-2 min), en hora oficial.',
+      desc: 'Gráfico: hora do amencer e do solpor en Santiago o 21 de decembro de 2026 e o 21 de xuño de 2027 con catro horarios',
+    },
+    es: {
+      t: 'Santiago: del amanecer al atardecer con cuatro horarios',
+      d: ['21 de diciembre de 2026', '21 de junio de 2027'],
+      o: ['Horario actual', 'Hora de Portugal', 'Invierno todo el año (UTC+1)', 'Verano todo el año (UTC+2)'],
+      pide: 'lo que pide la campaña', min: 'mínimo que pide', non: 'no lo pide',
+      fonte: 'Cálculo propio (método NOAA, ±1-2 min), en hora oficial.',
+      desc: 'Gráfico: hora del amanecer y del atardecer en Santiago el 21 de diciembre de 2026 y el 21 de junio de 2027 con cuatro horarios',
+    },
+  }[lang];
+  const c = cidades.find((k) => k.gl === 'Santiago')!;
+  const W = 560, m = 20, H = 720, x0 = 5 * 60, x1 = 23 * 60;
+  const X = (v: number) => m + ((v - x0) / (x1 - x0)) * (W - 2 * m);
+  const txt = (x: number, y: number, t: string, size: number, fill: string, extra = '') => `<text x="${x.toFixed(1)}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${esc(t)}</text>`;
+  const notas = ['', T.pide, T.min, T.non];
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.desc)}" ${FONT}>`;
+  s += `<rect width="${W}" height="${H}" fill="${PAPER}"/>` + txt(m, 34, T.t, 18, INK, 'font-weight="800"');
+  [new Date(Date.UTC(2026, 11, 21, 12)), new Date(Date.UTC(2027, 5, 21, 12))].forEach((d, k) => {
+    const y0 = 76 + k * 318;
+    s += txt(m, y0, T.d[k], 18, BLUE, 'font-weight="800"');
+    for (let h = 6; h <= 22; h += 4) {
+      s += `<line x1="${X(h * 60).toFixed(1)}" x2="${X(h * 60).toFixed(1)}" y1="${y0 + 14}" y2="${y0 + 264}" stroke="${RULE}"/>`;
+      s += txt(X(h * 60), y0 + 283, `${h}:00`, 16, MUTED, 'text-anchor="middle"');
+    }
+    // «Verán todo o ano» = UTC+2: unha hora máis ca UTC+1 en calquera data.
+    const ops: [number, number][] = (['actual', 'portugal', 'senVeran'] as const).map((e) => [amencer(d, c.lat, c.lon, e), solpor(d, c.lat, c.lon, e)]);
+    ops.push([ops[2][0] + 60, ops[2][1] + 60]);
+    ops.forEach(([a, b], i) => {
+      const y = y0 + 32 + i * 60, nosa = i === 1 || i === 2;
+      s += `<rect x="${m}" y="${y - 15}" width="${W - 2 * m}" height="20" fill="${PAPER}"/>`;
+      s += txt(m, y, T.o[i], 16, INK, 'font-weight="700"') + (notas[i] ? txt(W - m, y, notas[i], 16, nosa ? BLUE : MUTED, 'text-anchor="end"') : '');
+      s += `<rect x="${X(a).toFixed(1)}" y="${y + 7}" width="${(X(b) - X(a)).toFixed(1)}" height="25" fill="${SUN}"/>`;
+      s += txt(X(a) + 7, y + 25, hhmm(a), 16, INK, 'font-weight="700"') + txt(X(b) - 7, y + 25, hhmm(b), 16, INK, 'font-weight="700" text-anchor="end"');
+    });
+  });
+  return s + txt(m, H - 18, T.fonte, 13, MUTED) + '</svg>';
+}
+
 for (const lang of ['gl', 'es'] as const) {
+  writeFileSync(`public/img/luz-catro-horarios-${lang}.svg`, catroHorarios(lang));
   writeFileSync(`public/img/quen-decide-a-hora-${lang}.svg`, quenDecide(lang));
   writeFileSync(`public/img/hora-legal-espana-${lang}.svg`, historia(lang));
   writeFileSync(`public/img/amencer-tardio-cidades-${lang}.svg`, amencerTardio(lang));
