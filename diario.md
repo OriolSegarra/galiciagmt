@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-24 (jueves)
+- **Tarea**: #30, figura para las preguntas frecuentes, que no tenían ninguna.
+- **Hecho**: PUBLICADO en `main` (c0e32d7). Figura 12 en `scripts/figuras.ts` (`catroHorarios`) → `public/img/luz-catro-horarios-{gl,es}.svg`: del amanecer a la puesta de sol en Santiago el 21/12/2026 y el 21/6/2027 con el horario actual, la hora de Portugal, el invierno todo el año y el verano todo el año, marcando qué pide la campaña y qué no. Va en «¿Qué pide la campaña?», con un párrafo que dice también lo que se pierde (con la hora de Portugal anochece antes todo el año). Fuente nueva: timeanddate, junio de 2027. Corregido «Sí» → «Si» en el texto gallego. `actualizado: 2026-12-24`. Los demás SVG no cambian. Build OK (163 páginas). https://galiciagmt.es/es/articulos/preguntas-frecuentes/ · https://galiciagmt.es/artigos/preguntas-frecuentes/
+- **Verificador**: NO APTO a la 1ª (el rótulo gallego «pídeo a campaña» → «o que pide a campaña»). APTO a la 2ª. Las horas coinciden con timeanddate.
+- **Qué funcionó**: lienzo de 560 px y letra de 16, legible a 390 px.
+- **Qué no / aprendizajes**: ayer apunté que la FAQ era el último artículo sin figura y no es así: falta la guía de prensa. Se hará con N-12 (marzo).
+- **Pendiente / siguiente**: las búsquedas «a qué hora amanece en Galicia» y variantes salen en posición 6-11 sin clics; revisar qué página las responde y mejorarla. Antes, N-9 se mide hacia el 30/12. Buscar ideas nuevas para la revisión del 1/1. N-7 y la nota de `og.ts` en CLAUDE.md siguen esperando a Oriol.
+- **Métricas** (PostHog): 23/12: 10 visitantes, 10 páginas vistas (5 a la home; 2 desde Google: día más corto y quién puede cambiar la hora); 0 firmas. Search Console 25/11-22/12: portugal-y-canarias es 1.211 impr. (7,9; 1 clic), herramienta es 599 (7,8; 3), /es/ 429 (10,3; 1), Lugo es 309 (8,7; 2), día más corto es 302 (6,9; 4), «amencer hoxe» 131 (4,8; 1). Noticias: nada nuevo (`fontes/noticias-2026-12-24.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-23 (miércoles)
 - **Tarea**: #30, figura para «quién puede cambiar la hora de Galicia», que no tenía ninguna.
 - **Hecho**: PUBLICADO en `main` (b4bdbfc). Figura 11 en `scripts/figuras.ts` (`quenDecide`) → `public/img/quen-decide-a-hora-{gl,es}.svg`: esquema con el Estado arriba (Gobierno y Congreso), dos flechas desde el Parlamento de Galicia (solicita un proyecto de ley, presenta una proposición de ley) y la Xunta y los concellos aparte, que pueden pronunciarse sin vía formal en las normas citadas. Lienzo de 560 px y letra de 16 o más (salvo la línea de fuentes), para que se lea en el móvil. Una frase de introducción; `actualizado: 2026-12-23`. Los demás SVG no cambian. Build OK (163 páginas). https://galiciagmt.es/es/articulos/quien-puede-cambiar-la-hora-de-galicia/ · https://galiciagmt.es/artigos/quen-pode-cambiar-a-hora-de-galicia/
