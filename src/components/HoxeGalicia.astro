@@ -1,0 +1,84 @@
+---
+/** Amencer e solpor de hoxe nas cidades galegas da lista. O build deixa a data do build; o script pona ao día. */
+import { r, type Lang } from '../i18n/ui';
+import { cidades, slugCidade } from '../data/cidades';
+import { filasHoxe, hoxeGalicia, dataLonga } from '../lib/hoxe';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const gl = lang === 'gl';
+const galegas = cidades.filter((c) => c.galicia);
+const puntos = galegas.map((c) => ({ nome: gl ? c.gl : c.es, lat: c.lat, lon: c.lon }));
+const d = hoxeGalicia();
+const filas = filasHoxe(d, puntos);
+const t = gl
+  ? {
+      h: 'A que hora amence e anoitece hoxe en Galicia',
+      cols: ['Cidade', 'Sae o sol', 'Ponse o sol', 'Horas de luz', 'Saída coa hora de Portugal', 'Posta coa hora de Portugal'],
+      nota: 'Hora oficial. Cálculo propio co ',
+      l: 'método da NOAA',
+      nota2: ', cunha marxe de 1 ou 2 minutos. Coa hora de Portugal, as horas de luz son as mesmas: o sol sae e ponse unha hora antes no reloxo.',
+    }
+  : {
+      h: 'A qué hora amanece y anochece hoy en Galicia',
+      cols: ['Ciudad', 'Sale el sol', 'Se pone el sol', 'Horas de luz', 'Salida con la hora de Portugal', 'Puesta con la hora de Portugal'],
+      nota: 'Hora oficial. Cálculo propio con el ',
+      l: 'método de la NOAA',
+      nota2: ', con un margen de 1 o 2 minutos. Con la hora de Portugal, las horas de luz son las mismas: el sol sale y se pone una hora antes en el reloj.',
+    };
+---
+
+<section class="hoxe" data-hoxe data-lang={lang} data-puntos={JSON.stringify(puntos)}>
+  <h2>{t.h}</h2>
+  <p class="data" data-data>{dataLonga(d, lang)}</p>
+  <div class="tscroll" tabindex="0" role="region" aria-label={t.h}>
+    <table>
+      <thead><tr>{t.cols.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+      <tbody>
+        {filas.map((f, i) => (
+          <tr data-fila>
+            <th scope="row"><a href={r(lang, 'amencer') + slugCidade(galegas[i], lang) + '/'}>{f.nome}</a></th>
+            {f.celas.map((v, j) => <td class={j < 2 ? 'forte' : undefined}>{v}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">{t.nota}<a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">{t.l}</a>{t.nota2}</p>
+</section>
+
+<script>
+  import type { Lang } from '../i18n/ui';
+  import { dataLonga, filasHoxe, fraseHoxe, hoxeGalicia, type Punto } from '../lib/hoxe';
+
+  const sec = document.querySelector<HTMLElement>('[data-hoxe]');
+  if (sec) {
+    const lang = sec.dataset.lang as Lang;
+    const puntos: Punto[] = JSON.parse(sec.dataset.puntos!);
+    const d = hoxeGalicia();
+    sec.querySelector('[data-data]')!.textContent = dataLonga(d, lang);
+    const trs = sec.querySelectorAll('[data-fila]');
+    filasHoxe(d, puntos).forEach((f, i) => {
+      trs[i].querySelectorAll('td').forEach((td, j) => (td.textContent = f.celas[j]));
+    });
+    const frase = document.querySelector('[data-hoxe-frase]');
+    if (frase) frase.textContent = fraseHoxe(d, puntos, lang);
+  }
+</script>
+
+<style>
+  .hoxe { max-width: 52rem; margin-bottom: 3rem; }
+  h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); letter-spacing: -0.03em; margin: 0 0 0.3rem; }
+  .data { margin: 0 0 1rem; color: var(--ink-2); }
+  .tscroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 0.45rem 0.8rem 0.45rem 0; border-bottom: 1px solid var(--rule, #d6d1c4); white-space: nowrap; }
+  thead th { font-weight: 600; font-size: 0.8rem; color: var(--ink-2); vertical-align: bottom; white-space: normal; min-width: 3.4rem; }
+  thead th:nth-child(n + 5) { min-width: 7rem; }
+  tbody th { font-weight: 600; }
+  tbody th a { color: inherit; }
+  .forte { font-weight: 700; }
+  .nota { font-size: 0.85rem; color: var(--ink-2); margin: 0.6rem 0 0; }
+</style>

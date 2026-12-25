@@ -1,12 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import { webAppSchema } from '../lib/schema';
+import HoxeGalicia from '../components/HoxeGalicia.astro';
 import AmencerEspana from '../components/AmencerEspana.astro';
 import Fontes from '../components/Fontes.astro';
 import Cta from '../components/Cta.astro';
 import { articleUrl, r, type Lang } from '../i18n/ui';
 import { WIKIDATA_SRC, cidades, slugCidade } from '../data/cidades';
-import { amencer, hhmm } from '../lib/sol';
+import { amencer, solpor, hhmm } from '../lib/sol';
+import { fraseHoxe, hoxeGalicia } from '../lib/hoxe';
 
 interface Props {
   lang: Lang;
@@ -18,6 +20,7 @@ const c = {
     kicker: 'Ferramenta',
     h1: 'A que hora amence en Galicia e en cada cidade?',
     lede: 'Todas as capitais peninsulares e de Baleares, ordenadas de leste a oeste. Cambia o escenario e o día e mira como o mesmo reloxo cae moi distinto en Xirona e en Vigo.',
+    espanaH: 'De Xirona a Vigo: o mesmo reloxo en cada cidade',
     title: 'A que hora amence en Galicia? Hoxe e cada día, por cidade',
     readH: 'Como lela',
     read: [
@@ -28,7 +31,7 @@ const c = {
     ],
     methodH: 'Método',
     method:
-      'Os amenceres calcúlanse no teu navegador coas ecuacións de posición solar da NOAA (cénit de 90,833°, que inclúe refracción e tamaño do disco solar). Contrastámolos con timeanddate.com para o 21 de decembro: en Santiago dá 9:01 tanto no cálculo como en timeanddate.com e en Lisboa, 7:51 fronte a 7:50. O horario de verán aplícase do último domingo de marzo ao último de outubro, como fixa o Real Decreto 236/2002. As coordenadas das cidades proceden de Wikidata. Canarias non aparece porque xa ten unha hora menos ca Península.',
+      'Os amenceres calcúlanse no teu navegador coas ecuacións de posición solar da NOAA (cénit de 90,833°, que inclúe refracción e tamaño do disco solar). Contrastámolos con timeanddate.com para o 21 de decembro: en Santiago, 9:01 nos dous casos; en Lisboa, 7:51 no noso cálculo e 7:50 en timeanddate.com. O horario de verán aplícase do último domingo de marzo ao último de outubro, como fixa o Real Decreto 236/2002. As coordenadas das cidades proceden de Wikidata. Canarias non aparece porque xa ten unha hora menos ca Península.',
     related: 'Para entender por que pasa isto',
     relatedLink: 'Galicia está ao oeste de Greenwich',
     relatedSlug: 'galicia-ao-oeste-de-greenwich',
@@ -49,6 +52,7 @@ const c = {
     kicker: 'Herramienta',
     h1: '¿A qué hora amanece en Galicia y en cada ciudad?',
     lede: 'Todas las capitales peninsulares y de Baleares, ordenadas de este a oeste. Cambia el escenario y el día y mira cómo el mismo reloj cae muy distinto en Girona y en Vigo.',
+    espanaH: 'De Girona a Vigo: el mismo reloj en cada ciudad',
     title: '¿A qué hora amanece en Galicia? Hoy y cada día, por ciudad',
     readH: 'Cómo leerla',
     read: [
@@ -59,7 +63,7 @@ const c = {
     ],
     methodH: 'Método',
     method:
-      'Los amaneceres se calculan en tu navegador con las ecuaciones de posición solar de la NOAA (cénit de 90,833°, que incluye refracción y tamaño del disco solar). Los hemos contrastado con timeanddate.com para el 21 de diciembre: en Santiago da 9:01 tanto en el cálculo como en timeanddate.com y en Lisboa, 7:51 frente a 7:50. El horario de verano se aplica del último domingo de marzo al último de octubre, como fija el Real Decreto 236/2002. Las coordenadas de las ciudades proceden de Wikidata. Canarias no aparece porque ya tiene una hora menos que la Península.',
+      'Los amaneceres se calculan en tu navegador con las ecuaciones de posición solar de la NOAA (cénit de 90,833°, que incluye refracción y tamaño del disco solar). Los hemos contrastado con timeanddate.com para el 21 de diciembre: en Santiago, 9:01 en los dos casos; en Lisboa, 7:51 en nuestro cálculo y 7:50 en timeanddate.com. El horario de verano se aplica del último domingo de marzo al último de octubre, como fija el Real Decreto 236/2002. Las coordenadas de las ciudades proceden de Wikidata. Canarias no aparece porque ya tiene una hora menos que la Península.',
     related: 'Para entender por qué pasa esto',
     relatedLink: 'Galicia está al oeste de Greenwich',
     relatedSlug: 'galicia-al-oeste-de-greenwich',
@@ -110,18 +114,38 @@ const dec = galT.map((f) => f.vals[0]);
 const decMin = galT.find((f) => f.vals[0] === Math.min(...dec))!;
 const decMax = galT.find((f) => f.vals[0] === Math.max(...dec))!;
 const bcn = refT.find((f) => f.cid.es === 'Barcelona')!;
+
+// Inverno (21/12/2026-20/3/2027) e solpor, para as buscas "en inverno" e "a que hora anoitece"
+const rango = (f: typeof amencer, datas: Date[]) => {
+  const v = cidades.filter((x) => x.galicia).flatMap((x) => datas.map((d) => ({ v: f(d, x.lat, x.lon, 'actual'), d, nome: lang === 'gl' ? x.gl : x.es })));
+  return { min: v.reduce((a, b) => (b.v < a.v ? b : a)), max: v.reduce((a, b) => (b.v > a.v ? b : a)) };
+};
+const inverno = rango(amencer, Array.from({ length: 90 }, (_, i) => dia(11, 21 + i)));
+const posta = rango(solpor, Array.from({ length: 365 }, (_, i) => dia(0, 1 + i)));
+const hoxeTxt = fraseHoxe(hoxeGalicia(), cidades.filter((x) => x.galicia).map((x) => ({ nome: lang === 'gl' ? x.gl : x.es, lat: x.lat, lon: x.lon })), lang);
+
+const NOAA = 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF';
+const TAD = 'https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026';
 const g = {
   gl: {
-    h: 'A que hora amence en Galicia?',
+    h: 'A que hora amence en Galicia ao longo do ano',
     p: `Coa hora oficial actual, en Galicia o sol sae entre as ${hhmm(ceboT.mn.v)} de mediados de xuño (${ceboT.nome}) e as ${hhmm(tardeT.mx.v)} de comezos de xaneiro (${tardeT.nome}). O 21 de decembro amence entre as ${hhmm(decMin.vals[0])} en ${decMin.nome} e as ${hhmm(decMax.vals[0])} en ${decMax.nome}; en Barcelona, ás ${hhmm(bcn.vals[0])}. Coa hora de Portugal, ese mesmo día amencería unha hora antes.`,
+    inv: `No inverno, do 21 de decembro ao 20 de marzo, o sol sae entre as ${hhmm(inverno.min.v)} (${inverno.min.nome}, a finais do inverno) e as ${hhmm(inverno.max.v)} (${inverno.max.nome}, a comezos de xaneiro).`,
+    pos: `En canto a cando anoitece, o sol ponse entre as ${hhmm(posta.min.v)} de comezos de decembro (${posta.min.nome}) e as ${hhmm(posta.max.v)} de finais de xuño (${posta.max.nome}).`,
+    crep: 'Despois da posta aínda queda claridade: en Santiago, o 21 de decembro de 2026, o crepúsculo civil remata 33 minutos máis tarde',
+    calc: 'Cálculo co método da NOAA',
     cols: ['Cidade', '21 dec', '20 mar', '21 xuñ', '22 set', 'Máis tarde do ano', '21 dec coa hora de Portugal'],
     notaA: `Hora oficial á que sae o sol. Cálculo propio para ${ANO} co `,
     notaL: 'método da NOAA',
     notaB: '. Madrid e Barcelona, para comparar.',
   },
   es: {
-    h: '¿A qué hora amanece en Galicia?',
+    h: 'A qué hora amanece en Galicia a lo largo del año',
     p: `Con la hora oficial actual, en Galicia el sol sale entre las ${hhmm(ceboT.mn.v)} de mediados de junio (${ceboT.nome}) y las ${hhmm(tardeT.mx.v)} de principios de enero (${tardeT.nome}). El 21 de diciembre amanece entre las ${hhmm(decMin.vals[0])} en ${decMin.nome} y las ${hhmm(decMax.vals[0])} en ${decMax.nome}; en Barcelona, a las ${hhmm(bcn.vals[0])}. Con la hora de Portugal, ese mismo día amanecería una hora antes.`,
+    inv: `En invierno, del 21 de diciembre al 20 de marzo, el sol sale entre las ${hhmm(inverno.min.v)} (${inverno.min.nome}, a finales del invierno) y las ${hhmm(inverno.max.v)} (${inverno.max.nome}, a principios de enero).`,
+    pos: `En cuanto a cuándo anochece, el sol se pone entre las ${hhmm(posta.min.v)} de principios de diciembre (${posta.min.nome}) y las ${hhmm(posta.max.v)} de finales de junio (${posta.max.nome}).`,
+    crep: 'Después de la puesta aún queda claridad: en Santiago, el 21 de diciembre de 2026, el crepúsculo civil acaba 33 minutos más tarde',
+    calc: 'Cálculo con el método de la NOAA',
     cols: ['Ciudad', '21 dic', '20 mar', '21 jun', '22 sep', 'Más tarde del año', '21 dic con la hora de Portugal'],
     notaA: `Hora oficial a la que sale el sol. Cálculo propio para ${ANO} con el `,
     notaL: 'método de la NOAA',
@@ -154,7 +178,7 @@ const fontes = [
   {
     titulo: 'timeanddate.com — Santiago de Compostela, decembro 2026',
     url: 'https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026',
-    dato: lang === 'gl' ? 'Validación: 21/12 amence ás 9:01 (o cálculo dá 9:01)' : 'Validación: 21/12 amanece a las 9:01 (el cálculo da 9:01)',
+    dato: lang === 'gl' ? 'Validación: 21/12 amence ás 9:01 (o cálculo dá 9:01). Solpor ás 18:02 e fin do crepúsculo civil ás 18:35' : 'Validación: 21/12 amanece a las 9:01 (el cálculo da 9:01). Puesta a las 18:02 y fin del crepúsculo civil a las 18:35',
   },
   {
     titulo: 'timeanddate.com — Lisboa, decembro 2026',
@@ -169,12 +193,16 @@ const fontes = [
     <header class="head">
       <p class="kicker"><a href={r(lang, 'ferramentas')}>{c.kicker}</a></p>
       <h1>{c.h1}</h1>
-      <p class="lede">{c.lede}</p>
+      <p class="lede"><span data-hoxe-frase>{hoxeTxt}</span> <a href={NOAA}>{g.calc}</a>.</p>
     </header>
+
+    <HoxeGalicia lang={lang} />
 
     <section class="galicia">
       <h2>{g.h}</h2>
-      <p class="resposta">{g.p}</p>
+      <p class="resposta">{g.p} <a href={NOAA}>{g.calc}</a>.</p>
+      <p class="resposta">{g.inv} <a href={NOAA}>{g.calc}</a>.</p>
+      <p class="resposta">{g.pos} <a href={NOAA}>{g.calc}</a>. {g.crep} (<a href={TAD}>timeanddate.com</a>).</p>
       <div class="tscroll">
         <table>
           <thead><tr>{g.cols.map((x) => <th scope="col">{x}</th>)}</tr></thead>
@@ -203,6 +231,10 @@ const fontes = [
       <p class="concello"><a href={articleUrl(lang, c.curtoSlug)}>{c.curto} →</a></p>
     </section>
 
+    <div class="intro">
+      <h2>{c.espanaH}</h2>
+      <p>{c.lede}</p>
+    </div>
     <AmencerEspana lang={lang} />
 
     <div class="notes">
@@ -282,6 +314,9 @@ const fontes = [
   .notes p {
     margin: 0 0 0.8rem;
   }
+  .intro { max-width: 52rem; margin-bottom: 1.2rem; }
+  .intro h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); letter-spacing: -0.03em; margin: 0 0 0.6rem; }
+  .intro p { margin: 0; max-width: 62ch; }
   .galicia { max-width: 52rem; margin-bottom: 3rem; }
   .galicia h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); letter-spacing: -0.03em; margin: 0 0 0.8rem; }
   .resposta { font-size: 1.05rem; margin: 0 0 1.2rem; max-width: 62ch; }
