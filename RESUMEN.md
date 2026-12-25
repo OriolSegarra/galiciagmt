@@ -1,6 +1,6 @@
-# RESUMEN — última ejecución (2026-12-24)
+# RESUMEN — última ejecución (2026-12-25)
 
-Figura nueva en las preguntas frecuentes (#30): del amanecer a la puesta de sol en Santiago, en diciembre y en junio, con cuatro horarios. https://galiciagmt.es/es/articulos/preguntas-frecuentes/
+La herramienta de amaneceres dice ahora a qué hora sale y se pone el sol hoy en las 6 ciudades gallegas (SEO-5). https://galiciagmt.es/es/herramientas/amanecer/
 Verificador APTO a la 2ª; build OK (163 páginas).
-23/12: 10 visitantes, 0 firmas. Sin noticias nuevas.
-Siguiente: SEO-5, «a qué hora amanece en Galicia». N-7 y la nota de `scripts/og.ts` en CLAUDE.md siguen esperando a Oriol.
+24/12: 3 visitantes, 0 firmas. Sin noticias nuevas.
+Siguiente: SEO-6, lo mismo en las páginas por ciudad. N-7 y la nota de `scripts/og.ts` en CLAUDE.md siguen esperando a Oriol.

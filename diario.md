@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-25 (viernes)
+- **Tarea**: SEO-5, responder «a qué hora amanece en Galicia» y variantes («hoy», «en invierno», «a qué hora anochece»).
+- **Hecho**: PUBLICADO en `main` (55d0889). Las consultas caen casi todas en la herramienta de amaneceres, que en el título prometía «hoy» pero solo daba el 21/12 y no decía cuándo anochece. Ahora la entradilla y una tabla nueva dan la salida y la puesta de hoy en las 6 ciudades gallegas, las horas de luz y las horas con el reloj de Portugal. El HTML lleva los datos del día del build, con fecha, y el navegador los pone al día (Europe/Madrid). Dos frases nuevas: amaneceres de invierno (7:36-9:06) y puestas de sol del año (17:56-22:18). La entradilla antigua presenta ahora el gráfico de las 52 ciudades. Archivos: `src/lib/hoxe.ts`, `src/components/HoxeGalicia.astro`, `src/views/ToolAmencer.astro`. Título y meta description sin tocar, por la medición de N-9. Build OK (163 páginas). https://galiciagmt.es/es/herramientas/amanecer/ · https://galiciagmt.es/ferramentas/amencer/
+- **Verificador**: NO APTO a la 1ª (faltaba el enlace a la fuente junto a las cifras nuevas). APTO a la 2ª. Santiago 25/12: 9:03-18:04 en el cálculo, 9:03-18:05 en timeanddate.
+- **Qué funcionó**: cruzar consulta y página en Search Console: el hueco era de contenido, no de título. Probado a 390 px y con la fecha del navegador puesta en julio.
+- **Qué no / aprendizajes**: el contenido cambia unos días antes de medir N-9; los datos hasta el 24/12 son los limpios. Si el título se retoca, tiene unos 72 caracteres y `SEO.md` pide 60.
+- **Pendiente / siguiente**: quedan pocas ideas sin bloquear: la siguiente es SEO-6 (nueva), el bloque «hoy» en las páginas por ciudad; después, SEO-2 de los-contraargumentos. Lunes 28/12: métricas semanales y pieza del lunes. 30/12: medir N-9. 1/1: revisión estratégica. N-7 y la nota de `og.ts` en CLAUDE.md siguen esperando a Oriol.
+- **Métricas** (PostHog): 24/12: 3 visitantes, 3 páginas vistas (home, directas); 0 firmas. Search Console 26/11-23/12: portugal-y-canarias es 1.333 impr. (7,9; 1 clic), herramienta es 631 (7,7; 3), /es/ 453 (10,2; 1), Lugo es 320 (8,8; 2), día más corto es 313 (6,9; 5), «amencer hoxe» 133 (4,5; 1). Noticias: nada nuevo (`fontes/noticias-2026-12-25.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-24 (jueves)
 - **Tarea**: #30, figura para las preguntas frecuentes, que no tenían ninguna.
 - **Hecho**: PUBLICADO en `main` (c0e32d7). Figura 12 en `scripts/figuras.ts` (`catroHorarios`) → `public/img/luz-catro-horarios-{gl,es}.svg`: del amanecer a la puesta de sol en Santiago el 21/12/2026 y el 21/6/2027 con el horario actual, la hora de Portugal, el invierno todo el año y el verano todo el año, marcando qué pide la campaña y qué no. Va en «¿Qué pide la campaña?», con un párrafo que dice también lo que se pierde (con la hora de Portugal anochece antes todo el año). Fuente nueva: timeanddate, junio de 2027. Corregido «Sí» → «Si» en el texto gallego. `actualizado: 2026-12-24`. Los demás SVG no cambian. Build OK (163 páginas). https://galiciagmt.es/es/articulos/preguntas-frecuentes/ · https://galiciagmt.es/artigos/preguntas-frecuentes/
