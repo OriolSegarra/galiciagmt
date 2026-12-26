@@ -60,3 +60,21 @@ export function fraseHoxe(d: Date, puntos: Punto[], lang: Lang): string {
     ? `Hoxe, ${dataLonga(d, lang)}, o sol sae en Galicia entre as ${hhmm(a0.am)} (${a0.nome}) e as ${hhmm(a1.am)} (${a1.nome}), e ponse entre as ${hhmm(p0.po)} (${p0.nome}) e as ${hhmm(p1.po)} (${p1.nome}).`
     : `Hoy, ${dataLonga(d, lang)}, el sol sale en Galicia entre las ${hhmm(a0.am)} (${a0.nome}) y las ${hhmm(a1.am)} (${a1.nome}), y se pone entre las ${hhmm(p0.po)} (${p0.nome}) y las ${hhmm(p1.po)} (${p1.nome}).`;
 }
+
+/** Os sete días que empezan en `d` nunha cidade: etiqueta, saída, posta, horas de luz e o mesmo coa hora de Portugal. */
+export function semana(d: Date, p: Punto, lang: Lang): { dia: string; celas: string[] }[] {
+  const nomes = lang === 'gl' ? ['Hoxe', 'Mañá'] : ['Hoy', 'Mañana'];
+  return Array.from({ length: 7 }, (_, i) => {
+    const x = new Date(d.getTime() + i * 86_400_000);
+    const data = `${x.getUTCDate()} de ${MESES[lang][x.getUTCMonth()]}`;
+    return { dia: nomes[i] ? `${nomes[i]}, ${data}` : data, celas: filasHoxe(x, [p])[0].celas };
+  });
+}
+
+/** Frase que responde "a que hora amence e anoitece hoxe en <cidade>". */
+export function fraseHoxeCidade(d: Date, p: Punto, lang: Lang): string {
+  const [am, po, luz, amPt, poPt] = filasHoxe(d, [p])[0].celas;
+  return lang === 'gl'
+    ? `Hoxe, ${dataLonga(d, lang)}, o sol sae en ${p.nome} ás ${am} e ponse ás ${po}: ${luz} de luz. Coa hora de Portugal, sairía ás ${amPt} e poríase ás ${poPt}.`
+    : `Hoy, ${dataLonga(d, lang)}, el sol sale en ${p.nome} a las ${am} y se pone a las ${po}: ${luz} de luz. Con la hora de Portugal, saldría a las ${amPt} y se pondría a las ${poPt}.`;
+}

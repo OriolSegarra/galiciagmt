@@ -2,11 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Fontes from '../components/Fontes.astro';
 import Cta from '../components/Cta.astro';
+import HoxeCidade from '../components/HoxeCidade.astro';
 import { webAppSchema } from '../lib/schema';
 import { articleUrl, r, type Lang } from '../i18n/ui';
 import { cidades, slugCidade, WIKIDATA_SRC } from '../data/cidades';
 import { concellos } from '../data/concellos';
 import { amencer, solpor, diasDespoisDe, hhmm, type Escenario } from '../lib/sol';
+import { fraseHoxeCidade, hoxeGalicia } from '../lib/hoxe';
 
 interface Props {
   lang: Lang;
@@ -56,14 +58,16 @@ const esteOeste = cid.lon < 0;
 
 const posDec = pos(cid, 12, 21, 'actual');
 const amXun = sol(cid, 6, 21, 'actual');
-const lede = gl
+const punto = { nome: N, lat: cid.lat, lon: cid.lon };
+const fraseHoxe = fraseHoxeCidade(hoxeGalicia(), punto, lang);
+const solsticios = gl
   ? `Coa hora oficial actual, o 21 de decembro o sol sae en ${N} ás ${hhmm(nat)} e ponse ás ${hhmm(posDec)}; o 21 de xuño, ás ${hhmm(amXun)} e ás ${hhmm(solp)}. Coa hora de Portugal, en decembro sairía ás ${hhmm(nPt)}.`
   : `Con la hora oficial actual, el 21 de diciembre el sol sale en ${N} a las ${hhmm(nat)} y se pone a las ${hhmm(posDec)}; el 21 de junio, a las ${hhmm(amXun)} y a las ${hhmm(solp)}. Con la hora de Portugal, en diciembre saldría a las ${hhmm(nPt)}.`;
 const desc = gl
   ? `En ${N}, o 21 de decembro o sol sae ás ${hhmm(nat)} e ponse ás ${hhmm(posDec)}; o 21 de xuño, ás ${hhmm(amXun)} e ás ${hhmm(solp)}. Mes a mes e coa hora de Portugal.`
   : `En ${N}, el 21 de diciembre el sol sale a las ${hhmm(nat)} y se pone a las ${hhmm(posDec)}; el 21 de junio, a las ${hhmm(amXun)} y a las ${hhmm(solp)}. Mes a mes y con la hora de Portugal.`;
 const h1 = gl ? `A que hora amence e anoitece en ${N}` : `¿A qué hora amanece y anochece en ${N}?`;
-const title = gl ? `A que hora amence e anoitece en ${N}: hora oficial e de Portugal` : `A qué hora amanece y anochece en ${N}: hora oficial y de Portugal`;
+const title = gl ? `A que hora amence e anoitece hoxe en ${N}` : `A qué hora amanece y anochece hoy en ${N}`;
 
 // táboa mes a mes: día 15 de cada mes (ningún cambio de hora cae nese día)
 const nomesMes = gl
@@ -84,15 +88,15 @@ const dMa = comp(nat, nMa);
 let compara: string;
 if (cid === girona) {
   compara = gl
-    ? `Xirona é o ponto máis oriental da lista: ese mesmo día o sol sae en Vigo ás ${hhmm(nVi)}, ${Math.round(nVi - nat)} minutos despois co mesmo reloxo.`
-    : `Girona es el punto más oriental de la lista: ese mismo día el sol sale en Vigo a las ${hhmm(nVi)}, ${Math.round(nVi - nat)} minutos después con el mismo reloj.`;
+    ? `Xirona é o ponto máis oriental da lista: o 21 de decembro o sol sae en Vigo ás ${hhmm(nVi)}, ${Math.round(nVi - nat)} minutos despois co mesmo reloxo.`
+    : `Girona es el punto más oriental de la lista: el 21 de diciembre el sol sale en Vigo a las ${hhmm(nVi)}, ${Math.round(nVi - nat)} minutos después con el mismo reloj.`;
 } else {
   const min = (m: number) => (Math.abs(m) === 1 ? 'minuto' : 'minutos');
   const sinal = (m: number) => (m >= 0 ? (gl ? `${m} ${min(m)} máis tarde` : `${m} ${min(m)} más tarde`) : gl ? `${-m} ${min(m)} máis cedo` : `${-m} ${min(m)} más temprano`);
   const esMadrid = cid === madrid;
   compara = gl
-    ? `Ese mesmo día, co mesmo reloxo, amence en Xirona ás ${hhmm(nGi)}${esMadrid ? '' : ` e en Madrid ás ${hhmm(nMa)}`}. En ${N} sae ${sinal(dGi)} ca en Xirona${esMadrid ? '' : ` e ${sinal(dMa)} ca en Madrid`}.`
-    : `Ese mismo día, con el mismo reloj, amanece en Girona a las ${hhmm(nGi)}${esMadrid ? '' : ` y en Madrid a las ${hhmm(nMa)}`}. En ${N} sale ${sinal(dGi)} que en Girona${esMadrid ? '' : ` y ${sinal(dMa)} que en Madrid`}.`;
+    ? `O 21 de decembro, co mesmo reloxo, amence en Xirona ás ${hhmm(nGi)}${esMadrid ? '' : ` e en Madrid ás ${hhmm(nMa)}`}. En ${N} sae ${sinal(dGi)} ca en Xirona${esMadrid ? '' : ` e ${sinal(dMa)} ca en Madrid`}.`
+    : `El 21 de diciembre, con el mismo reloj, amanece en Girona a las ${hhmm(nGi)}${esMadrid ? '' : ` y en Madrid a las ${hhmm(nMa)}`}. En ${N} sale ${sinal(dGi)} que en Girona${esMadrid ? '' : ` y ${sinal(dMa)} que en Madrid`}.`;
 }
 
 const noonTxt = gl
@@ -175,7 +179,7 @@ const relSlug = gl ? 'galicia-ao-oeste-de-greenwich' : 'galicia-al-oeste-de-gree
 ---
 
 <Base
-  schema={webAppSchema({ lang, path, name: h1, description: lede })}
+  schema={webAppSchema({ lang, path, name: h1, description: solsticios })}
   lang={lang}
   title={title}
   description={desc}
@@ -185,11 +189,14 @@ const relSlug = gl ? 'galicia-ao-oeste-de-greenwich' : 'galicia-al-oeste-de-gree
     <header class="head">
       <p class="kicker"><a href={r(lang, 'amencer')}>{T_.kicker}</a></p>
       <h1>{h1}</h1>
-      <p class="lede">{lede}</p>
+      <p class="lede" data-hoxe-frase>{fraseHoxe}</p>
     </header>
+
+    <HoxeCidade lang={lang} punto={punto} />
 
     <div class="cols">
       <section>
+        <p>{solsticios}</p>
         <p>{compara}</p>
         <p>{noonTxt}</p>
         <p>{contra} <a href={articleUrl(lang, gl ? 'os-contraargumentos' : 'los-contraargumentos')}>{gl ? 'Os contraargumentos' : 'Los contraargumentos'} →</a></p>

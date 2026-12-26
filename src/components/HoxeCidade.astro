@@ -1,0 +1,80 @@
+---
+/** Amencer e solpor de hoxe e dos seis días seguintes nunha cidade. O build deixa a data do build; o script pona ao día. */
+import type { Lang } from '../i18n/ui';
+import { hoxeGalicia, semana, type Punto } from '../lib/hoxe';
+
+interface Props {
+  lang: Lang;
+  punto: Punto;
+}
+const { lang, punto } = Astro.props;
+const gl = lang === 'gl';
+const filas = semana(hoxeGalicia(), punto, lang);
+const t = gl
+  ? {
+      h: `Saída e posta do sol en ${punto.nome}: hoxe, mañá e os próximos días`,
+      cols: ['Día', 'Sae o sol', 'Ponse o sol', 'Horas de luz', 'Saída coa hora de Portugal', 'Posta coa hora de Portugal'],
+      nota: 'Hora oficial. Cálculo propio co ',
+      l: 'método da NOAA',
+      nota2: ', cunha marxe de 1 ou 2 minutos.',
+    }
+  : {
+      h: `Salida y puesta de sol en ${punto.nome}: hoy, mañana y los próximos días`,
+      cols: ['Día', 'Sale el sol', 'Se pone el sol', 'Horas de luz', 'Salida con la hora de Portugal', 'Puesta con la hora de Portugal'],
+      nota: 'Hora oficial. Cálculo propio con el ',
+      l: 'método de la NOAA',
+      nota2: ', con un margen de 1 o 2 minutos.',
+    };
+---
+
+<section class="hoxe" data-hoxe-cidade data-lang={lang} data-punto={JSON.stringify(punto)}>
+  <h2>{t.h}</h2>
+  <div class="tscroll" tabindex="0" role="region" aria-label={t.h}>
+    <table>
+      <thead><tr>{t.cols.map((x) => <th scope="col">{x}</th>)}</tr></thead>
+      <tbody>
+        {filas.map((f) => (
+          <tr data-fila>
+            <th scope="row">{f.dia}</th>
+            {f.celas.map((v, j) => <td class={j < 2 ? 'forte' : undefined}>{v}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="nota">{t.nota}<a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">{t.l}</a>{t.nota2}</p>
+</section>
+
+<script>
+  import type { Lang } from '../i18n/ui';
+  import { fraseHoxeCidade, hoxeGalicia, semana, type Punto } from '../lib/hoxe';
+
+  const sec = document.querySelector<HTMLElement>('[data-hoxe-cidade]');
+  if (sec) {
+    const lang = sec.dataset.lang as Lang;
+    const punto: Punto = JSON.parse(sec.dataset.punto!);
+    const d = hoxeGalicia();
+    const trs = sec.querySelectorAll('[data-fila]');
+    semana(d, punto, lang).forEach((f, i) => {
+      trs[i].querySelector('th')!.textContent = f.dia;
+      trs[i].querySelectorAll('td').forEach((td, j) => (td.textContent = f.celas[j]));
+    });
+    const frase = document.querySelector('[data-hoxe-frase]');
+    if (frase) frase.textContent = fraseHoxeCidade(d, punto, lang);
+  }
+</script>
+
+<style>
+  .hoxe { max-width: 52rem; }
+  h2 { font-size: clamp(1.4rem, 3.5vw, 2rem); letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 1rem; }
+  .tscroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 0.45rem 0.8rem 0.45rem 0; border-bottom: 1px solid var(--rule, #d6d1c4); white-space: nowrap; }
+  thead th { font-weight: 600; font-size: 0.8rem; color: var(--ink-2); vertical-align: bottom; white-space: normal; min-width: 3.4rem; }
+  thead th:nth-child(n + 5) { min-width: 7rem; }
+  tbody th { font-weight: 500; }
+  tbody tr:first-child th { font-weight: 700; }
+  .forte { font-weight: 700; }
+  .nota { font-size: 0.85rem; color: var(--ink-2); margin: 0.6rem 0 0; }
+  @media (max-width: 480px) { tbody th { white-space: normal; min-width: 6.2rem; } }
+</style>
