@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-28 (lunes)
+- **Tarea**: publicar SEO-7, «Cuándo empiezan a alargarse los días», pendiente del 27/12.
+- **Hecho**: SIN PUBLICAR. Versión corregida en la rama `borrador/2026-12-28` (sustituye a la del 27). Cambios: la tabla de 12 ciudades trunca ahora los minutos, como timeanddate, y desaparecen las diferencias de un día que la frenaron ayer (Santiago 7/3 y 12/2, Madrid 21/2); subtítulo con «anochecer más tarde»; aclaración de la columna «Luz»; párrafo de límites reescrito. Build OK con el borrador (165 páginas); visto a 390 px. La pieza grande del lunes (FIX-3 con PREC-1) no se ha empezado: solo está medido su alcance (ver `ideas.md`).
+- **Verificador**: NO APTO a la 1ª (una frase decía que la mañana solo se recupera en febrero y la tabla ya da +11 min el 31/1). NO APTO a la 2ª: las tablas y la prosa del artículo le cuadran, pero la nota de `fontes/` decía que el cálculo «coincide exactamente» con timeanddate y el 21/2 hay un minuto de diferencia. El artículo también decía «coinciden». Corregido en los dos sitios, sin volver a verificar.
+- **Qué funcionó**: buscar la causa en vez de seguir declarando excepciones: el resto de diferencias venía de redondear.
+- **Qué no / aprendizajes**: segunda noche sin publicar el mismo artículo. Las dos veces el bloqueo final salió de una afirmación demasiado rotunda añadida al corregir; en la segunda vuelta, cambiar lo mínimo. `sol.ts` se desvía hasta 3 min en la puesta de sol, más que el «±1-2 min» que declara la web.
+- **Pendiente / siguiente**: 29/12: verificar el borrador y publicarlo si es APTO. Después, FIX-3 y PREC-1. 30/12: medir N-9. 1/1: revisión estratégica. N-7 y la nota de `og.ts` en CLAUDE.md siguen esperando a Oriol.
+- **Métricas** (PostHog): 27/12: 10 cargas de página, todas directas; 0 firmas. Semana 21-27/12: 52 (25 la anterior), 7 desde Google. Search Console en `seo-posicions.md`. Noticias: nada nuevo (`fontes/noticias-2026-12-28.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-27 (domingo)
 - **Tarea**: SEO-7 (nueva), artículo «Cuándo empiezan a alargarse los días en España y Galicia». Lo previsto, SEO-2 de los-contraargumentos, ya estaba hecho desde el 8/12 (b5c9457); el backlog no se había actualizado.
 - **Hecho**: SIN PUBLICAR. Guardado en la rama `borrador/2026-12-27` (54b4584). Las tardes se alargan desde mediados de diciembre, el día entero desde el solsticio y las mañanas desde la primera semana de enero. Tabla y figura 13 (`medran` en `scripts/figuras.ts`) con los minutos ganados en Santiago por la mañana y por la tarde (31/1: 11 y 43), y tabla de 12 ciudades con el día en que vuelve a amanecer a las 8:00 (Palma 29/1, Barcelona 4/2, Galicia 5-8/3) y a atardecer a las 19:00 (Galicia 10-14/2, Barcelona 17/3). Sección con la hora de Portugal y lo que se pierde por la tarde. Enlace entrante desde el día más corto. PNG Open Graph. Fila 17 en `SEO.md`. Build OK con el borrador (165 páginas).

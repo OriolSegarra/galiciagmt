@@ -1,5 +1,6 @@
-# RESUMEN — última ejecución (2026-12-27)
+# RESUMEN — última ejecución (2026-12-28)
 
-Nada nuevo publicado. El artículo «Cuándo empiezan a alargarse los días» (gl/es, SEO-7) está terminado en la rama `borrador/2026-12-27`: el verificador dio NO APTO dos veces por diferencias de un día con timeanddate en Santiago. La última ya está corregida, sin verificar.
-26/12: 13 cargas de página (2 desde Google), 0 firmas. Sin noticias nuevas.
-Siguiente, lunes 28/12: verificar y publicar el borrador; después FIX-3 (herramientas de 2026 a 2027) con PREC-1 (`sol.ts` va 1-2 min tarde en febrero-marzo). N-7 y la nota de `scripts/og.ts` en CLAUDE.md siguen esperando a Oriol.
+Nada nuevo publicado, segunda noche seguida. «Cuándo empiezan a alargarse los días» (gl/es, SEO-7) está en la rama `borrador/2026-12-28`: NO APTO en la 2ª vuelta por decir que nuestro cálculo coincide con timeanddate cuando hay un minuto de diferencia el 21/2. Ya está corregido, sin verificar.
+27/12: 10 cargas de página, 0 firmas. Semana 21-27/12: 52 (25 la anterior), 7 desde Google. Sin noticias nuevas.
+Hallazgo: `sol.ts` se desvía hasta 3 min en la puesta de sol, más que el «±1-2 min» que declara la web (PREC-1).
+Siguiente, 29/12: verificar y publicar el borrador; después, FIX-3 (herramientas a 2027) con PREC-1. N-7 y la nota de `scripts/og.ts` en CLAUDE.md siguen esperando a Oriol.
