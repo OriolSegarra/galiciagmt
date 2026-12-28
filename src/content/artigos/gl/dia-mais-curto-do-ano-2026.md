@@ -2,7 +2,7 @@
 titulo: "Día máis curto do ano 2026: a que hora amence e anoitece"
 entradilla: "O día máis curto do ano é o 21 de decembro. En Galicia amence cara ás 9:00 e anoitece cara ás 18:00; en Xirona e Barcelona o sol sae ás 8:13 e ás 8:14."
 data: 2026-12-07
-actualizado: 2026-12-18
+actualizado: 2026-12-28
 par: dia-mais-curto-2026
 orde: 11
 seccion: xeografia
@@ -62,7 +62,7 @@ En Santiago, segundo timeanddate, o solpor máis temperán é ás [17:59, do 6 a
 
 ![Gráfico de liñas: hora de amencer e de solpor en Santiago de Compostela do 1 de decembro de 2026 ao 31 de xaneiro de 2027; o solpor máis temperán cae a comezos de decembro e o amencer máis tardío a comezos de xaneiro](/img/santiago-inverno-gl.svg)
 
-Na práctica, as tardes comezan a alongarse antes do solsticio, mentres que o amencer segue atrasándose ata comezos de xaneiro. Para quen vai cedo ao traballo ou á escola, as mañás máis escuras chegan en xaneiro, como contamos en [o colexio ás escuras](/artigos/o-colexio-a-escuras/).
+Na práctica, as tardes comezan a alongarse antes do solsticio, mentres que o amencer segue atrasándose ata comezos de xaneiro. Para quen vai cedo ao traballo ou á escola, as mañás máis escuras chegan en xaneiro, como contamos en [o colexio ás escuras](/artigos/o-colexio-a-escuras/). Canto se gaña cada quincena, en [cando empezan a medrar os días](/artigos/cando-empezan-a-medrar-os-dias/).
 
 ## E coa hora de Portugal?
 

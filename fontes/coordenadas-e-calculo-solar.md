@@ -25,3 +25,12 @@
 - Horario actual: Santiago 114, Barcelona 0.
 - Hora de Portugal: Santiago 0, Barcelona 0.
 - Sen horario de verán (UTC+1 fixo): Santiago 91, Barcelona 0.
+
+## Método completo e truncado (28/12/2026) — base de PREC-1
+- `scripts/medran.ts` usa o método completo da calculadora da NOAA (https://gml.noaa.gov/grad/solcalc/calcdetails.html) avaliado no instante do evento, e **trunca** os minutos en vez de redondealos.
+- Con iso, as 23 horas de Santiago comparadas (6/12/2026-28/3/2027) coinciden con timeanddate. O verificador atopou despois unha excepción: 21/2, solpor 19:12 calculado e 19:13 en timeanddate. Marxe real: 1 min. Se se redondea, moitas saen 1 min máis tarde (21/12: 9:01:42 → 9:02; timeanddate dá 9:01).
+- `src/lib/sol.ts` (fórmula abreviada + redondeo), fronte ao método completo tamén redondeado, 52 cidades × 365 días de 2026: diferenzas de ata 2 min no amencer e de ata 3 min no solpor (3 min en 395 de 18.980 solpores). A marxe declarada na web é «±1-2 min».
+- Días con amencer despois das 8:30 / 9:00 en Santiago: 2026, 114/32 (abreviada) e 115/32 (completa); 2027, 120/37 (completa). O salto de 2026 a 2027 vén das datas do cambio de hora (28/3 e 31/10 en 2027).
+
+## Autocompletado de Google, «cuándo empiezan a alargar los días» (consulta do 27/12/2026)
+- Variantes contadas esa noite: 10 e 7 en castelán, 1 en galego (ver `SEO.md`, fila 17). A lista literal non se gardou.

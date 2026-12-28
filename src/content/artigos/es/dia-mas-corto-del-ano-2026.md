@@ -2,7 +2,7 @@
 titulo: "Día más corto del año 2026: a qué hora amanece y anochece"
 entradilla: "El día más corto del año es el 21 de diciembre. En Galicia amanece hacia las 9:00 y anochece hacia las 18:00; en Girona y Barcelona el sol sale a las 8:13 y a las 8:14."
 data: 2026-12-07
-actualizado: 2026-12-18
+actualizado: 2026-12-28
 par: dia-mais-curto-2026
 orde: 11
 seccion: xeografia
@@ -62,7 +62,7 @@ En Santiago, según timeanddate, la puesta más temprana es a las [17:59, del 6 
 
 ![Gráfico de líneas: hora de amanecer y de atardecer en Santiago de Compostela del 1 de diciembre de 2026 al 31 de enero de 2027; la puesta más temprana cae a principios de diciembre y el amanecer más tardío a principios de enero](/img/santiago-inverno-es.svg)
 
-En la práctica, las tardes empiezan a alargarse antes del solsticio, mientras que el amanecer sigue retrasándose hasta principios de enero. Para quien va temprano al trabajo o al colegio, las mañanas más oscuras llegan en enero, como contamos en [el colegio a oscuras](/es/articulos/el-colegio-a-oscuras/).
+En la práctica, las tardes empiezan a alargarse antes del solsticio, mientras que el amanecer sigue retrasándose hasta principios de enero. Para quien va temprano al trabajo o al colegio, las mañanas más oscuras llegan en enero, como contamos en [el colegio a oscuras](/es/articulos/el-colegio-a-oscuras/). Cuánto se gana cada quincena, en [cuándo empiezan a alargarse los días](/es/articulos/cuando-empiezan-a-alargarse-los-dias/).
 
 ## ¿Y con la hora de Portugal?
 
