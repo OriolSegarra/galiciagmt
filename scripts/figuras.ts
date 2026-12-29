@@ -533,7 +533,38 @@ function catroHorarios(lang: L): string {
   return s + txt(m, H - 18, T.fonte, 13, MUTED) + '</svg>';
 }
 
+// ---------- Figura 13: minutos de luz gañados desde o solsticio, mañá e tarde (Santiago) ----------
+// Horas oficiais de timeanddate.com (decembro 2026 - febreiro 2027), en minutos: [día, amencer, solpor].
+const medra: [string, number, number][] = [
+  ['12-31', 544, 1089], ['01-15', 542, 1104], ['01-31', 530, 1125], ['02-15', 511, 1145], ['02-28', 492, 1161],
+];
+function medran(lang: L): string {
+  const T = {
+    gl: { t: 'Santiago: minutos de luz gañados desde o 21/12', man: 'Pola mañá', tar: 'Pola tarde', mes: { '12': 'decembro', '01': 'xaneiro', '02': 'febreiro' }, fonte: 'Datos: timeanddate.com, inverno 2026-2027. Restas propias.', desc: 'Gráfico: minutos de luz gañados en Santiago pola mañá e pola tarde desde o 21 de decembro de 2026' },
+    es: { t: 'Santiago: minutos de luz ganados desde el 21/12', man: 'Por la mañana', tar: 'Por la tarde', mes: { '12': 'diciembre', '01': 'enero', '02': 'febrero' }, fonte: 'Datos: timeanddate.com, invierno 2026-2027. Restas propias.', desc: 'Gráfico: minutos de luz ganados en Santiago por la mañana y por la tarde desde el 21 de diciembre de 2026' },
+  }[lang];
+  const W = 560, m = 20, top = 92, rowH = 88, H = top + medra.length * rowH + 34, zero = 60;
+  const K = (W - zero - 100) / 80;
+  const txt = (x: number, y: number, t: string, size: number, fill: string, extra = '') => `<text x="${x.toFixed(1)}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${esc(t)}</text>`;
+  let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.desc)}" ${FONT}>`;
+  s += `<rect width="${W}" height="${H}" fill="${PAPER}"/>` + txt(m, 34, T.t, 18, INK, 'font-weight="800"');
+  s += `<rect x="${m}" y="51" width="14" height="14" fill="${BLUE}"/>` + txt(m + 22, 64, T.man, 16, INK);
+  s += `<rect x="${m + 160}" y="51" width="14" height="14" fill="${SUN}"/>` + txt(m + 182, 64, T.tar, 16, INK);
+  medra.forEach(([d, a, p], i) => {
+    const y = top + i * rowH, [mm, dd] = d.split('-');
+    s += txt(m, y + 16, `${Number(dd)} de ${T.mes[mm as '12' | '01' | '02']}`, 16, INK, 'font-weight="700"');
+    ([[541 - a, BLUE], [p - 1082, SUN]] as [number, string][]).forEach(([v, cor], k) => {
+      const yy = y + 26 + k * 25;
+      s += `<rect x="${(zero + Math.min(0, v) * K).toFixed(1)}" y="${yy}" width="${(Math.abs(v) * K).toFixed(1)}" height="21" fill="${cor}"/>`;
+      s += txt(zero + Math.max(0, v) * K + 8, yy + 16, `${v > 0 ? '+' : '−'}${Math.abs(v)} min`, 16, INK, 'font-weight="700"');
+    });
+    s += `<line x1="${zero}" x2="${zero}" y1="${y + 24}" y2="${y + 74}" stroke="${INK}"/>`;
+  });
+  return s + txt(m, H - 14, T.fonte, 13, MUTED) + '</svg>';
+}
+
 for (const lang of ['gl', 'es'] as const) {
+  writeFileSync(`public/img/medran-os-dias-${lang}.svg`, medran(lang));
   writeFileSync(`public/img/luz-catro-horarios-${lang}.svg`, catroHorarios(lang));
   writeFileSync(`public/img/quen-decide-a-hora-${lang}.svg`, quenDecide(lang));
   writeFileSync(`public/img/hora-legal-espana-${lang}.svg`, historia(lang));
