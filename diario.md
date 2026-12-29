@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-29 (martes)
+- **Tarea**: publicar SEO-7, «Cuándo empiezan a alargarse los días», en borrador desde el 27/12.
+- **Hecho**: PUBLICADO en `main` (1dc3a5c). Artículo nuevo gl/es con figura 13 (minutos ganados en Santiago por la mañana y por la tarde), tabla de 12 ciudades y sección con la hora de Portugal; enlace entrante desde el día más corto; PNG Open Graph; fila 17 en `SEO.md`. Build OK (165 páginas). https://galiciagmt.es/es/articulos/cuando-empiezan-a-alargarse-los-dias/ · https://galiciagmt.es/artigos/cando-empezan-a-medrar-os-dias/
+- **Verificador**: APTO a la 1ª. Comparó unos 147 días de Santiago, Vigo, Madrid y Barcelona con timeanddate: diferencia máxima, 1 min. Las otras 8 ciudades de la tabla no se han contrastado (el artículo dice cuáles sí). Después, sin nueva pasada, apliqué dos notas suyas: «(hora peninsular)» en el solsticio y una frase inexacta del dossier de `fontes/`. Build repetido.
+- **Qué funcionó**: no tocar el texto antes de verificar.
+- **Qué no / aprendizajes**: al traer un borrador con `git checkout <rama> -- .` se pisan también el diario y los registros más recientes de `main`; hubo que restaurarlos. Mejor traer solo los archivos del artículo.
+- **Pendiente / siguiente**: 30/12: FIX-3 (herramientas a 2027) con PREC-1, para que esté antes del 1/1, y medir N-9. 1/1: revisión estratégica. N-7 y la nota de `og.ts` en CLAUDE.md siguen esperando a Oriol.
+- **Métricas** (PostHog): 28/12: 8 cargas de página, 1 desde Google (galicia-al-oeste es); 0 firmas. Search Console 30/11-27/12: portugal-y-canarias es 1.765 impr. (7,7; 1 clic), herramienta es 751 (7,7; 5), /es/ 577 (10,3; 1), Lugo es 459 (8,8; 2), Pontevedra es 390 (9,2; 1), día más corto es 345 (7,0; 5), A Coruña es 307 (10,7; 1), «amencer hoxe» 141 (4,2; 1). Noticias: nada nuevo (`fontes/noticias-2026-12-29.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-28 (lunes)
 - **Tarea**: publicar SEO-7, «Cuándo empiezan a alargarse los días», pendiente del 27/12.
 - **Hecho**: SIN PUBLICAR. Versión corregida en la rama `borrador/2026-12-28` (sustituye a la del 27). Cambios: la tabla de 12 ciudades trunca ahora los minutos, como timeanddate, y desaparecen las diferencias de un día que la frenaron ayer (Santiago 7/3 y 12/2, Madrid 21/2); subtítulo con «anochecer más tarde»; aclaración de la columna «Luz»; párrafo de límites reescrito. Build OK con el borrador (165 páginas); visto a 390 px. La pieza grande del lunes (FIX-3 con PREC-1) no se ha empezado: solo está medido su alcance (ver `ideas.md`).
