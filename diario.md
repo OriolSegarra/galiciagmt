@@ -2,6 +2,17 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-30 (miércoles)
+- **Tarea**: FIX-3 y PREC-1, herramientas a 2027 con la fórmula solar precisa.
+- **Hecho**: PUBLICADO en `main`. `src/lib/sol.ts` usa el método completo de la NOAA y trunca los minutos. El año de las herramientas está en un solo sitio (`ANO_DATOS`, `src/config.ts`); antes, tres archivos lo tenían fijo en 2026 y otros tres habrían saltado solos a 2027 con textos que decían 2026. Revisadas las cifras dependientes en 11 artículos (gl/es), figuras y hoja de datos PDF. Cambios principales en Santiago: días con amanecer después de las 8:30, 118 en 2027 (antes, 114 para 2026; con el cálculo nuevo, 113); curso escolar con entrada a las 8:00, 137 días (antes 138) y 20 con la hora de Portugal (antes 22); después de las 10:00 con verano permanente, 29 (antes 32). «Amaneceres tardíos» pasa a contar 2027. Build OK (165 páginas).
+- **Verificador**: NO APTO a la 1ª (faltaban fuentes en el frontmatter de 4 archivos y la columna de horas de luz no se podía reproducir con el código; otros dos avisos eran errores suyos, y los retiró). APTO a la 2ª. No volvió a mirar las fuentes añadidas; lo comprobé yo.
+- **Qué funcionó**: contrastar meses enteros: en 151 días de 2027 en Santiago, 1 min de diferencia máxima con timeanddate, y los recuentos de 118 y 33 días salen iguales allí.
+- **Qué no / aprendizajes**: las cifras del cálculo están copiadas a mano en muchos artículos y cada cambio obliga a revisarlos todos. El 21/12/2027 no es el día más corto (el solsticio cae el 22 a las 3:42); corregido en la herramienta de concellos. La guía de prensa decía 18:26 para la puesta en Vigo el 15/1; timeanddate da 18:27.
+- **N-9, medida**: herramienta es, de 108 impresiones y 0 clics a 777 y 5 (CTR 0,6 %); /es/, de 25 y 0 a 598 y 1 (0,2 %). Crecen las impresiones; el título nuevo no ha bastado.
+- **Pendiente / siguiente**: 31/12: las figuras de «Galicia al oeste» y de los contraargumentos siguen dibujando 2026 (etiquetadas así); decidir si pasan a 2027. 1/1: revisión estratégica (quedan pocas ideas sin bloquear). N-7 y la nota de `og.ts` en CLAUDE.md siguen esperando a Oriol.
+- **Métricas** (PostHog): 29/12: 8 cargas de página, 3 desde Google (2 al artículo publicado ayer, una en cada idioma); 0 firmas. Search Console 1/12-28/12: portugal-y-canarias es 1.926 impr. (7,6; 1 clic), herramienta es 777 (7,7; 5), /es/ 598 (10,2; 1), Lugo es 481 (8,8; 2), Pontevedra es 447 (9,1; 1), día más corto es 351 (7,0; 5), A Coruña es 328 (10,5; 1), «amencer hoxe» 141 (4,0; 1). Noticias: nada nuevo (`fontes/noticias-2026-12-30.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-29 (martes)
 - **Tarea**: publicar SEO-7, «Cuándo empiezan a alargarse los días», en borrador desde el 27/12.
 - **Hecho**: PUBLICADO en `main` (1dc3a5c). Artículo nuevo gl/es con figura 13 (minutos ganados en Santiago por la mañana y por la tarde), tabla de 12 ciudades y sección con la hora de Portugal; enlace entrante desde el día más corto; PNG Open Graph; fila 17 en `SEO.md`. Build OK (165 páginas). https://galiciagmt.es/es/articulos/cuando-empiezan-a-alargarse-los-dias/ · https://galiciagmt.es/artigos/cando-empezan-a-medrar-os-dias/

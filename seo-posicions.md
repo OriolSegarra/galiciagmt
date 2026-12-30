@@ -40,3 +40,11 @@ Por página: portugal-y-canarias es 959 impr. (8,3; 0 clics), herramienta es 513
 
 ## 2026-12-28 (lunes) — Search Console 29/11-26/12
 Por página: portugal-y-canarias es 1.638 impr. (7,7; 1 clic), herramienta es 728 (7,6; 5), /es/ 557 (10,3; 1), Lugo es 426 (8,8; 2), Pontevedra es 353 (9,2; 1), día más corto es 335 (7,0; 5), A Coruña es 291 (10,8; 1), galicia-al-oeste es 239 (6,0; 0), herramienta gl 159 (6,0; 1), 1940 es 112 (7,7; 2), Vigo es 91 (11,6; 0). Por consulta: «amencer hoxe» 134 impr. (4,5; 1 clic), «a q hora amanece en galicia» 25 (6,7), «a que hora amanece» 25 (9,8), «a que hora amanece en galicia» 22 (9,7), «a que hora anochece en galicia» 20 (10,9), «a que hora anochece en lugo» 13 (10,1), «… amanece pontevedra» 12 (10,2). Lectura: Lugo y Pontevedra crecen mucho (267 → 426; 131 → 353) y aparecen las consultas de «anochece», que SEO-5 y SEO-6 ya responden. Sin medición Firecrawl esta noche (prioridad al borrador).
+
+## 2026-12-30 — Medición de N-9 (títulos y meta descriptions nuevos desde el 2/12)
+| Página | Antes (1/11-28/11) | Después (1/12-28/12) |
+|---|---|---|
+| `/es/herramientas/amanecer/` | 108 impr., pos. 7,7, 0 clics | 777 impr., pos. 7,7, 5 clics (CTR 0,6 %) |
+| `/es/` | 25 impr., pos. 6,4, 0 clics | 598 impr., pos. 10,2, 1 clic (CTR 0,2 %) |
+
+Lectura: los clics suben porque suben las impresiones (temporada del solsticio y más consultas), con la misma posición en la herramienta. El CTR sigue por debajo del 1 %, así que el cambio de snippet no ha bastado y no se puede separar su efecto del de la temporada. En la herramienta, además, el contenido cambió el 25/12 (SEO-5). Lo que falta es subir de la posición 7-8.
