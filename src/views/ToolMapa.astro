@@ -8,6 +8,7 @@ import { webAppSchema } from '../lib/schema';
 import Fontes from '../components/Fontes.astro';
 import Cta from '../components/Cta.astro';
 import { articleUrl, r, type Lang } from '../i18n/ui';
+import { ANO_DATOS } from '../config';
 import { cidades, WIKIDATA_SRC } from '../data/cidades';
 import { diasDespoisDe, solpor, hhmm, type Escenario } from '../lib/sol';
 import contorno from '../data/contorno.json';
@@ -17,7 +18,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 
-const ANO = new Date().getUTCFullYear();
+const ANO = ANO_DATOS;
 const LIMIAR = 510; // 8:30, limiar ilustrativo
 const PASO = 0.15; // graos da cuadrícula
 const CORR = Math.cos((40 * Math.PI) / 180);
@@ -110,7 +111,7 @@ const c = {
   gl: {
     kicker: 'Ferramenta',
     h1: 'Mapa: días ao ano con amencer despois das 8:30',
-    lede: 'Tres mapas de España co mesmo criterio e a mesma escala: cantos días de 2026 sae o sol despois das 8:30 segundo a hora oficial.',
+    lede: 'Tres mapas de España co mesmo criterio e a mesma escala: cantos días de 2027 sae o sol despois das 8:30 segundo a hora oficial.',
     titular: (a: number, b: number, s: number, g: number) =>
       `En Vigo o sol sae despois das 8:30 ${a} días ao ano co horario actual e ${b} coa hora de Portugal. En Xirona, ${g} co horario actual.`,
     escs: {
@@ -148,7 +149,7 @@ const c = {
   es: {
     kicker: 'Herramienta',
     h1: 'Mapa: días al año con amanecer después de las 8:30',
-    lede: 'Tres mapas de España con el mismo criterio y la misma escala: cuántos días de 2026 sale el sol después de las 8:30 según la hora oficial.',
+    lede: 'Tres mapas de España con el mismo criterio y la misma escala: cuántos días de 2027 sale el sol después de las 8:30 según la hora oficial.',
     titular: (a: number, b: number, s: number, g: number) =>
       `En Vigo el sol sale después de las 8:30 ${a} días al año con el horario actual y ${b} con la hora de Portugal. En Girona, ${g} con el horario actual.`,
     escs: {
@@ -187,8 +188,8 @@ const c = {
 
 const fontes = [
   {
-    titulo: 'NOAA — General Solar Position Calculations',
-    url: 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF',
+    titulo: 'NOAA — Solar Calculation Details',
+    url: 'https://gml.noaa.gov/grad/solcalc/calcdetails.html',
     dato: lang === 'gl' ? 'Ecuacións de amencer e solpor (cénit 90,833°)' : 'Ecuaciones de amanecer y puesta de sol (cénit 90,833°)',
   },
   {
@@ -214,7 +215,7 @@ const fontes = [
   {
     titulo: 'timeanddate.com — Lisboa, decembro 2026',
     url: 'https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026',
-    dato: lang === 'gl' ? 'Validación: 21/12 amence ás 7:50 (o cálculo dá 7:51)' : 'Validación: 21/12 amanece a las 7:50 (el cálculo da 7:51)',
+    dato: lang === 'gl' ? 'Validación: 21/12 amence ás 7:50 (o cálculo dá 7:50)' : 'Validación: 21/12 amanece a las 7:50 (el cálculo da 7:50)',
   },
 ];
 

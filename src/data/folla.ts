@@ -8,7 +8,7 @@
 
 export const FONTES = {
   wiki: 'https://en.wikipedia.org/wiki/Santiago_de_Compostela',
-  noaa: 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF',
+  noaa: 'https://gml.noaa.gov/grad/solcalc/calcdetails.html',
   wikidata: 'https://www.wikidata.org/wiki/Property:P625',
   tadScq: 'https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026',
   tadLis: 'https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026',
@@ -75,11 +75,11 @@ export const folla: Record<'gl' | 'es', Folla> = {
         f: ['orde1940', 'rd2002'],
       },
       {
-        t: 'No curso 2026-27 (204 días de luns a venres), cunha entrada ás 8:00 o sol sae despois da entrada 138 días en Santiago co horario actual e 22 coa hora de Lisboa (cálculo propio).',
+        t: 'No curso 2026-27 (204 días de luns a venres), cunha entrada ás 8:00 o sol sae despois da entrada 137 días en Santiago co horario actual e 20 coa hora de Lisboa (cálculo propio).',
         f: ['colexioGl'],
       },
       {
-        t: 'Co verán permanente (UTC+2), o sol sairía en Santiago despois das 10:00 durante 32 días do ano, como moi tarde ás 10:05 (cálculo propio).',
+        t: 'Co verán permanente (UTC+2), o sol sairía en Santiago despois das 10:00 durante 29 días do ano, como moi tarde ás 10:05 (cálculo propio).',
         f: ['outubroGl'],
       },
       {
@@ -148,11 +148,11 @@ export const folla: Record<'gl' | 'es', Folla> = {
         f: ['orde1940', 'rd2002'],
       },
       {
-        t: 'En el curso 2026-27 (204 días de lunes a viernes), con entrada a las 8:00 el sol sale después de la entrada 138 días en Santiago con el horario actual y 22 con la hora de Lisboa (cálculo propio).',
+        t: 'En el curso 2026-27 (204 días de lunes a viernes), con entrada a las 8:00 el sol sale después de la entrada 137 días en Santiago con el horario actual y 20 con la hora de Lisboa (cálculo propio).',
         f: ['colexioEs'],
       },
       {
-        t: 'Con el verano permanente (UTC+2), el sol saldría en Santiago después de las 10:00 durante 32 días del año, como muy tarde a las 10:05 (cálculo propio).',
+        t: 'Con el verano permanente (UTC+2), el sol saldría en Santiago después de las 10:00 durante 29 días del año, como muy tarde a las 10:05 (cálculo propio).',
         f: ['octubreEs'],
       },
       {

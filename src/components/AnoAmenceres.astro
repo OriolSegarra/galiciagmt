@@ -5,12 +5,13 @@
 */
 import { cidades } from '../data/cidades';
 import type { Lang } from '../i18n/ui';
+import { ANO_DATOS } from '../config';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
-const ANO = new Date().getUTCFullYear();
+const ANO = ANO_DATOS;
 
 const t = {
   gl: {

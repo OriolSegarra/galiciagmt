@@ -2,7 +2,7 @@
 titulo: "Franco e o cambio de hora de 1940: por que nunca se desfixo"
 entradilla: "En marzo de 1940, co Goberno de Franco, unha orde adiantou o reloxo unha hora para ir de acordo con outros países europeos. Era provisional e nunca se desfixo."
 data: 2026-09-27
-actualizado: 2026-12-20
+actualizado: 2026-12-30
 par: historia
 orde: 2
 seccion: historia
@@ -32,7 +32,7 @@ fontes:
     url: "https://elpais.com/sociedad/2025-10-24/geopolitica-del-cambio-de-hora-una-economia-desincronizada-y-otros-temores-para-no-abolirlo-en-la-ue.html"
     dato: "Franco adiantou a hora española para sincronizala coa Alemaña nazi"
   - titulo: "Cálculo propio de amenceres e solpores (algoritmo NOAA, src/lib/sol.ts)"
-    url: "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+    url: "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
     dato: "Horas de saída e posta do sol o 21/12/2026 e o 21/6/2026 en cinco cidades galegas e Barcelona"
 ---
 
@@ -88,12 +88,12 @@ Un exemplo co mesmo día do ano: así se verían o amencer e o solpor coa hora d
 
 | Cidade | Hora de antes de 1940 | Hoxe (UTC+1) |
 |---|---|---|
-| A Coruña | 8:03 · 17:00 | 9:03 · 18:00 |
+| A Coruña | 8:02 · 17:00 | 9:02 · 18:00 |
 | Santiago | 8:01 · 17:02 | 9:01 · 18:02 |
 | Vigo | 8:00 · 17:05 | 9:00 · 18:05 |
 | Lugo | 7:58 · 16:58 | 8:58 · 17:58 |
-| Ourense | 7:57 · 17:02 | 8:57 · 18:02 |
-| Barcelona | 7:14 · 16:25 | 8:14 · 17:25 |
+| Ourense | 7:57 · 17:01 | 8:57 · 18:01 |
+| Barcelona | 7:13 · 16:24 | 8:13 · 17:24 |
 
 **21 de xuño de 2026** (saída · posta do sol)
 
@@ -106,7 +106,7 @@ Un exemplo co mesmo día do ano: así se verían o amencer e o solpor coa hora d
 | Ourense | 4:54 · 20:11 | 6:54 · 22:11 |
 | Barcelona | 4:17 · 19:28 | 6:17 · 21:28 |
 
-Cálculo propio co [algoritmo da NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) e as coordenadas de Wikidata de cada cidade. Antes de 1940 algúns veráns tiñan unha hora de adianto; a táboa usa UTC+0 todo o ano para comparar coa hora base.
+Cálculo propio co [algoritmo da NOAA](https://gml.noaa.gov/grad/solcalc/calcdetails.html) e as coordenadas de Wikidata de cada cidade. Antes de 1940 algúns veráns tiñan unha hora de adianto; a táboa usa UTC+0 todo o ano para comparar coa hora base.
 
 A táboa de xuño ensina tamén o límite do argumento: volver tal cal á hora de antes de 1940 faría saír o sol antes das 5:00 en pleno verán. O que se propón nesta web é outra cousa, a hora de Portugal, que mantén o horario de verán: en Santiago, o 21 de xuño o sol sairía ás 5:55 e poríase ás 21:16. Podes comparar calquera día e cidade na [ferramenta de amenceres](/ferramentas/amencer/).
 

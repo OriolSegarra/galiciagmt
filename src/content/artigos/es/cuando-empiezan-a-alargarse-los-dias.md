@@ -2,6 +2,7 @@
 titulo: "Cuándo empiezan a alargarse los días en España y Galicia"
 entradilla: "Las tardes, desde mediados de diciembre; el día entero, desde el solsticio del 21; las mañanas, desde la primera semana de enero. Cuánto crecen en Santiago."
 data: 2026-12-29
+actualizado: 2026-12-30
 par: medran-os-dias
 orde: 12
 seccion: xeografia
@@ -21,6 +22,15 @@ fontes:
   - titulo: "Observatorio Astronómico Nacional (OAN), Información astronómica para 2026"
     url: "https://www.oan.es/servidorEfem/"
     dato: "Solsticio de invierno el 21 de diciembre de 2026, a las 21:50:06"
+  - titulo: "timeanddate.com, Vigo, marzo de 2027"
+    url: "https://www.timeanddate.com/sun/spain/vigo?month=3&year=2027"
+    dato: "Amanecer y puesta de cada día, para contrastar nuestro cálculo"
+  - titulo: "timeanddate.com, Madrid, febrero de 2027"
+    url: "https://www.timeanddate.com/sun/spain/madrid?month=2&year=2027"
+    dato: "Amanecer y puesta de cada día, para contrastar nuestro cálculo"
+  - titulo: "timeanddate.com, Barcelona, febrero de 2027"
+    url: "https://www.timeanddate.com/sun/spain/barcelona?month=2&year=2027"
+    dato: "Amanecer y puesta de cada día, para contrastar nuestro cálculo"
   - titulo: "NOAA, detalles del cálculo de la calculadora solar (base de la tabla de ciudades)"
     url: "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
     dato: "Amanecer y puesta de cada día del invierno 2026-2027 en 12 ciudades, con la hora oficial actual; cálculo propio, contrastado con timeanddate en Santiago, Vigo, Madrid y Barcelona (diferencia máxima en las horas comprobadas: 1 min)"
@@ -86,4 +96,4 @@ Las tres fechas serían las mismas, porque dependen del sol y no del reloj. Camb
 
 ## Lo que hay que tener en cuenta
 
-Las horas de la tabla de ciudades son un cálculo nuestro. Las hemos comprobado con timeanddate en Santiago, [Vigo](https://www.timeanddate.com/sun/spain/vigo?month=3&year=2027), [Madrid](https://www.timeanddate.com/sun/spain/madrid?month=2&year=2027) y [Barcelona](https://www.timeanddate.com/sun/spain/barcelona?month=2&year=2027): la diferencia máxima que hemos encontrado es de un minuto, suficiente para mover una fecha un día. Nuestra herramienta de amaneceres usa una fórmula más sencilla y puede dar algún minuto de diferencia con esta tabla. Valen para el centro de cada ciudad y un horizonte llano; con un monte delante, el sol tarda más en verse. Para saber la hora de hoy en tu ciudad, usa la [herramienta de amaneceres](/es/herramientas/amanecer/). La tabla de las 52 ciudades el día del solsticio está en [el día más corto del año](/es/articulos/dia-mas-corto-del-ano-2026/), y el efecto de las mañanas de enero en la escuela, en [el colegio a oscuras](/es/articulos/el-colegio-a-oscuras/).
+Las horas de la tabla de ciudades son un cálculo nuestro. Las hemos comprobado con timeanddate en Santiago, [Vigo](https://www.timeanddate.com/sun/spain/vigo?month=3&year=2027), [Madrid](https://www.timeanddate.com/sun/spain/madrid?month=2&year=2027) y [Barcelona](https://www.timeanddate.com/sun/spain/barcelona?month=2&year=2027): la diferencia máxima que hemos encontrado es de un minuto, suficiente para mover una fecha un día. Nuestra herramienta de amaneceres usa el mismo cálculo. Valen para el centro de cada ciudad y un horizonte llano; con un monte delante, el sol tarda más en verse. Para saber la hora de hoy en tu ciudad, usa la [herramienta de amaneceres](/es/herramientas/amanecer/). La tabla de las 52 ciudades el día del solsticio está en [el día más corto del año](/es/articulos/dia-mas-corto-del-ano-2026/), y el efecto de las mañanas de enero en la escuela, en [el colegio a oscuras](/es/articulos/el-colegio-a-oscuras/).

@@ -34,3 +34,13 @@
 
 ## Autocompletado de Google, «cuándo empiezan a alargar los días» (consulta do 27/12/2026)
 - Variantes contadas esa noite: 10 e 7 en castelán, 1 en galego (ver `SEO.md`, fila 17). A lista literal non se gardou.
+
+## PREC-1 e FIX-3 aplicados (30/12/2026)
+- `src/lib/sol.ts` usa agora o método completo ([Calculation Details](https://gml.noaa.gov/grad/solcalc/calcdetails.html): ecuacións de Meeus, 0,833° de refracción, «theoretically accurate to within a minute» entre ±72° de latitude) e devolve minutos enteiros truncados. As seccións de arriba sobre a fórmula abreviada quedan como historial.
+- Validación: Santiago, 151 días de 2027 (xaneiro, febreiro, outubro, novembro e decembro) fronte a timeanddate.com. Amencer: 148 iguais e 3 con 1 min menos. Solpor: 140 iguais e 11 con 1 min menos. Lisboa 21/12/2026: 7:50 nos dous.
+- Recontos de 2027 en Santiago: 118 días con amencer despois das 8:30 (desde as 8:31) e 33 despois das 9:00; sumando os días en timeanddate saen os mesmos.
+- Os recontos fanse agora sobre a hora truncada (desde as 8:31), non sobre os segundos: por iso 2026 dá 113 en Santiago e non 115 nin 114.
+- O ano das ferramentas está en `ANO_DATOS` (`src/config.ts`), fixo.
+- Solsticio de decembro de 2027: 22/12 ás 3:42, hora peninsular ([timeanddate](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2027)); por iso as ferramentas xa non chaman «o día máis curto» ao 21/12/2027.
+- Co verán permanente, Santiago tería 29 días con amencer despois das 10:00, tanto en 2026 como en 2027 (os 33 de 2027 son os de despois das 9:00 co horario actual, que inclúen catro de outubro).
+- `minutosDeLuz` dá a duración do día contando os segundos; é a columna «Horas de luz» da táboa das 52 cidades.

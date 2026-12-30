@@ -336,8 +336,8 @@ function solporAnual(lang: L): string {
 // ---------- Figura 9: calendario dos amenceres despois das 8:30 e das 9:00 en dez cidades ----------
 function amencerTardio(lang: L): string {
   const T = {
-    gl: { t: 'Días de 2026 nos que o sol sae tarde', a: 'Entre as 8:30 e as 9:00', b: 'Despois das 9:00', d: 'días', meses: ['X', 'F', 'M', 'A', 'M', 'X', 'X', 'A', 'S', 'O', 'N', 'D'], nota: 'Coa hora de Portugal, ningunha das dez cidades tería un só día marcado.', fonte: 'Cálculo propio (método NOAA, ±1-2 min), hora oficial actual co horario de verán da UE. Coordenadas: Wikidata.', desc: 'Gráfico: para dez cidades de oeste a leste, os días de 2026 nos que o sol sae despois das 8:30 e despois das 9:00 coa hora oficial actual; as cidades galegas acumulan máis de cen días entre outubro e febreiro, Barcelona, Valencia e Palma ningún' },
-    es: { t: 'Días de 2026 en los que el sol sale tarde', a: 'Entre las 8:30 y las 9:00', b: 'Después de las 9:00', d: 'días', meses: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], nota: 'Con la hora de Portugal, ninguna de las diez ciudades tendría un solo día marcado.', fonte: 'Cálculo propio (método NOAA, ±1-2 min), hora oficial actual con el horario de verano de la UE. Coordenadas: Wikidata.', desc: 'Gráfico: para diez ciudades de oeste a este, los días de 2026 en los que el sol sale después de las 8:30 y después de las 9:00 con la hora oficial actual; las ciudades gallegas acumulan más de cien días entre octubre y febrero, Barcelona, Valencia y Palma ninguno' },
+    gl: { t: 'Días de 2027 nos que o sol sae tarde', a: 'Entre as 8:30 e as 9:00', b: 'Despois das 9:00', d: 'días', meses: ['X', 'F', 'M', 'A', 'M', 'X', 'X', 'A', 'S', 'O', 'N', 'D'], nota: 'Coa hora de Portugal, ningunha das dez cidades tería un só día marcado.', fonte: 'Cálculo propio (método NOAA, ±1-2 min), hora oficial actual co horario de verán da UE. Coordenadas: Wikidata.', desc: 'Gráfico: para dez cidades de oeste a leste, os días de 2027 nos que o sol sae despois das 8:30 e despois das 9:00 coa hora oficial actual; as cidades galegas acumulan máis de cen días entre outubro e febreiro, Barcelona, Valencia e Palma ningún' },
+    es: { t: 'Días de 2027 en los que el sol sale tarde', a: 'Entre las 8:30 y las 9:00', b: 'Después de las 9:00', d: 'días', meses: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], nota: 'Con la hora de Portugal, ninguna de las diez ciudades tendría un solo día marcado.', fonte: 'Cálculo propio (método NOAA, ±1-2 min), hora oficial actual con el horario de verano de la UE. Coordenadas: Wikidata.', desc: 'Gráfico: para diez ciudades de oeste a este, los días de 2027 en los que el sol sale después de las 8:30 y después de las 9:00 con la hora oficial actual; las ciudades gallegas acumulan más de cien días entre octubre y febrero, Barcelona, Valencia y Palma ninguno' },
   }[lang];
   const lista = ['Vigo', 'Santiago', 'A Coruña', 'Ourense', 'Lugo', 'Sevilla', 'Madrid', 'Valencia', 'Barcelona', 'Palma'];
   const W = 760, l = 110, r = 70, top = 104, fila = 30, alto = 18;
@@ -359,7 +359,7 @@ function amencerTardio(lang: L): string {
     const y = top + k * fila;
     // nivel de cada día: 0 antes das 8:30, 1 despois das 8:30, 2 despois das 9:00; os días seguidos co mesmo nivel van nun só rectángulo
     const nivel = Array.from({ length: 365 }, (_, i) => {
-      const m = amencer(new Date(Date.UTC(2026, 0, 1 + i, 12)), c.lat, c.lon, 'actual');
+      const m = amencer(new Date(Date.UTC(2027, 0, 1 + i, 12)), c.lat, c.lon, 'actual');
       return m > 540 ? 2 : m > 510 ? 1 : 0;
     });
     const n830 = nivel.filter((v) => v > 0).length;

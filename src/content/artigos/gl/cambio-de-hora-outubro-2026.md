@@ -2,7 +2,7 @@
 titulo: "Cambio de hora en Galicia: por que atrasar o reloxo en outubro non basta"
 entradilla: "O 25 de outubro de 2026 rematou o horario de verán e o próximo cambio é o 28 de marzo de 2027. España propuxo á UE eliminar o cambio, pero non hai decisión nin prazo, e o verán permanente sería o peor escenario para Galicia."
 data: 2026-09-28
-actualizado: 2026-12-09
+actualizado: 2026-12-30
 par: cambio-hora-2026
 orde: 0
 seccion: actualidade
@@ -55,7 +55,7 @@ Fixemos o cálculo nós mesmos, co mesmo método (o algoritmo solar da NOAA) que
 | Hora actual (CET, UTC+1) | 9:01 | 9:05 |
 | Con verán permanente (UTC+2) | 10:01 | 10:05 |
 
-O gráfico mostra o ano completo en tres horarios: o actual, o inverno fixo todo o ano e o verán permanente. Co verán permanente, segundo o noso cálculo, en Santiago o sol sairía despois das 10:00 durante 32 días do ano e o máis tarde ás 10:05; co horario actual, ningún día.
+O gráfico mostra o ano completo en tres horarios: o actual, o inverno fixo todo o ano e o verán permanente. Co verán permanente, segundo o noso cálculo, en Santiago o sol sairía despois das 10:00 durante 29 días do ano e o máis tarde ás 10:05; co horario actual, ningún día.
 
 ![Gráfico: hora do amencer en Santiago cada día de 2026 co horario actual, co inverno fixo (UTC+1) e co verán permanente (UTC+2)](/img/amencer-santiago-tres-horarios-gl.svg)
 

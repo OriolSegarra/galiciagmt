@@ -6,6 +6,7 @@ import AmencerEspana from '../components/AmencerEspana.astro';
 import Fontes from '../components/Fontes.astro';
 import Cta from '../components/Cta.astro';
 import { articleUrl, r, type Lang } from '../i18n/ui';
+import { ANO_DATOS } from '../config';
 import { WIKIDATA_SRC, cidades, slugCidade } from '../data/cidades';
 import { amencer, solpor, hhmm } from '../lib/sol';
 import { fraseHoxe, hoxeGalicia } from '../lib/hoxe';
@@ -31,7 +32,7 @@ const c = {
     ],
     methodH: 'Método',
     method:
-      'Os amenceres calcúlanse no teu navegador coas ecuacións de posición solar da NOAA (cénit de 90,833°, que inclúe refracción e tamaño do disco solar). Contrastámolos con timeanddate.com para o 21 de decembro: en Santiago, 9:01 nos dous casos; en Lisboa, 7:51 no noso cálculo e 7:50 en timeanddate.com. O horario de verán aplícase do último domingo de marzo ao último de outubro, como fixa o Real Decreto 236/2002. As coordenadas das cidades proceden de Wikidata. Canarias non aparece porque xa ten unha hora menos ca Península.',
+      'Os amenceres calcúlanse no teu navegador coas ecuacións de posición solar da NOAA (cénit de 90,833°, que inclúe refracción e tamaño do disco solar). Contrastámolos con timeanddate.com para o 21 de decembro: en Santiago, 9:01, e en Lisboa, 7:50, nos dous casos. O horario de verán aplícase do último domingo de marzo ao último de outubro, como fixa o Real Decreto 236/2002. As coordenadas das cidades proceden de Wikidata. Canarias non aparece porque xa ten unha hora menos ca Península.',
     related: 'Para entender por que pasa isto',
     relatedLink: 'Galicia está ao oeste de Greenwich',
     relatedSlug: 'galicia-ao-oeste-de-greenwich',
@@ -63,7 +64,7 @@ const c = {
     ],
     methodH: 'Método',
     method:
-      'Los amaneceres se calculan en tu navegador con las ecuaciones de posición solar de la NOAA (cénit de 90,833°, que incluye refracción y tamaño del disco solar). Los hemos contrastado con timeanddate.com para el 21 de diciembre: en Santiago, 9:01 en los dos casos; en Lisboa, 7:51 en nuestro cálculo y 7:50 en timeanddate.com. El horario de verano se aplica del último domingo de marzo al último de octubre, como fija el Real Decreto 236/2002. Las coordenadas de las ciudades proceden de Wikidata. Canarias no aparece porque ya tiene una hora menos que la Península.',
+      'Los amaneceres se calculan en tu navegador con las ecuaciones de posición solar de la NOAA (cénit de 90,833°, que incluye refracción y tamaño del disco solar). Los hemos contrastado con timeanddate.com para el 21 de diciembre: en Santiago, 9:01, y en Lisboa, 7:50, en los dos casos. El horario de verano se aplica del último domingo de marzo al último de octubre, como fija el Real Decreto 236/2002. Las coordenadas de las ciudades proceden de Wikidata. Canarias no aparece porque ya tiene una hora menos que la Península.',
     related: 'Para entender por qué pasa esto',
     relatedLink: 'Galicia está al oeste de Greenwich',
     relatedSlug: 'galicia-al-oeste-de-greenwich',
@@ -82,8 +83,8 @@ const c = {
   },
 }[lang];
 
-// Táboa "A que hora amence en Galicia": cálculo propio en build con sol.ts (2026, hora oficial actual)
-const ANO = 2026;
+// Táboa "A que hora amence en Galicia": cálculo propio en build con sol.ts (ANO_DATOS, hora oficial actual)
+const ANO = ANO_DATOS;
 const datasT: [number, number][] = [[11, 21], [2, 20], [5, 21], [8, 22]];
 const mesesT = lang === 'gl' ? ['xan', 'feb', 'mar', 'abr', 'mai', 'xuñ', 'xul', 'ago', 'set', 'out', 'nov', 'dec'] : ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
 const dia = (m: number, d: number) => new Date(Date.UTC(ANO, m, d, 12));
@@ -115,16 +116,16 @@ const decMin = galT.find((f) => f.vals[0] === Math.min(...dec))!;
 const decMax = galT.find((f) => f.vals[0] === Math.max(...dec))!;
 const bcn = refT.find((f) => f.cid.es === 'Barcelona')!;
 
-// Inverno (21/12/2026-20/3/2027) e solpor, para as buscas "en inverno" e "a que hora anoitece"
+// Inverno que remata en ANO (21/12-20/3) e solpor, para as buscas "en inverno" e "a que hora anoitece"
 const rango = (f: typeof amencer, datas: Date[]) => {
   const v = cidades.filter((x) => x.galicia).flatMap((x) => datas.map((d) => ({ v: f(d, x.lat, x.lon, 'actual'), d, nome: lang === 'gl' ? x.gl : x.es })));
   return { min: v.reduce((a, b) => (b.v < a.v ? b : a)), max: v.reduce((a, b) => (b.v > a.v ? b : a)) };
 };
-const inverno = rango(amencer, Array.from({ length: 90 }, (_, i) => dia(11, 21 + i)));
+const inverno = rango(amencer, Array.from({ length: 90 }, (_, i) => new Date(Date.UTC(ANO - 1, 11, 21 + i, 12))));
 const posta = rango(solpor, Array.from({ length: 365 }, (_, i) => dia(0, 1 + i)));
 const hoxeTxt = fraseHoxe(hoxeGalicia(), cidades.filter((x) => x.galicia).map((x) => ({ nome: lang === 'gl' ? x.gl : x.es, lat: x.lat, lon: x.lon })), lang);
 
-const NOAA = 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF';
+const NOAA = 'https://gml.noaa.gov/grad/solcalc/calcdetails.html';
 const TAD = 'https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026';
 const g = {
   gl: {
@@ -161,8 +162,8 @@ const metaDesc =
 
 const fontes = [
   {
-    titulo: 'NOAA — General Solar Position Calculations',
-    url: 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF',
+    titulo: 'NOAA — Solar Calculation Details',
+    url: 'https://gml.noaa.gov/grad/solcalc/calcdetails.html',
     dato: lang === 'gl' ? 'Ecuacións de amencer e solpor (cénit 90,833°)' : 'Ecuaciones de amanecer y puesta de sol (cénit 90,833°)',
   },
   {
@@ -183,7 +184,7 @@ const fontes = [
   {
     titulo: 'timeanddate.com — Lisboa, decembro 2026',
     url: 'https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026',
-    dato: lang === 'gl' ? 'Validación: 21/12 amence ás 7:50 (o cálculo dá 7:51)' : 'Validación: 21/12 amanece a las 7:50 (el cálculo da 7:51)',
+    dato: lang === 'gl' ? 'Validación: 21/12 amence ás 7:50 (o cálculo dá 7:50)' : 'Validación: 21/12 amanece a las 7:50 (el cálculo da 7:50)',
   },
 ];
 ---
@@ -226,7 +227,7 @@ const fontes = [
           </tbody>
         </table>
       </div>
-      <p class="tnota">{g.notaA}<a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">{g.notaL}</a>{g.notaB}</p>
+      <p class="tnota">{g.notaA}<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">{g.notaL}</a>{g.notaB}</p>
       <p class="concello"><a href={r(lang, 'concello')}>{c.concello} →</a></p>
       <p class="concello"><a href={articleUrl(lang, c.curtoSlug)}>{c.curto} →</a></p>
     </section>

@@ -1,8 +1,8 @@
 ---
 titulo: "Día más corto del año 2026: a qué hora amanece y anochece"
-entradilla: "El día más corto del año es el 21 de diciembre. En Galicia amanece hacia las 9:00 y anochece hacia las 18:00; en Girona y Barcelona el sol sale a las 8:13 y a las 8:14."
+entradilla: "El día más corto del año es el 21 de diciembre. En Galicia amanece hacia las 9:00 y anochece hacia las 18:00; en Girona y Barcelona el sol sale a las 8:13."
 data: 2026-12-07
-actualizado: 2026-12-29
+actualizado: 2026-12-30
 par: dia-mais-curto-2026
 orde: 11
 seccion: xeografia
@@ -23,14 +23,14 @@ fontes:
     url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=1&year=2027"
     dato: "El amanecer más tardío, a las 9:05, del 1 al 6 de enero de 2027"
   - titulo: "Método NOAA de ecuaciones solares (base del cálculo propio, src/lib/sol.ts)"
-    url: "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+    url: "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
     dato: "Amanecer, atardecer, horas de luz y mediodía solar del 21/12/2026 en 52 ciudades, con la hora oficial actual; precisión de ±1-2 min"
   - titulo: "Wikidata, propiedad P625 (coordenadas de las ciudades usadas en el cálculo)"
     url: "https://www.wikidata.org/wiki/Property:P625"
     dato: "Coordenadas tomadas de Wikidata (propiedad P625, CC0) y recogidas en src/data/cidades.ts"
 ---
 
-El solsticio de invierno cae el lunes [21 de diciembre de 2026 a las 21:50 hora peninsular](https://www.oan.es/servidorEfem/), según el Observatorio Astronómico Nacional (OAN). Ese es el día con menos horas de luz del año. Pero la hora a la que amanece y anochece cambia mucho de este a oeste: en Santiago el sol sale a las [9:01 y se pone a las 18:02](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026), mientras que en Girona sale a las 8:13 y se pone a las 17:20, según nuestro cálculo con el [método NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) y coordenadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625).
+El solsticio de invierno cae el lunes [21 de diciembre de 2026 a las 21:50 hora peninsular](https://www.oan.es/servidorEfem/), según el Observatorio Astronómico Nacional (OAN). Ese es el día con menos horas de luz del año. Pero la hora a la que amanece y anochece cambia mucho de este a oeste: en Santiago el sol sale a las [9:01 y se pone a las 18:02](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026), mientras que en Girona sale a las 8:13 y se pone a las 17:20, según nuestro cálculo con el [método NOAA](https://gml.noaa.gov/grad/solcalc/calcdetails.html) y coordenadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625).
 
 ## El solsticio, en tres fuentes
 
@@ -38,13 +38,13 @@ El OAN da la hora exacta: [21:50:06](https://www.oan.es/servidorEfem/). [MeteoES
 
 ## Dónde amanece más tarde y dónde anochece antes
 
-Con nuestro cálculo para el 21 de diciembre y la hora oficial actual, las ciudades donde el sol sale más tarde son gallegas: A Coruña a las 9:03, Santiago a las 9:01, Pontevedra y Vigo a las 9:00. En el otro extremo están Palma (8:06), Girona (8:13) y Barcelona (8:14). Entre Girona y Santiago hay 48 minutos de diferencia en el amanecer.
+Con nuestro cálculo para el 21 de diciembre y la hora oficial actual, las ciudades donde el sol sale más tarde son gallegas: A Coruña a las 9:02, Santiago a las 9:01, Pontevedra y Vigo a las 9:00. En el otro extremo están Palma (8:06), Girona y Barcelona (8:13). Entre Girona y Santiago hay 48 minutos de diferencia en el amanecer.
 
-Por la tarde el orden se invierte. Anochece antes en Girona (17:20), Barcelona (17:25) y Palma (17:28), y más tarde en Huelva (18:14), Cádiz (18:13), Sevilla y Badajoz (18:09).
+Por la tarde el orden se invierte. Anochece antes en Girona (17:20), Barcelona (17:24) y Palma (17:28), y más tarde en Huelva y Cádiz (18:13), Sevilla y Badajoz (18:09).
 
 ![Gráfico de barras horizontales: horas de sol el 21 de diciembre de 2026 en 18 ciudades, de Girona a Vigo, con una marca en el mediodía solar de cada una; las barras se desplazan hacia la derecha, hacia la tarde, cuanto más al oeste está la ciudad](/img/dia-mais-curto-es.svg)
 
-El gráfico enseña la idea central. Las barras tienen una longitud parecida, pero no están en el mismo sitio del reloj. El mediodía solar, el punto medio entre el amanecer y la puesta, llega a las 12:47 en Girona, a las 12:49 en Barcelona, a las 13:13 en Madrid y a las 13:32 en Santiago. Restando, hay 45 minutos de diferencia entre Girona y Santiago. Puedes comprobarlo para cualquier ciudad en la [herramienta de amaneceres](/es/herramientas/amanecer/?data=12-21).
+El gráfico enseña la idea central. Las barras tienen una longitud parecida, pero no están en el mismo sitio del reloj. El mediodía solar, el punto medio entre el amanecer y la puesta, llega a las 12:46 en Girona, a las 12:49 en Barcelona, a las 13:12 en Madrid y a las 13:32 en Santiago. Hay unos 45 minutos de diferencia entre Girona y Santiago. Puedes comprobarlo para cualquier ciudad en la [herramienta de amaneceres](/es/herramientas/amanecer/?data=12-21).
 
 ## Galicia no es la que menos luz tiene
 
@@ -58,7 +58,7 @@ La hora a la que sale y se pone el sol depende de otra cosa: de la longitud y de
 
 El día más corto no es el del amanecer más tardío ni el de la puesta más temprana. Los dos extremos no coinciden con el solsticio.
 
-En Santiago, según timeanddate, la puesta más temprana es a las [17:59, del 6 al 12 de diciembre](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026). El amanecer más tardío es a las [9:05, del 1 al 6 de enero de 2027](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=1&year=2027). Nuestro cálculo da un resultado coherente, dentro de ±1 minuto: puesta mínima a las 18:00 hacia el 7-14 de diciembre y amanecer máximo a las 9:05 entre el 30 de diciembre y el 8 de enero.
+En Santiago, según timeanddate, la puesta más temprana es a las [17:59, del 6 al 12 de diciembre](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2026). El amanecer más tardío es a las [9:05, del 1 al 6 de enero de 2027](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=1&year=2027). Nuestro cálculo da un resultado coherente, con un día de diferencia como mucho: puesta mínima a las 17:59 del 5 al 12 de diciembre y amanecer máximo a las 9:05 del 1 al 6 de enero.
 
 ![Gráfico de líneas: hora de amanecer y de atardecer en Santiago de Compostela del 1 de diciembre de 2026 al 31 de enero de 2027; la puesta más temprana cae a principios de diciembre y el amanecer más tardío a principios de enero](/img/santiago-inverno-es.svg)
 
@@ -70,63 +70,63 @@ Con la hora de Portugal, una hora menos que la actual, Santiago amanecería el 2
 
 ## Las 52 ciudades, el 21 de diciembre de 2026
 
-Ordenadas de oeste a este, con la hora oficial actual y nuestro cálculo ([método NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF), coordenadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625)). En negrita, las ciudades gallegas.
+Ordenadas de oeste a este, con la hora oficial actual y nuestro cálculo ([método NOAA](https://gml.noaa.gov/grad/solcalc/calcdetails.html), coordenadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625)). En negrita, las ciudades gallegas.
 
 | Ciudad | Amanecer | Atardecer | Horas de luz (h min) | Amanecer con la hora de Portugal |
 |---|---|---|---|---|
 | **[Vigo](/es/herramientas/amanecer/vigo/)** | 9:00 | 18:05 | 9 h 05 | 8:00 |
 | **[Pontevedra](/es/herramientas/amanecer/pontevedra/)** | 9:00 | 18:04 | 9 h 04 | 8:00 |
 | **[Santiago](/es/herramientas/amanecer/santiago/)** | 9:01 | 18:02 | 9 h 01 | 8:01 |
-| **[A Coruña](/es/herramientas/amanecer/a-coruna/)** | 9:03 | 18:00 | 8 h 58 | 8:03 |
-| **[Ourense](/es/herramientas/amanecer/ourense/)** | 8:57 | 18:02 | 9 h 05 | 7:57 |
+| **[A Coruña](/es/herramientas/amanecer/a-coruna/)** | 9:02 | 18:00 | 8 h 58 | 8:02 |
+| **[Ourense](/es/herramientas/amanecer/ourense/)** | 8:57 | 18:01 | 9 h 05 | 7:57 |
 | **[Lugo](/es/herramientas/amanecer/lugo/)** | 8:58 | 17:58 | 9 h 00 | 7:58 |
-| [Badajoz](/es/herramientas/amanecer/badajoz/) | 8:43 | 18:09 | 9 h 26 | 7:43 |
-| [Huelva](/es/herramientas/amanecer/huelva/) | 8:38 | 18:14 | 9 h 36 | 7:38 |
+| [Badajoz](/es/herramientas/amanecer/badajoz/) | 8:42 | 18:09 | 9 h 26 | 7:42 |
+| [Huelva](/es/herramientas/amanecer/huelva/) | 8:37 | 18:13 | 9 h 36 | 7:37 |
 | [Cáceres](/es/herramientas/amanecer/caceres/) | 8:42 | 18:05 | 9 h 23 | 7:42 |
 | [Mérida](/es/herramientas/amanecer/merida/) | 8:40 | 18:06 | 9 h 26 | 7:40 |
 | [Cádiz](/es/herramientas/amanecer/cadiz/) | 8:33 | 18:13 | 9 h 40 | 7:33 |
 | [Sevilla](/es/herramientas/amanecer/sevilla/) | 8:34 | 18:09 | 9 h 35 | 7:34 |
 | [Oviedo](/es/herramientas/amanecer/oviedo/) | 8:52 | 17:50 | 8 h 58 | 7:52 |
 | [Zamora](/es/herramientas/amanecer/zamora/) | 8:46 | 17:56 | 9 h 10 | 7:46 |
-| [Salamanca](/es/herramientas/amanecer/salamanca/) | 8:44 | 17:57 | 9 h 14 | 7:44 |
-| [León](/es/herramientas/amanecer/leon/) | 8:49 | 17:52 | 9 h 03 | 7:49 |
+| [Salamanca](/es/herramientas/amanecer/salamanca/) | 8:43 | 17:57 | 9 h 14 | 7:43 |
+| [León](/es/herramientas/amanecer/leon/) | 8:48 | 17:51 | 9 h 03 | 7:48 |
 | [Córdoba](/es/herramientas/amanecer/cordoba/) | 8:31 | 18:03 | 9 h 32 | 7:31 |
 | [Valladolid](/es/herramientas/amanecer/valladolid/) | 8:42 | 17:51 | 9 h 09 | 7:42 |
 | [Ávila](/es/herramientas/amanecer/avila/) | 8:39 | 17:54 | 9 h 16 | 7:39 |
-| [Palencia](/es/herramientas/amanecer/palencia/) | 8:43 | 17:49 | 9 h 07 | 7:43 |
+| [Palencia](/es/herramientas/amanecer/palencia/) | 8:42 | 17:49 | 9 h 07 | 7:42 |
 | [Málaga](/es/herramientas/amanecer/malaga/) | 8:26 | 18:05 | 9 h 39 | 7:26 |
 | [Segovia](/es/herramientas/amanecer/segovia/) | 8:37 | 17:51 | 9 h 14 | 7:37 |
-| [Toledo](/es/herramientas/amanecer/toledo/) | 8:34 | 17:54 | 9 h 20 | 7:34 |
-| [Ciudad Real](/es/herramientas/amanecer/ciudad-real/) | 8:31 | 17:56 | 9 h 26 | 7:31 |
-| [Santander](/es/herramientas/amanecer/santander/) | 8:45 | 17:42 | 8 h 57 | 7:45 |
-| [Jaén](/es/herramientas/amanecer/jaen/) | 8:27 | 17:59 | 9 h 33 | 7:27 |
+| [Toledo](/es/herramientas/amanecer/toledo/) | 8:33 | 17:54 | 9 h 20 | 7:33 |
+| [Ciudad Real](/es/herramientas/amanecer/ciudad-real/) | 8:30 | 17:56 | 9 h 26 | 7:30 |
+| [Santander](/es/herramientas/amanecer/santander/) | 8:44 | 17:41 | 8 h 57 | 7:44 |
+| [Jaén](/es/herramientas/amanecer/jaen/) | 8:26 | 17:59 | 9 h 33 | 7:26 |
 | [Madrid](/es/herramientas/amanecer/madrid/) | 8:34 | 17:51 | 9 h 17 | 7:34 |
 | [Burgos](/es/herramientas/amanecer/burgos/) | 8:40 | 17:45 | 9 h 05 | 7:40 |
 | [Granada](/es/herramientas/amanecer/granada/) | 8:24 | 18:00 | 9 h 36 | 7:24 |
-| [Guadalajara](/es/herramientas/amanecer/guadalajara/) | 8:33 | 17:48 | 9 h 16 | 7:33 |
+| [Guadalajara](/es/herramientas/amanecer/guadalajara/) | 8:32 | 17:48 | 9 h 16 | 7:32 |
 | [Bilbao](/es/herramientas/amanecer/bilbao/) | 8:40 | 17:39 | 8 h 58 | 7:40 |
 | [Vitoria](/es/herramientas/amanecer/vitoria/) | 8:38 | 17:39 | 9 h 01 | 7:38 |
 | [Soria](/es/herramientas/amanecer/soria/) | 8:33 | 17:42 | 9 h 08 | 7:33 |
-| [Almería](/es/herramientas/amanecer/almeria/) | 8:19 | 17:57 | 9 h 38 | 7:19 |
-| [Logroño](/es/herramientas/amanecer/logrono/) | 8:36 | 17:40 | 9 h 04 | 7:36 |
-| [Cuenca](/es/herramientas/amanecer/cuenca/) | 8:27 | 17:46 | 9 h 19 | 7:27 |
-| [San Sebastián](/es/herramientas/amanecer/san-sebastian/) | 8:37 | 17:35 | 8 h 58 | 7:37 |
+| [Almería](/es/herramientas/amanecer/almeria/) | 8:18 | 17:57 | 9 h 38 | 7:18 |
+| [Logroño](/es/herramientas/amanecer/logrono/) | 8:35 | 17:39 | 9 h 04 | 7:35 |
+| [Cuenca](/es/herramientas/amanecer/cuenca/) | 8:26 | 17:46 | 9 h 19 | 7:26 |
+| [San Sebastián](/es/herramientas/amanecer/san-sebastian/) | 8:36 | 17:35 | 8 h 58 | 7:36 |
 | [Albacete](/es/herramientas/amanecer/albacete/) | 8:22 | 17:48 | 9 h 26 | 7:22 |
-| [Pamplona](/es/herramientas/amanecer/pamplona/) | 8:34 | 17:35 | 9 h 01 | 7:34 |
-| [Murcia](/es/herramientas/amanecer/murcia/) | 8:17 | 17:48 | 9 h 32 | 7:17 |
-| [Teruel](/es/herramientas/amanecer/teruel/) | 8:24 | 17:41 | 9 h 18 | 7:24 |
-| [Cartagena](/es/herramientas/amanecer/cartagena/) | 8:15 | 17:49 | 9 h 34 | 7:15 |
-| [Zaragoza](/es/herramientas/amanecer/zaragoza/) | 8:27 | 17:36 | 9 h 09 | 7:27 |
-| [Alicante](/es/herramientas/amanecer/alicante/) | 8:15 | 17:45 | 9 h 30 | 7:15 |
+| [Pamplona](/es/herramientas/amanecer/pamplona/) | 8:33 | 17:35 | 9 h 01 | 7:33 |
+| [Murcia](/es/herramientas/amanecer/murcia/) | 8:16 | 17:48 | 9 h 32 | 7:16 |
+| [Teruel](/es/herramientas/amanecer/teruel/) | 8:23 | 17:41 | 9 h 18 | 7:23 |
+| [Cartagena](/es/herramientas/amanecer/cartagena/) | 8:15 | 17:48 | 9 h 34 | 7:15 |
+| [Zaragoza](/es/herramientas/amanecer/zaragoza/) | 8:26 | 17:36 | 9 h 09 | 7:26 |
+| [Alicante](/es/herramientas/amanecer/alicante/) | 8:15 | 17:44 | 9 h 30 | 7:15 |
 | [Huesca](/es/herramientas/amanecer/huesca/) | 8:26 | 17:32 | 9 h 06 | 7:26 |
 | [Valencia](/es/herramientas/amanecer/valencia/) | 8:18 | 17:41 | 9 h 23 | 7:18 |
 | [Castellón](/es/herramientas/amanecer/castellon/) | 8:18 | 17:38 | 9 h 20 | 7:18 |
-| [Lleida](/es/herramientas/amanecer/lleida/) | 8:21 | 17:30 | 9 h 09 | 7:21 |
+| [Lleida](/es/herramientas/amanecer/lleida/) | 8:20 | 17:30 | 9 h 09 | 7:20 |
 | [Tarragona](/es/herramientas/amanecer/tarragona/) | 8:16 | 17:29 | 9 h 13 | 7:16 |
-| [Barcelona](/es/herramientas/amanecer/barcelona/) | 8:14 | 17:25 | 9 h 11 | 7:14 |
+| [Barcelona](/es/herramientas/amanecer/barcelona/) | 8:13 | 17:24 | 9 h 11 | 7:13 |
 | [Palma](/es/herramientas/amanecer/palma/) | 8:06 | 17:28 | 9 h 22 | 7:06 |
 | [Girona](/es/herramientas/amanecer/girona/) | 8:13 | 17:20 | 9 h 07 | 7:13 |
 
 ## Lo que no sabemos con exactitud
 
-Las horas de la tabla son un cálculo propio con una precisión de ±1-2 minutos y se refieren al centro de cada ciudad. En un municipio grande, o en una aldea a unos kilómetros, el amanecer puede variar algún minuto. Los datos de timeanddate para Santiago sirven de contraste y coinciden con nuestro cálculo dentro de ese margen. Las horas de luz se calculan con los segundos y no restando las dos columnas redondeadas, así que en algunas filas difieren en un minuto de esa resta: en A Coruña, de 9:03 a 18:00 saldrían 8 h 57, y la tabla da 8 h 58.
+Las horas de la tabla son un cálculo propio con una precisión de ±1-2 minutos y se refieren al centro de cada ciudad. En un municipio grande, o en una aldea a unos kilómetros, el amanecer puede variar algún minuto. Los datos de timeanddate para Santiago sirven de contraste y coinciden con nuestro cálculo dentro de ese margen. Las horas de luz se calculan con los segundos y no restando las dos columnas, que van truncadas al minuto, así que en algunas filas difieren en un minuto de esa resta: en Ourense, de 8:57 a 18:01 saldrían 9 h 04, y la tabla da 9 h 05.

@@ -2,7 +2,7 @@
 titulo: "Como funciona o reloxo do corpo: luz, sono e hora oficial"
 entradilla: "O reloxo interno do corpo ponse en hora coa luz do sol. Que di a ciencia e por que o desfase coa hora oficial afecta a todo o oeste da Península."
 data: 2026-10-02
-actualizado: 2026-12-05
+actualizado: 2026-12-30
 par: reloxo-corpo
 orde: 7
 seccion: saude
@@ -52,15 +52,15 @@ Isto non pasa só en Galicia. O desfase crece canto máis ao oeste se está dent
 | Cidade | Amencer coa hora actual (CET) | Amencer coa hora de Lisboa (UTC+0) |
 |---|---|---|
 | Xirona | 8:13 | 7:13 |
-| Barcelona | 8:14 | 7:14 |
+| Barcelona | 8:13 | 7:13 |
 | Valencia | 8:18 | 7:18 |
 | Madrid | 8:34 | 7:34 |
 | Sevilla | 8:34 | 7:34 |
 | Valladolid | 8:42 | 7:42 |
 | Cáceres | 8:42 | 7:42 |
-| Badajoz | 8:43 | 7:43 |
-| Salamanca | 8:44 | 7:44 |
-| León | 8:49 | 7:49 |
+| Badajoz | 8:42 | 7:42 |
+| Salamanca | 8:43 | 7:43 |
+| León | 8:48 | 7:48 |
 | Oviedo | 8:52 | 7:52 |
 | Lugo | 8:58 | 7:58 |
 | Vigo | 9:00 | 8:00 |

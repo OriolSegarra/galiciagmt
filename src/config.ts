@@ -12,6 +12,13 @@ export const TALLY_FORM_ID = 'pebMgB';
 /** Lonxitude de Santiago de Compostela (graos, oeste negativo). Fonte no artigo de xeografía. */
 export const SANTIAGO_LON = -8.5448;
 
+/**
+ * Ano de referencia das ferramentas (táboas mes a mes, recontos de días, gráficos anuais).
+ * Fixo a propósito: os textos e artigos citan as mesmas cifras. Cámbiase a man cada decembro, revisando
+ * os artigos que o nomean (ver ideas.md, FIX-3).
+ */
+export const ANO_DATOS = 2027;
+
 /** Correo de contacto público. Baleiro = non se amosa. */
 export const CONTACT_EMAIL = 'info@galiciagmt.es';
 

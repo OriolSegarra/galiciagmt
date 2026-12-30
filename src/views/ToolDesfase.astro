@@ -71,9 +71,9 @@ const c = {
     methodH: 'Método',
     method: [
       'Punto medio do sono = hora de deitarse + metade da duración do sono; se o sono cruza a medianoite, a duración cóntase ata a mañá seguinte (deitarse ás 23:30 e espertar ás 7:30 dá 8 h e punto medio ás 3:30). MSW é o punto medio nos días de traballo e MSF nos días libres, que é a referencia para asignar o cronotipo (<a href="https://www.cell.com/current-biology/fulltext/S0960-9822(04)00928-5" rel="noopener">Roenneberg e outros, 2004</a>). Jet lag social = |MSF − MSW|, a «primeira aproximación» de <a href="https://doi.org/10.1080/07420520500545979" rel="noopener">Wittmann e outros (2006)</a>. Non aplicamos a corrección por débeda de sono (MSFsc) que usa o cuestionario completo.',
-      `Mediodía solar = punto medio entre o amencer e o solpor do 15 de xaneiro e do 15 de xullo de ${ANO_LUZ}, coas <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" rel="noopener">ecuacións da NOAA</a> (centro do sol a 90,833° do cénit) e as coordenadas de Wikidata. O teu punto medio en hora solar = MSF − (mediodía solar coa hora actual − 12:00), calculado por separado para xaneiro e para xullo, sen facer media.`,
+      `Mediodía solar = punto medio entre o amencer e o solpor do 15 de xaneiro e do 15 de xullo de ${ANO_LUZ}, coas <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" rel="noopener">ecuacións da NOAA</a> (centro do sol a 90,833° do cénit) e as coordenadas de Wikidata. O teu punto medio en hora solar = MSF − (mediodía solar coa hora actual − 12:00), calculado por separado para xaneiro e para xullo, sen facer media.`,
       'Hora actual: UTC+1 no inverno e UTC+2 no verán, do último domingo de marzo ao último de outubro (<a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221" rel="noopener">Real Decreto 236/2002</a>). Hora de Portugal: UTC+0 e UTC+1 coas mesmas datas. Inverno todo o ano: UTC+1 sen cambios.',
-      `Días saíndo antes do amencer e con sol ao rematar: os 365 días de ${ANO_LUZ}, co mesmo cálculo da ferramenta «Mañá ou tarde?». Todas as horas redondéanse ao minuto.`,
+      `Días saíndo antes do amencer e con sol ao rematar: os 365 días de ${ANO_LUZ}, co mesmo cálculo da ferramenta «Mañá ou tarde?». As horas danse ao minuto.`,
     ],
   },
   es: {
@@ -125,9 +125,9 @@ const c = {
     methodH: 'Método',
     method: [
       'Punto medio del sueño = hora de acostarse + mitad de la duración del sueño; si el sueño cruza la medianoche, la duración se cuenta hasta la mañana siguiente (acostarse a las 23:30 y despertarse a las 7:30 da 8 h y punto medio a las 3:30). MSW es el punto medio en los días de trabajo y MSF en los días libres, que es la referencia para asignar el cronotipo (<a href="https://www.cell.com/current-biology/fulltext/S0960-9822(04)00928-5" rel="noopener">Roenneberg y otros, 2004</a>). Jet lag social = |MSF − MSW|, la «primera aproximación» de <a href="https://doi.org/10.1080/07420520500545979" rel="noopener">Wittmann y otros (2006)</a>. No aplicamos la corrección por deuda de sueño (MSFsc) que usa el cuestionario completo.',
-      `Mediodía solar = punto medio entre el amanecer y la puesta de sol del 15 de enero y del 15 de julio de ${ANO_LUZ}, con las <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF" rel="noopener">ecuaciones de la NOAA</a> (centro del sol a 90,833° del cénit) y las coordenadas de Wikidata. Tu punto medio en hora solar = MSF − (mediodía solar con la hora actual − 12:00), calculado por separado para enero y para julio, sin hacer media.`,
+      `Mediodía solar = punto medio entre el amanecer y la puesta de sol del 15 de enero y del 15 de julio de ${ANO_LUZ}, con las <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html" rel="noopener">ecuaciones de la NOAA</a> (centro del sol a 90,833° del cénit) y las coordenadas de Wikidata. Tu punto medio en hora solar = MSF − (mediodía solar con la hora actual − 12:00), calculado por separado para enero y para julio, sin hacer media.`,
       'Hora actual: UTC+1 en invierno y UTC+2 en verano, del último domingo de marzo al último de octubre (<a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2002-4221" rel="noopener">Real Decreto 236/2002</a>). Hora de Portugal: UTC+0 y UTC+1 con las mismas fechas. Invierno todo el año: UTC+1 sin cambios.',
-      `Días saliendo antes del amanecer y con sol al terminar: los 365 días de ${ANO_LUZ}, con el mismo cálculo de la herramienta «¿Mañana o tarde?». Todas las horas se redondean al minuto.`,
+      `Días saliendo antes del amanecer y con sol al terminar: los 365 días de ${ANO_LUZ}, con el mismo cálculo de la herramienta «¿Mañana o tarde?». Las horas se dan al minuto.`,
     ],
   },
 }[lang];
@@ -177,8 +177,8 @@ const fontes = [
       : 'El punto medio del sueño en los días libres (MSF), sin obligaciones sociales, es la referencia para asignar el cronotipo',
   },
   {
-    titulo: 'NOAA — General Solar Position Calculations',
-    url: 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF',
+    titulo: 'NOAA — Solar Calculation Details',
+    url: 'https://gml.noaa.gov/grad/solcalc/calcdetails.html',
     dato: gl ? 'Ecuacións de amencer e solpor (cénit 90,833°)' : 'Ecuaciones de amanecer y puesta de sol (cénit 90,833°)',
   },
   {

@@ -108,8 +108,8 @@ const diasMes = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 
 const fontes = [
   {
-    titulo: 'NOAA — General Solar Position Calculations',
-    url: 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF',
+    titulo: 'NOAA — Solar Calculation Details',
+    url: 'https://gml.noaa.gov/grad/solcalc/calcdetails.html',
     dato: gl ? 'Ecuacións de amencer e solpor (cénit 90,833°)' : 'Ecuaciones de amanecer y puesta de sol (cénit 90,833°)',
   },
   {
@@ -187,7 +187,7 @@ const fontes = [
 
       <h2 class="gh">{c.taboaH}</h2>
       <table data-taboa set:html={htmlTaboa(lang, res, DEF.s, DEF.f)} />
-      <p class="tnota">{c.taboaNota}<a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">{c.taboaNotaL}</a>.</p>
+      <p class="tnota">{c.taboaNota}<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">{c.taboaNotaL}</a>.</p>
     </section>
 
     <section class="contexto">

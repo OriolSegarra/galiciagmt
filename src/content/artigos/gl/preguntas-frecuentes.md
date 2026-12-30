@@ -4,7 +4,7 @@ entradilla: "Dez respostas curtas sobre o que pide a campaña, por que Galicia n
 data: 2026-10-13
 par: faq
 orde: 9
-actualizado: 2026-12-24
+actualizado: 2026-12-30
 seccion: debate
 fontes:
   - titulo: "Wikipedia — Santiago de Compostela"
@@ -56,7 +56,7 @@ fontes:
     url: "https://elpais.com/sociedad/2025-10-24/geopolitica-del-cambio-de-hora-una-economia-desincronizada-y-otros-temores-para-no-abolirlo-en-la-ue.html"
     dato: "Os Estados non logran consenso e son conscientes de que, sen coordinación, o mercado interior se resentiría"
   - titulo: "Método NOAA de ecuacións solares (base do cálculo propio, src/lib/sol.ts)"
-    url: "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+    url: "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
     dato: "Cálculo propio co método NOAA (base de src/lib/sol.ts); detalle no artigo O colexio a escuras"
   - titulo: "timeanddate.com — Vigo, xaneiro 2027"
     url: "https://www.timeanddate.com/sun/spain/vigo?month=1&year=2027"
@@ -107,8 +107,8 @@ O informe de 2019 da Comisión para a reforma da hora oficial, publicado pola [M
 
 ## E os colexios?
 
-As [instrucións da Xunta](https://www.xunta.gal/dog/Publicados/2026/20260623/AnuncioG0761-110626-0003_es.html) deixan que cada centro organice o seu horario, así que non hai unha hora de entrada común. Con entrada ás 8:00, no curso 2026-27 o sol sae despois da entrada en 138 dos 204 días de luns a venres en Santiago co horario actual, e en 22 coa hora de Lisboa ([cálculo propio](/artigos/o-colexio-a-escuras/)). Non atopamos estudos sobre a poboación galega en xeral; o máis próximo é un estudo con 429 persoas maiores do oeste de España e de Coimbra, 91 delas en Lugo ([Bonmatí-Carrión et al., 2022](https://www.mdpi.com/2079-7737/11/8/1130); máis en [Amenceres tardíos, sono e saúde](/artigos/amenceres-tardios-sono-e-saude/)). Ver [O colexio a escuras](/artigos/o-colexio-a-escuras/).
+As [instrucións da Xunta](https://www.xunta.gal/dog/Publicados/2026/20260623/AnuncioG0761-110626-0003_es.html) deixan que cada centro organice o seu horario, así que non hai unha hora de entrada común. Con entrada ás 8:00, no curso 2026-27 o sol sae despois da entrada en 137 dos 204 días de luns a venres en Santiago co horario actual, e en 20 coa hora de Lisboa ([cálculo propio](/artigos/o-colexio-a-escuras/)). Non atopamos estudos sobre a poboación galega en xeral; o máis próximo é un estudo con 429 persoas maiores do oeste de España e de Coimbra, 91 delas en Lugo ([Bonmatí-Carrión et al., 2022](https://www.mdpi.com/2079-7737/11/8/1130); máis en [Amenceres tardíos, sono e saúde](/artigos/amenceres-tardios-sono-e-saude/)). Ver [O colexio a escuras](/artigos/o-colexio-a-escuras/).
 
 ## Onde podo comprobalo?
 
-Coas ferramentas da web, que calculan co método NOAA. A [ferramenta de amenceres](/ferramentas/amencer/) mostra a que hora sae o sol en cada cidade e data, e permite comparar escenarios. O [buscador de concellos](/ferramentas/concello/) dá a hora do amencer e do solpor en cada concello de Galicia. [O teu ano de amenceres](/ferramentas/ano/) debuxa o amencer de cada día do ano con tres reloxos: o actual, o de Portugal e o actual sen cambio de hora no verán. [Mañá ou tarde?](/ferramentas/luz/) conta, segundo a hora á que saes da casa e a hora á que rematas, cantos días sairías de noite e cantos terías sol ao rematar con catro horarios. O [mapa](/ferramentas/mapa/) mostra en España cantos días de 2026 sae o sol despois das 8:30. E o [reloxo de Galicia e Portugal](/ferramentas/hora/) ensina a hora dos dous lados do Miño agora mesmo.
+Coas ferramentas da web, que calculan co método NOAA. A [ferramenta de amenceres](/ferramentas/amencer/) mostra a que hora sae o sol en cada cidade e data, e permite comparar escenarios. O [buscador de concellos](/ferramentas/concello/) dá a hora do amencer e do solpor en cada concello de Galicia. [O teu ano de amenceres](/ferramentas/ano/) debuxa o amencer de cada día do ano con tres reloxos: o actual, o de Portugal e o actual sen cambio de hora no verán. [Mañá ou tarde?](/ferramentas/luz/) conta, segundo a hora á que saes da casa e a hora á que rematas, cantos días sairías de noite e cantos terías sol ao rematar con catro horarios. O [mapa](/ferramentas/mapa/) mostra en España cantos días de 2027 sae o sol despois das 8:30. E o [reloxo de Galicia e Portugal](/ferramentas/hora/) ensina a hora dos dous lados do Miño agora mesmo.

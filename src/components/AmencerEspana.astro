@@ -7,14 +7,14 @@ import { cidades, WIKIDATA_SRC } from '../data/cidades';
 import { amencer, diasDespoisDe, hhmm, type Escenario } from '../lib/sol';
 import { t as ui } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
-import { SITE_URL } from '../config';
+import { ANO_DATOS, SITE_URL } from '../config';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 
-const ANO = new Date().getUTCFullYear();
+const ANO = ANO_DATOS;
 const DOY_INICIAL = Math.round((Date.UTC(ANO, 11, 21) - Date.UTC(ANO, 0, 0)) / 86_400_000);
 const LIMIAR = 510; // 8:30
 const EIXO = { min: 300, max: 600 }; // axustase á data (ver eixoPara)

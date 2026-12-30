@@ -124,7 +124,7 @@ const seo = {
     <p class="cmpp">{c.cmpC} {cidades.filter((x) => x.galicia).map((x, i) => <>{i > 0 ? ', ' : ''}<a href={r(lang, 'amencer') + slugCidade(x, lang) + '/'}>{lang === 'gl' ? x.gl : x.es}</a></>)}.</p>
     <p class="src">
       {c.cmpS.split(/(\{noaa\}|\{tool\}|\{wd\})/).map((x) =>
-        x === '{noaa}' ? <a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">{c.cmpN}</a>
+        x === '{noaa}' ? <a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">{c.cmpN}</a>
         : x === '{tool}' ? <a href={r(lang, 'amencer')}>{c.cmpT}</a>
         : x === '{wd}' ? <a href="https://www.wikidata.org/wiki/Property:P625">{c.cmpW}</a>
         : x)}

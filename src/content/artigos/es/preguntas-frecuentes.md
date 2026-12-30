@@ -4,7 +4,7 @@ entradilla: "Diez respuestas cortas sobre qué pide la campaña, por qué Galici
 data: 2026-10-13
 par: faq
 orde: 9
-actualizado: 2026-12-24
+actualizado: 2026-12-30
 seccion: debate
 fontes:
   - titulo: "Wikipedia — Santiago de Compostela"
@@ -56,7 +56,7 @@ fontes:
     url: "https://elpais.com/sociedad/2025-10-24/geopolitica-del-cambio-de-hora-una-economia-desincronizada-y-otros-temores-para-no-abolirlo-en-la-ue.html"
     dato: "Los Estados no logran consenso y son conscientes de que, sin coordinación, el mercado interior se resentiría"
   - titulo: "Método NOAA de ecuaciones solares (base del cálculo propio, src/lib/sol.ts)"
-    url: "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+    url: "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
     dato: "Cálculo propio con el método NOAA (base de src/lib/sol.ts); detalle en el artículo El colegio a oscuras"
   - titulo: "timeanddate.com — Vigo, enero 2027"
     url: "https://www.timeanddate.com/sun/spain/vigo?month=1&year=2027"
@@ -107,8 +107,8 @@ El informe de 2019 de la Comisión para la reforma de la hora oficial, publicado
 
 ## ¿Y los colegios?
 
-Las [instrucciones de la Xunta](https://www.xunta.gal/dog/Publicados/2026/20260623/AnuncioG0761-110626-0003_es.html) dejan que cada centro organice su horario, así que no hay una hora de entrada común. Con entrada a las 8:00, en el curso 2026-27 el sol sale después de la entrada en 138 de los 204 días de lunes a viernes en Santiago con el horario actual, y en 22 con la hora de Lisboa ([cálculo propio](/es/articulos/el-colegio-a-oscuras/)). No hemos encontrado estudios sobre la población gallega en general; el más próximo es un estudio con 429 personas mayores del oeste de España y de Coimbra, 91 de ellas en Lugo ([Bonmatí-Carrión et al., 2022](https://www.mdpi.com/2079-7737/11/8/1130); más en [Amaneceres tardíos, sueño y salud](/es/articulos/amaneceres-tardios-sueno-y-salud/)). Ver [El colegio a oscuras](/es/articulos/el-colegio-a-oscuras/).
+Las [instrucciones de la Xunta](https://www.xunta.gal/dog/Publicados/2026/20260623/AnuncioG0761-110626-0003_es.html) dejan que cada centro organice su horario, así que no hay una hora de entrada común. Con entrada a las 8:00, en el curso 2026-27 el sol sale después de la entrada en 137 de los 204 días de lunes a viernes en Santiago con el horario actual, y en 20 con la hora de Lisboa ([cálculo propio](/es/articulos/el-colegio-a-oscuras/)). No hemos encontrado estudios sobre la población gallega en general; el más próximo es un estudio con 429 personas mayores del oeste de España y de Coimbra, 91 de ellas en Lugo ([Bonmatí-Carrión et al., 2022](https://www.mdpi.com/2079-7737/11/8/1130); más en [Amaneceres tardíos, sueño y salud](/es/articulos/amaneceres-tardios-sueno-y-salud/)). Ver [El colegio a oscuras](/es/articulos/el-colegio-a-oscuras/).
 
 ## ¿Dónde puedo comprobarlo?
 
-Con las herramientas de la web, que calculan con el método NOAA. La [herramienta de amaneceres](/es/herramientas/amanecer/) muestra a qué hora sale el sol en cada ciudad y fecha, y permite comparar escenarios. El [buscador de concellos](/es/herramientas/concello/) da la hora del amanecer y la puesta de sol en cada concello de Galicia. [Tu año de amaneceres](/es/herramientas/ano/) dibuja el amanecer de cada día del año con tres relojes: el actual, el de Portugal y el actual sin cambio de hora en verano. [¿Mañana o tarde?](/es/herramientas/luz/) cuenta, según la hora a la que sales de casa y la hora a la que terminas, cuántos días saldrías de noche y cuántos tendrías sol al terminar con cuatro horarios. El [mapa](/es/herramientas/mapa/) muestra en España cuántos días de 2026 sale el sol después de las 8:30. Y el [reloj de Galicia y Portugal](/es/herramientas/hora/) enseña la hora de los dos lados del Miño ahora mismo.
+Con las herramientas de la web, que calculan con el método NOAA. La [herramienta de amaneceres](/es/herramientas/amanecer/) muestra a qué hora sale el sol en cada ciudad y fecha, y permite comparar escenarios. El [buscador de concellos](/es/herramientas/concello/) da la hora del amanecer y la puesta de sol en cada concello de Galicia. [Tu año de amaneceres](/es/herramientas/ano/) dibuja el amanecer de cada día del año con tres relojes: el actual, el de Portugal y el actual sin cambio de hora en verano. [¿Mañana o tarde?](/es/herramientas/luz/) cuenta, según la hora a la que sales de casa y la hora a la que terminas, cuántos días saldrías de noche y cuántos tendrías sol al terminar con cuatro horarios. El [mapa](/es/herramientas/mapa/) muestra en España cuántos días de 2027 sale el sol después de las 8:30. Y el [reloj de Galicia y Portugal](/es/herramientas/hora/) enseña la hora de los dos lados del Miño ahora mismo.

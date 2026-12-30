@@ -6,11 +6,12 @@
  * Compartido polo render en build e polo script do navegador, para que dean o mesmo.
  */
 import { amencer, enVeran, solpor } from './sol';
+import { ANO_DATOS } from '../config';
 
 export type EscenarioLuz = 'actual' | 'portugal' | 'senVeran' | 'veranTodo';
 export const ESCENARIOS_LUZ: EscenarioLuz[] = ['actual', 'portugal', 'senVeran', 'veranTodo'];
 
-export const ANO_LUZ = 2027;
+export const ANO_LUZ = ANO_DATOS;
 
 export interface ResultadoLuz {
   esc: EscenarioLuz;

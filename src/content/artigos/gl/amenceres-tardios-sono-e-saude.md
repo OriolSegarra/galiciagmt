@@ -2,7 +2,7 @@
 titulo: "Jet lag social e saúde: os amenceres tardíos de Galicia"
 entradilla: "Hai indicios de que vivir co reloxo adiantado ao sol desordena o ritmo do corpo e quita algo de sono, pero en Galicia só hai un estudo, pequeno e con xubilados."
 data: 2026-09-27
-actualizado: 2026-12-19
+actualizado: 2026-12-30
 par: saude
 orde: 3
 seccion: saude
@@ -22,9 +22,12 @@ fontes:
   - titulo: "Roenneberg et al. (2012), Current Biology"
     url: "https://www.cell.com/current-biology/fulltext/S0960-9822(12)00325-9"
     dato: "O «jet lag social» mide a discrepancia entre o reloxo circadiano e o social, que leva a unha perda crónica de sono; asociouse a maior índice de masa corporal"
+  - titulo: "timeanddate.com, Santiago de Compostela, xaneiro de 2027"
+    url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=1&year=2027"
+    dato: "Hora do amencer de cada día; sumando os meses de 2027, 118 días despois das 8:30 e 33 despois das 9:00 (reconto noso)"
   - titulo: "Cálculo propio co método NOAA (src/lib/sol.ts), coordenadas de Wikidata"
     url: "https://www.wikidata.org/wiki/Property:P625"
-    dato: "Días de 2026 nos que o sol sae despois das 8:30 e das 9:00, coa hora oficial actual e coa de Portugal, en dez cidades; coordenadas de src/data/cidades.ts consultadas en Wikidata o 28/09/2026"
+    dato: "Días de 2027 nos que o sol sae despois das 8:30 e das 9:00, coa hora oficial actual e coa de Portugal, en dez cidades; coordenadas de src/data/cidades.ts consultadas en Wikidata o 28/09/2026"
 ---
 
 ## A resposta curta
@@ -42,26 +45,26 @@ Cando o horario oficial non coincide co movemento do sol, o corpo recibe sinais 
 
 ## Cantos días sae o sol despois das 8:30
 
-A táboa conta os días de 2026 nos que o sol sae despois das 8:30 e despois das 9:00, en dez cidades ordenadas de oeste a leste. A primeira parella de columnas é coa hora oficial actual; a segunda, coa de Portugal (unha hora menos todo o ano, co mesmo cambio de verán). É un cálculo propio co método NOAA da nosa [ferramenta de amenceres](/ferramentas/amencer/) e as coordenadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625).
+A táboa conta os días de 2027 nos que o sol sae despois das 8:30 e despois das 9:00, en dez cidades ordenadas de oeste a leste. A primeira parella de columnas é coa hora oficial actual; a segunda, coa de Portugal (unha hora menos todo o ano, co mesmo cambio de verán). É un cálculo propio co método NOAA da nosa [ferramenta de amenceres](/ferramentas/amencer/) e as coordenadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625).
 
 | Cidade | Despois das 8:30, hoxe | Despois das 9:00, hoxe | Despois das 8:30, hora de Portugal | Despois das 9:00, hora de Portugal |
 |---|---|---|---|---|
-| Vigo | 113 | 28 | 0 | 0 |
-| Santiago | 114 | 32 | 0 | 0 |
-| A Coruña | 115 | 35 | 0 | 0 |
-| Ourense | 106 | 10 | 0 | 0 |
-| Lugo | 105 | 18 | 0 | 0 |
-| Sevilla | 57 | 0 | 0 | 0 |
-| Madrid | 46 | 0 | 0 | 0 |
+| Vigo | 118 | 28 | 0 | 0 |
+| Santiago | 118 | 33 | 0 | 0 |
+| A Coruña | 118 | 36 | 0 | 0 |
+| Ourense | 110 | 1 | 0 | 0 |
+| Lugo | 109 | 12 | 0 | 0 |
+| Sevilla | 59 | 0 | 0 | 0 |
+| Madrid | 50 | 0 | 0 | 0 |
 | Valencia | 0 | 0 | 0 | 0 |
 | Barcelona | 0 | 0 | 0 | 0 |
 | Palma | 0 | 0 | 0 | 0 |
 
 Nas cidades galegas, o sol sae despois das 8:30 en máis de cen días ao ano; en Barcelona, Valencia ou Palma, en ningún. Coa hora de Portugal, ningunha das dez pasaría das 8:30. Que o sol saia tarde non proba por si só un dano para a saúde: é o punto de partida da pregunta que tentan responder os estudos de abaixo. Para ver como afecta ao horario escolar, mira [o colexio ás escuras](/artigos/o-colexio-a-escuras/).
 
-![Gráfico: para dez cidades de oeste a leste, os días de 2026 nos que o sol sae despois das 8:30 e despois das 9:00 coa hora oficial actual; as cidades galegas acumulan máis de cen días entre outubro e febreiro, Barcelona, Valencia e Palma ningún](/img/amencer-tardio-cidades-gl.svg)
+![Gráfico: para dez cidades de oeste a leste, os días de 2027 nos que o sol sae despois das 8:30 e despois das 9:00 coa hora oficial actual; as cidades galegas acumulan máis de cen días entre outubro e febreiro, Barcelona, Valencia e Palma ningún](/img/amencer-tardio-cidades-gl.svg)
 
-O gráfico mostra cando caen eses días. En Santiago, do 1 de xaneiro ao 17 de febreiro, do 2 ao 24 de outubro e do 19 de novembro ao 31 de decembro. O corte do 25 de outubro é o fin do horario de verán, que adianta o amencer unha hora; menos dun mes despois, o sol volve saír despois das 8:30. En Madrid son 46 días: do 21 ao 24 de outubro e do 15 de decembro ao 25 de xaneiro. Coa marxe do cálculo (±1-2 minutos), cada data pode moverse un día.
+O gráfico mostra cando caen eses días. En Santiago, do 1 de xaneiro ao 15 de febreiro, do 1 ao 30 de outubro e do 20 de novembro ao 31 de decembro. O corte do 31 de outubro é o fin do horario de verán, que adianta o amencer unha hora; menos dun mes despois, o sol volve saír despois das 8:30. En Madrid son 50 días: do 1 ao 24 de xaneiro, do 21 ao 30 de outubro e do 16 ao 31 de decembro. Contamos desde as 8:31 e as 9:01. Para Santiago, os dous recontos (118 e 33) coinciden cos que saen de sumar os días en [timeanddate](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=1&year=2027); coa marxe do cálculo (±1-2 minutos), nas outras cidades cada data pode moverse un día.
 
 ## O estudo máis próximo a Galicia: Lugo fronte a Coimbra
 

@@ -4,6 +4,7 @@ import Fontes from '../components/Fontes.astro';
 import Cta from '../components/Cta.astro';
 import { webAppSchema } from '../lib/schema';
 import { articleUrl, r, type Lang } from '../i18n/ui';
+import { ANO_DATOS } from '../config';
 import { concellos, PROVINCIAS, WIKIDATA_CONCELLOS_SRC, type Concello } from '../data/concellos';
 import { WIKIDATA_SRC } from '../data/cidades';
 import { amencer, solpor, diasDespoisDe, hhmm, type Escenario } from '../lib/sol';
@@ -16,7 +17,7 @@ const gl = lang === 'gl';
 const path = r(lang, 'concello');
 
 // Cálculo en build (táboas estáticas). Ano de referencia, como no resto de ferramentas.
-const ANO = 2026;
+const ANO = ANO_DATOS;
 const dia = (m: number, d: number, ano = ANO) => new Date(Date.UTC(ano, m - 1, d, 12));
 const DEC = dia(12, 21);
 const XUN = dia(6, 21);
@@ -92,7 +93,7 @@ const T = gl
       coordL: 'Coordenadas',
       outro: 'Ver outro concello',
       topH: 'Os concellos onde o sol sae máis tarde e máis cedo o 21 de decembro',
-      topP: `Hora oficial do amencer o 21 de decembro de ${ANO}, o día máis curto do ano. O sol sae máis tarde canto máis ao oeste (e un pouco máis ao norte) está o concello.`,
+      topP: `Hora oficial do amencer o 21 de decembro de ${ANO}, a carón do solsticio de inverno. O sol sae máis tarde canto máis ao oeste (e un pouco máis ao norte) está o concello.`,
       tardeH: 'Máis tarde',
       cedoH: 'Máis cedo',
       colC: 'Concello',
@@ -144,7 +145,7 @@ const T = gl
       coordL: 'Coordenadas',
       outro: 'Ver otro concello',
       topH: 'Los concellos donde el sol sale más tarde y más temprano el 21 de diciembre',
-      topP: `Hora oficial del amanecer el 21 de diciembre de ${ANO}, el día más corto del año. El sol sale más tarde cuanto más al oeste (y algo más al norte) está el concello.`,
+      topP: `Hora oficial del amanecer el 21 de diciembre de ${ANO}, junto al solsticio de invierno. El sol sale más tarde cuanto más al oeste (y algo más al norte) está el concello.`,
       tardeH: 'Más tarde',
       cedoH: 'Más temprano',
       colC: 'Concello',
@@ -178,8 +179,8 @@ const contraTxt = (nome: string, act: number, pt: number) =>
 
 const fontes = [
   {
-    titulo: 'NOAA — General Solar Position Calculations',
-    url: 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF',
+    titulo: 'NOAA — Solar Calculation Details',
+    url: 'https://gml.noaa.gov/grad/solcalc/calcdetails.html',
     dato: gl ? 'Ecuacións de amencer e solpor (cénit 90,833°). Cálculo propio con elas.' : 'Ecuaciones de amanecer y puesta de sol (cénit 90,833°). Cálculo propio con ellas.',
   },
   {

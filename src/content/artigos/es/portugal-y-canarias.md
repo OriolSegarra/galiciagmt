@@ -2,7 +2,7 @@
 titulo: "En Portugal es una hora menos que en España: por qué"
 entradilla: "Si en Galicia o Madrid son las 12:00, en Lisboa y Oporto son las 11:00, en invierno y en verano. Portugal usa la hora de Greenwich; España, la centroeuropea."
 data: 2026-09-27
-actualizado: 2026-12-22
+actualizado: 2026-12-30
 par: comparativa
 orde: 4
 seccion: comparativa
@@ -35,7 +35,7 @@ fontes:
     url: "https://www.mdpi.com/2079-7737/11/8/1130"
     dato: "Tendencia a mayor desincronización circadiana en el oeste de España (Lugo, Ponferrada, Huelva) que en Coimbra, en personas mayores y jubiladas, de unos 72 años de media"
   - titulo: "Método NOAA de ecuacións solares (base do cálculo propio, src/lib/sol.ts)"
-    url: "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+    url: "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
     dato: "(traducción) «El cénit se fija en 90,833° (corrección aproximada por la refracción atmosférica al amanecer y atardecer y por el tamaño del disco solar)»"
   - titulo: "Wikidata, propiedad P625 (coordenadas de las ciudades usadas en el cálculo)"
     url: "https://www.wikidata.org/wiki/Property:P625"
@@ -64,17 +64,17 @@ La frontera con Portugal separa dos relojes. La tabla toma siete ciudades del oe
 
 | Ciudad | Amanecer 21/12, hora española | Con hora de Portugal | Puesta de sol 21/6, hora española | Con hora de Portugal | Días con amanecer después de las 8:30 (hora española / de Portugal) |
 |---|---|---|---|---|---|
-| [Vigo](/es/herramientas/amanecer/vigo/) | 9:00 | 8:00 | 22:14 | 21:14 | 119 / 0 |
-| [Ourense](/es/herramientas/amanecer/ourense/) | 8:57 | 7:57 | 22:11 | 21:11 | 112 / 0 |
-| [Zamora](/es/herramientas/amanecer/zamora/) | 8:46 | 7:46 | 22:00 | 21:00 | 86 / 0 |
-| [Salamanca](/es/herramientas/amanecer/salamanca/) | 8:44 | 7:44 | 21:58 | 20:58 | 81 / 0 |
-| [Cáceres](/es/herramientas/amanecer/caceres/) | 8:42 | 7:42 | 21:56 | 20:56 | 81 / 0 |
-| [Badajoz](/es/herramientas/amanecer/badajoz/) | 8:43 | 7:43 | 21:56 | 20:56 | 86 / 0 |
-| [Huelva](/es/herramientas/amanecer/huelva/) | 8:38 | 7:38 | 21:51 | 20:51 | 75 / 0 |
+| [Vigo](/es/herramientas/amanecer/vigo/) | 9:00 | 8:00 | 22:14 | 21:14 | 118 / 0 |
+| [Ourense](/es/herramientas/amanecer/ourense/) | 8:57 | 7:57 | 22:11 | 21:11 | 110 / 0 |
+| [Zamora](/es/herramientas/amanecer/zamora/) | 8:46 | 7:46 | 22:00 | 21:00 | 83 / 0 |
+| [Salamanca](/es/herramientas/amanecer/salamanca/) | 8:43 | 7:43 | 21:58 | 20:58 | 79 / 0 |
+| [Cáceres](/es/herramientas/amanecer/caceres/) | 8:42 | 7:42 | 21:56 | 20:56 | 80 / 0 |
+| [Badajoz](/es/herramientas/amanecer/badajoz/) | 8:42 | 7:42 | 21:56 | 20:56 | 83 / 0 |
+| [Huelva](/es/herramientas/amanecer/huelva/) | 8:37 | 7:37 | 21:51 | 20:51 | 73 / 0 |
 
-Cálculo propio con el [método NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) y las coordenadas de cada ciudad tomadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625); la columna «con hora de Portugal» aplica a esas mismas coordenadas la hora legal portuguesa (UTC+0 en invierno, UTC+1 en verano).
+Cálculo propio con el [método NOAA](https://gml.noaa.gov/grad/solcalc/calcdetails.html) y las coordenadas de cada ciudad tomadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625); la columna «con hora de Portugal» aplica a esas mismas coordenadas la hora legal portuguesa (UTC+0 en invierno, UTC+1 en verano).
 
-Galicia es el extremo, pero no el único caso: Huelva, Badajoz o Zamora también suman entre 75 y 86 días al año con amanecer después de las 8:30. El precio de la hora portuguesa también aparece en la tabla: en junio el sol se pondría una hora antes, entre las 20:51 y las 21:14 en lugar de entre las 21:51 y las 22:14. Cuántos días de 2026 amanece tarde en cada provincia se ve en el [mapa de amaneceres](/es/herramientas/mapa/), y cada municipio gallego tiene su cálculo en [a qué hora amanece en tu concello](/es/herramientas/concello/).
+Galicia es el extremo, pero no el único caso: Huelva, Badajoz o Zamora también suman entre 73 y 83 días al año con amanecer después de las 8:30. El precio de la hora portuguesa también aparece en la tabla: en junio el sol se pondría una hora antes, entre las 20:51 y las 21:14 en lugar de entre las 21:51 y las 22:14. Cuántos días de 2027 amanece tarde en cada provincia se ve en el [mapa de amaneceres](/es/herramientas/mapa/), y cada municipio gallego tiene su cálculo en [a qué hora amanece en tu concello](/es/herramientas/concello/).
 
 ## Portugal probó lo contrario y dio marcha atrás
 

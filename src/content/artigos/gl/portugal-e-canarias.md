@@ -2,7 +2,7 @@
 titulo: "En Portugal é unha hora menos ca en España: por que"
 entradilla: "Se en Galicia ou en Madrid son as 12:00, en Lisboa e no Porto son as 11:00, no inverno e no verán. Portugal usa a hora de Greenwich; España, a centroeuropea."
 data: 2026-09-27
-actualizado: 2026-12-22
+actualizado: 2026-12-30
 par: comparativa
 orde: 4
 seccion: comparativa
@@ -35,7 +35,7 @@ fontes:
     url: "https://www.mdpi.com/2079-7737/11/8/1130"
     dato: "Tendencia a maior desincronización circadiana no oeste de España (Lugo, Ponferrada, Huelva) que en Coimbra, en persoas maiores e xubiladas, de preto de 72 anos de media"
   - titulo: "Método NOAA de ecuacións solares (base do cálculo propio, src/lib/sol.ts)"
-    url: "https://gml.noaa.gov/grad/solcalc/solareqns.PDF"
+    url: "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
     dato: "(tradución) «O cénit fíxase en 90,833° (corrección aproximada pola refracción atmosférica no amencer e no solpor e polo tamaño do disco solar)»"
   - titulo: "Wikidata, propiedade P625 (coordenadas das cidades usadas no cálculo)"
     url: "https://www.wikidata.org/wiki/Property:P625"
@@ -64,17 +64,17 @@ A fronteira con Portugal separa dous reloxos. A táboa colle sete cidades do oes
 
 | Cidade | Amencer 21/12, hora española | Con hora de Portugal | Solpor 21/6, hora española | Con hora de Portugal | Días con amencer despois das 8:30 (hora española / de Portugal) |
 |---|---|---|---|---|---|
-| [Vigo](/ferramentas/amencer/vigo/) | 9:00 | 8:00 | 22:14 | 21:14 | 119 / 0 |
-| [Ourense](/ferramentas/amencer/ourense/) | 8:57 | 7:57 | 22:11 | 21:11 | 112 / 0 |
-| [Zamora](/ferramentas/amencer/zamora/) | 8:46 | 7:46 | 22:00 | 21:00 | 86 / 0 |
-| [Salamanca](/ferramentas/amencer/salamanca/) | 8:44 | 7:44 | 21:58 | 20:58 | 81 / 0 |
-| [Cáceres](/ferramentas/amencer/caceres/) | 8:42 | 7:42 | 21:56 | 20:56 | 81 / 0 |
-| [Badaxoz](/ferramentas/amencer/badaxoz/) | 8:43 | 7:43 | 21:56 | 20:56 | 86 / 0 |
-| [Huelva](/ferramentas/amencer/huelva/) | 8:38 | 7:38 | 21:51 | 20:51 | 75 / 0 |
+| [Vigo](/ferramentas/amencer/vigo/) | 9:00 | 8:00 | 22:14 | 21:14 | 118 / 0 |
+| [Ourense](/ferramentas/amencer/ourense/) | 8:57 | 7:57 | 22:11 | 21:11 | 110 / 0 |
+| [Zamora](/ferramentas/amencer/zamora/) | 8:46 | 7:46 | 22:00 | 21:00 | 83 / 0 |
+| [Salamanca](/ferramentas/amencer/salamanca/) | 8:43 | 7:43 | 21:58 | 20:58 | 79 / 0 |
+| [Cáceres](/ferramentas/amencer/caceres/) | 8:42 | 7:42 | 21:56 | 20:56 | 80 / 0 |
+| [Badaxoz](/ferramentas/amencer/badaxoz/) | 8:42 | 7:42 | 21:56 | 20:56 | 83 / 0 |
+| [Huelva](/ferramentas/amencer/huelva/) | 8:37 | 7:37 | 21:51 | 20:51 | 73 / 0 |
 
-Cálculo propio co [método NOAA](https://gml.noaa.gov/grad/solcalc/solareqns.PDF) e as coordenadas de cada cidade tomadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625); a columna «con hora de Portugal» aplica a esas mesmas coordenadas a hora legal portuguesa (UTC+0 no inverno, UTC+1 no verán).
+Cálculo propio co [método NOAA](https://gml.noaa.gov/grad/solcalc/calcdetails.html) e as coordenadas de cada cidade tomadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625); a columna «con hora de Portugal» aplica a esas mesmas coordenadas a hora legal portuguesa (UTC+0 no inverno, UTC+1 no verán).
 
-Galicia é o extremo, pero non o único caso: Huelva, Badaxoz ou Zamora tamén suman entre 75 e 86 días ao ano con amencer despois das 8:30. O prezo da hora portuguesa tamén aparece na táboa: en xuño o sol poríase unha hora antes, entre as 20:51 e as 21:14 en lugar de entre as 21:51 e as 22:14. Cantos días de 2026 amence tarde en cada provincia vese no [mapa de amenceres](/ferramentas/mapa/), e cada concello galego ten o seu cálculo en [a que hora amence no teu concello](/ferramentas/concello/).
+Galicia é o extremo, pero non o único caso: Huelva, Badaxoz ou Zamora tamén suman entre 73 e 83 días ao ano con amencer despois das 8:30. O prezo da hora portuguesa tamén aparece na táboa: en xuño o sol poríase unha hora antes, entre as 20:51 e as 21:14 en lugar de entre as 21:51 e as 22:14. Cantos días de 2027 amence tarde en cada provincia vese no [mapa de amenceres](/ferramentas/mapa/), e cada concello galego ten o seu cálculo en [a que hora amence no teu concello](/ferramentas/concello/).
 
 ## Portugal probou o contrario e deu marcha atrás
 

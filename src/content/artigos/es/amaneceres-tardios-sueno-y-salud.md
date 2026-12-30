@@ -2,7 +2,7 @@
 titulo: "Jet lag social y salud: los amaneceres tardíos de Galicia"
 entradilla: "Hay indicios de que vivir con el reloj adelantado al sol desordena el ritmo del cuerpo y quita algo de sueño, pero en Galicia solo hay un estudio, pequeño y con jubilados."
 data: 2026-09-27
-actualizado: 2026-12-19
+actualizado: 2026-12-30
 par: saude
 orde: 3
 seccion: saude
@@ -22,9 +22,12 @@ fontes:
   - titulo: "Roenneberg et al. (2012), Current Biology"
     url: "https://www.cell.com/current-biology/fulltext/S0960-9822(12)00325-9"
     dato: "El «jet lag social» mide la discrepancia entre el reloj circadiano y el social, que lleva a una pérdida crónica de sueño; se asoció a mayor índice de masa corporal"
+  - titulo: "timeanddate.com, Santiago de Compostela, enero de 2027"
+    url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=1&year=2027"
+    dato: "Hora del amanecer de cada día; sumando los meses de 2027, 118 días después de las 8:30 y 33 después de las 9:00 (recuento nuestro)"
   - titulo: "Cálculo propio con el método NOAA (src/lib/sol.ts), coordenadas de Wikidata"
     url: "https://www.wikidata.org/wiki/Property:P625"
-    dato: "Días de 2026 en que el sol sale después de las 8:30 y de las 9:00, con la hora oficial actual y con la de Portugal, en diez ciudades; coordenadas de src/data/cidades.ts consultadas en Wikidata el 28/09/2026"
+    dato: "Días de 2027 en que el sol sale después de las 8:30 y de las 9:00, con la hora oficial actual y con la de Portugal, en diez ciudades; coordenadas de src/data/cidades.ts consultadas en Wikidata el 28/09/2026"
 ---
 
 ## La respuesta corta
@@ -42,26 +45,26 @@ Cuando el horario oficial no coincide con el movimiento del sol, el cuerpo recib
 
 ## Cuántos días sale el sol después de las 8:30
 
-La tabla cuenta los días de 2026 en que el sol sale después de las 8:30 y después de las 9:00, en diez ciudades ordenadas de oeste a este. La primera pareja de columnas es con la hora oficial actual; la segunda, con la de Portugal (una hora menos todo el año, con el mismo cambio de verano). Es un cálculo propio con el método NOAA de nuestra [herramienta de amaneceres](/es/herramientas/amanecer/) y las coordenadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625).
+La tabla cuenta los días de 2027 en que el sol sale después de las 8:30 y después de las 9:00, en diez ciudades ordenadas de oeste a este. La primera pareja de columnas es con la hora oficial actual; la segunda, con la de Portugal (una hora menos todo el año, con el mismo cambio de verano). Es un cálculo propio con el método NOAA de nuestra [herramienta de amaneceres](/es/herramientas/amanecer/) y las coordenadas de [Wikidata](https://www.wikidata.org/wiki/Property:P625).
 
 | Ciudad | Después de las 8:30, hoy | Después de las 9:00, hoy | Después de las 8:30, hora de Portugal | Después de las 9:00, hora de Portugal |
 |---|---|---|---|---|
-| Vigo | 113 | 28 | 0 | 0 |
-| Santiago | 114 | 32 | 0 | 0 |
-| A Coruña | 115 | 35 | 0 | 0 |
-| Ourense | 106 | 10 | 0 | 0 |
-| Lugo | 105 | 18 | 0 | 0 |
-| Sevilla | 57 | 0 | 0 | 0 |
-| Madrid | 46 | 0 | 0 | 0 |
+| Vigo | 118 | 28 | 0 | 0 |
+| Santiago | 118 | 33 | 0 | 0 |
+| A Coruña | 118 | 36 | 0 | 0 |
+| Ourense | 110 | 1 | 0 | 0 |
+| Lugo | 109 | 12 | 0 | 0 |
+| Sevilla | 59 | 0 | 0 | 0 |
+| Madrid | 50 | 0 | 0 | 0 |
 | Valencia | 0 | 0 | 0 | 0 |
 | Barcelona | 0 | 0 | 0 | 0 |
 | Palma | 0 | 0 | 0 | 0 |
 
 En las ciudades gallegas, el sol sale después de las 8:30 en más de cien días al año; en Barcelona, Valencia o Palma, ninguno. Con la hora de Portugal, ninguna de las diez pasaría de las 8:30. Que el sol salga tarde no prueba por sí solo un daño para la salud: es el punto de partida de la pregunta que intentan responder los estudios de abajo. Para ver cómo afecta al horario escolar, mira [el colegio a oscuras](/es/articulos/el-colegio-a-oscuras/).
 
-![Gráfico: para diez ciudades de oeste a este, los días de 2026 en los que el sol sale después de las 8:30 y después de las 9:00 con la hora oficial actual; las ciudades gallegas acumulan más de cien días entre octubre y febrero, Barcelona, Valencia y Palma ninguno](/img/amencer-tardio-cidades-es.svg)
+![Gráfico: para diez ciudades de oeste a este, los días de 2027 en los que el sol sale después de las 8:30 y después de las 9:00 con la hora oficial actual; las ciudades gallegas acumulan más de cien días entre octubre y febrero, Barcelona, Valencia y Palma ninguno](/img/amencer-tardio-cidades-es.svg)
 
-El gráfico muestra cuándo caen esos días. En Santiago, del 1 de enero al 17 de febrero, del 2 al 24 de octubre y del 19 de noviembre al 31 de diciembre. El corte del 25 de octubre es el fin del horario de verano, que adelanta el amanecer una hora; menos de un mes después, el sol vuelve a salir después de las 8:30. En Madrid son 46 días: del 21 al 24 de octubre y del 15 de diciembre al 25 de enero. Con el margen del cálculo (±1-2 minutos), cada fecha puede moverse un día.
+El gráfico muestra cuándo caen esos días. En Santiago, del 1 de enero al 15 de febrero, del 1 al 30 de octubre y del 20 de noviembre al 31 de diciembre. El corte del 31 de octubre es el fin del horario de verano, que adelanta el amanecer una hora; menos de un mes después, el sol vuelve a salir después de las 8:30. En Madrid son 50 días: del 1 al 24 de enero, del 21 al 30 de octubre y del 16 al 31 de diciembre. Contamos desde las 8:31 y las 9:01. Para Santiago, los dos recuentos (118 y 33) coinciden con los que salen de sumar los días en [timeanddate](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=1&year=2027); con el margen del cálculo (±1-2 minutos), en las otras ciudades cada fecha puede moverse un día.
 
 ## El estudio más cercano a Galicia: Lugo frente a Coimbra
 

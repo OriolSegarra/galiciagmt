@@ -5,6 +5,7 @@ import Cta from '../components/Cta.astro';
 import HoxeCidade from '../components/HoxeCidade.astro';
 import { webAppSchema } from '../lib/schema';
 import { articleUrl, r, type Lang } from '../i18n/ui';
+import { ANO_DATOS } from '../config';
 import { cidades, slugCidade, WIKIDATA_SRC } from '../data/cidades';
 import { concellos } from '../data/concellos';
 import { amencer, solpor, diasDespoisDe, hhmm, type Escenario } from '../lib/sol';
@@ -24,7 +25,7 @@ const altLang: Lang = gl ? 'es' : 'gl';
 const altPath = r(altLang, 'amencer') + slugCidade(cid, altLang) + '/';
 const path = r(lang, 'amencer') + slug + '/';
 
-const ANO = 2026;
+const ANO = ANO_DATOS;
 const dia = (m: number, d: number) => new Date(Date.UTC(ANO, m - 1, d, 12));
 const girona = cidades[0];
 const vigo = cidades.find((c) => c.gl === 'Vigo')!;
@@ -136,9 +137,14 @@ const cap = gl
 
 const fontes = [
   {
+    titulo: 'NOAA — Solar Calculation Details',
+    url: 'https://gml.noaa.gov/grad/solcalc/calcdetails.html',
+    dato: gl ? 'Ecuacións de amencer e solpor (cénit 90,833°). Cálculo propio con elas.' : 'Ecuaciones de amanecer y puesta de sol (cénit 90,833°). Cálculo propio con ellas.',
+  },
+  {
     titulo: 'NOAA — General Solar Position Calculations',
     url: 'https://gml.noaa.gov/grad/solcalc/solareqns.PDF',
-    dato: gl ? 'Ecuacións de amencer e solpor (cénit 90,833°) e tempo solar (coeficiente de 4 minutos por grao de lonxitude nas fórmulas). Cálculo propio con elas.' : 'Ecuaciones de amanecer y puesta de sol (cénit 90,833°) y tiempo solar (coeficiente de 4 minutos por grado de longitud en las fórmulas). Cálculo propio con ellas.',
+    dato: gl ? 'Tempo solar: 4 minutos por grao de lonxitude.' : 'Tiempo solar: 4 minutos por grado de longitud.',
   },
   {
     titulo: gl ? 'timeanddate.com — Santiago de Compostela, decembro de 2026' : 'timeanddate.com — Santiago de Compostela, diciembre de 2026',
@@ -158,7 +164,7 @@ const fontes = [
   {
     titulo: `timeanddate.com — Lisboa, ${gl ? 'decembro' : 'diciembre'} 2026`,
     url: 'https://www.timeanddate.com/sun/portugal/lisbon?month=12&year=2026',
-    dato: gl ? '21/12 amence ás 7:50 en Lisboa (o cálculo dá 7:51).' : '21/12 amanece a las 7:50 en Lisboa (el cálculo da 7:51).',
+    dato: gl ? '21/12 amence ás 7:50 en Lisboa (o cálculo dá 7:50).' : '21/12 amanece a las 7:50 en Lisboa (el cálculo da 7:50).',
   },
   {
     titulo: `timeanddate.com — ${gl ? 'fuso horario de Lisboa' : 'huso horario de Lisboa'}`,
@@ -276,7 +282,7 @@ const relSlug = gl ? 'galicia-ao-oeste-de-greenwich' : 'galicia-al-oeste-de-gree
         <figcaption>
           <span class="k k-act"></span>{gl ? 'Hora actual' : 'Hora actual'}
           <span class="k k-pt"></span>{gl ? 'Hora de Portugal' : 'Hora de Portugal'}
-          <br />{cap} {gl ? 'Fonte: cálculo propio con ' : 'Fuente: cálculo propio con '}<a href="https://gml.noaa.gov/grad/solcalc/solareqns.PDF">NOAA</a>.
+          <br />{cap} {gl ? 'Fonte: cálculo propio con ' : 'Fuente: cálculo propio con '}<a href="https://gml.noaa.gov/grad/solcalc/calcdetails.html">NOAA</a>.
         </figcaption>
       </figure>
     </section>
