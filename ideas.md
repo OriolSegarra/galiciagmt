@@ -42,6 +42,7 @@ Estados: `pendiente` · `en curso` · `bloqueada` · `programada AAAA-MM-DD` · 
 ## Hechas (resumen)
 | Fecha | Idea |
 |---|---|
+| 2026-12-31 | FIX-3 (resto): figuras anuales de Santiago y recuentos de los contraargumentos a 2027. Sigue en 2026 la figura de tres horarios (artículo del cambio de octubre de 2026): decidir con N-12 |
 | 2026-12-30 | FIX-3 y PREC-1: herramientas a 2027 con la fórmula solar completa; cifras de 11 artículos, figuras y PDF al día |
 | 2026-12-29 | SEO-7 «Cuándo empiezan a alargarse los días» (gl/es), con figura y tabla de 12 ciudades |
 | 2026-12-26 | SEO-6 salida y puesta de sol de hoy y de los seis días siguientes en las 104 páginas por ciudad |

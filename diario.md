@@ -2,6 +2,16 @@
 
 La entrada más reciente va arriba.
 
+## 2026-12-31 (jueves)
+- **Tarea**: pasar a 2027 las figuras anuales de Santiago que seguían en 2026 (resto de FIX-3).
+- **Hecho**: PUBLICADO en `main` (4d120a1). Figuras del amanecer («Galicia al oeste» y kit de prensa) y de la puesta de sol (contraargumentos), gl/es; `scripts/figuras.ts` toma el año de `ANO_DATOS`. Recuentos de los contraargumentos en 2027: puesta de sol a las 21:00 o más tarde, 158 días (antes 159) y 63 con la hora de Portugal (antes 64); a las 22:00 o más tarde, 63 (antes 64) y ninguno. Corregida además la comparación con Lisboa en «Galicia al oeste»: decía que está a una latitud próxima y en el huso de Greenwich, y atribuía al huso toda la diferencia; de 1 h 11 min, una hora es del reloj y 11 minutos vienen sobre todo de la latitud. Build OK (165 páginas). https://galiciagmt.es/es/articulos/galicia-al-oeste-de-greenwich/ · https://galiciagmt.es/es/articulos/los-contraargumentos/
+- **Verificador**: APTO a la 1ª. Después, sin nueva pasada, añadí la fuente de la NOAA que sugirió en «Galicia al oeste» (gl/es) y repetí el build.
+- **Qué funcionó**: contrastar con timeanddate solo las fechas límite de cada recuento: con ocho días basta para confirmarlo.
+- **Qué no / aprendizajes**: el error de la latitud es el mismo que se corrigió el 28/11 en portugal-y-canarias; entonces no se buscó en los demás artículos. Al corregir un dato, buscarlo en toda la web.
+- **Pendiente / siguiente**: 1/1: revisión estratégica (sin contenido nuevo), cierre de métricas de diciembre, palabras clave, revisión técnica y `enlaces.md`. La figura de tres horarios sigue en 2026 a propósito; decidir con N-12. N-7 y la nota de `og.ts` en CLAUDE.md siguen esperando a Oriol.
+- **Métricas** (PostHog): 30/12: 4 cargas de página, 2 desde Google (mapa es y Santiago es); 0 firmas. Search Console 2/12-29/12: portugal-y-canarias es 2.066 impr. (7,6; 1 clic), herramienta es 796 (7,7; 4), /es/ 597 (10,2; 1), Lugo es 498 (8,8; 2), Pontevedra es 498 (9,1; 1), día más corto es 355 (7,2; 5), A Coruña es 346 (10,3; 1), «amencer hoxe» 152 (3,9; 1). Noticias: nada nuevo (`fontes/noticias-2026-12-31.md`).
+- **Slack**: leído. Sin peticiones nuevas de Oriol.
+
 ## 2026-12-30 (miércoles)
 - **Tarea**: FIX-3 y PREC-1, herramientas a 2027 con la fórmula solar precisa.
 - **Hecho**: PUBLICADO en `main`. `src/lib/sol.ts` usa el método completo de la NOAA y trunca los minutos. El año de las herramientas está en un solo sitio (`ANO_DATOS`, `src/config.ts`); antes, tres archivos lo tenían fijo en 2026 y otros tres habrían saltado solos a 2027 con textos que decían 2026. Revisadas las cifras dependientes en 11 artículos (gl/es), figuras y hoja de datos PDF. Cambios principales en Santiago: días con amanecer después de las 8:30, 118 en 2027 (antes, 114 para 2026; con el cálculo nuevo, 113); curso escolar con entrada a las 8:00, 137 días (antes 138) y 20 con la hora de Portugal (antes 22); después de las 10:00 con verano permanente, 29 (antes 32). «Amaneceres tardíos» pasa a contar 2027. Build OK (165 páginas).
