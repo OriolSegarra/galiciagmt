@@ -5,6 +5,7 @@
 import { writeFileSync } from 'node:fs';
 import { amencer, solpor, hhmm } from '../src/lib/sol.ts';
 import { cidades } from '../src/data/cidades.ts';
+import { ANO_DATOS } from '../src/config.ts';
 
 const INK = '#111417', MUTED = '#62666b', RULE = '#cfc8b8', BLUE = '#0d3b66', SUN = '#e8a33d', PAPER = '#f3f0e8';
 const FONT = "font-family=\"'Schibsted Grotesk', 'Helvetica Neue', Arial, sans-serif\"";
@@ -53,8 +54,8 @@ function gradiente(lang: L): string {
 // ---------- Figura 2: amencer en Santiago todo o ano ----------
 function anual(lang: L): string {
   const T = {
-    gl: { t: 'Amencer en Santiago ao longo de 2026', cet: 'Hora actual: CET en inverno, CEST en verán', gmt: 'Hora de Lisboa: UTC+0 en inverno, UTC+1 en verán', lim: '8:30', meses: ['X', 'F', 'M', 'A', 'M', 'X', 'X', 'A', 'S', 'O', 'N', 'D'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), aplicando o horario de verán da UE.', desc: 'Gráfico: hora do amencer en Santiago cada día de 2026 coa hora actual e coa de Lisboa' },
-    es: { t: 'Amanecer en Santiago a lo largo de 2026', cet: 'Hora actual: CET en invierno, CEST en verano', gmt: 'Hora de Lisboa: UTC+0 en invierno, UTC+1 en verano', lim: '8:30', meses: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), aplicando el horario de verano de la UE.', desc: 'Gráfico: hora del amanecer en Santiago cada día de 2026 con la hora actual y con la de Lisboa' },
+    gl: { t: `Amencer en Santiago ao longo de ${ANO_DATOS}`, cet: 'Hora actual: CET en inverno, CEST en verán', gmt: 'Hora de Lisboa: UTC+0 en inverno, UTC+1 en verán', lim: '8:30', meses: ['X', 'F', 'M', 'A', 'M', 'X', 'X', 'A', 'S', 'O', 'N', 'D'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), aplicando o horario de verán da UE.', desc: `Gráfico: hora do amencer en Santiago cada día de ${ANO_DATOS} coa hora actual e coa de Lisboa` },
+    es: { t: `Amanecer en Santiago a lo largo de ${ANO_DATOS}`, cet: 'Hora actual: CET en invierno, CEST en verano', gmt: 'Hora de Lisboa: UTC+0 en invierno, UTC+1 en verano', lim: '8:30', meses: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), aplicando el horario de verano de la UE.', desc: `Gráfico: hora del amanecer en Santiago cada día de ${ANO_DATOS} con la hora actual y con la de Lisboa` },
   }[lang];
   const c = cidades.find((k) => k.gl === 'Santiago')!;
   const W = 760, H = 430, l = 56, r = 24, top = 100, bot = 50;
@@ -65,7 +66,7 @@ function anual(lang: L): string {
     let d = '';
     let prev = NaN;
     for (let i = 0; i < 365; i++) {
-      const v = amencer(new Date(Date.UTC(2026, 0, 1 + i, 12)), c.lat, c.lon, esc2);
+      const v = amencer(new Date(Date.UTC(ANO_DATOS, 0, 1 + i, 12)), c.lat, c.lon, esc2);
       const brk = !isNaN(prev) && Math.abs(v - prev) > 30;
       d += `${i === 0 || brk ? 'M' : 'L'}${X(i).toFixed(1)} ${Y(v).toFixed(1)} `;
       prev = v;
@@ -300,15 +301,15 @@ function santiagoInverno(lang: L): string {
 // ---------- Figura 8: solpor en Santiago todo o ano (o custo honesto: tardes de verán) ----------
 function solporAnual(lang: L): string {
   const T = {
-    gl: { t: 'Solpor en Santiago ao longo de 2026', cet: 'Hora actual: CET en inverno, CEST en verán', gmt: 'Hora de Lisboa: UTC+0 en inverno, UTC+1 en verán', meses: ['X', 'F', 'M', 'A', 'M', 'X', 'X', 'A', 'S', 'O', 'N', 'D'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), aplicando o horario de verán da UE.', desc: 'Gráfico: hora do solpor en Santiago cada día de 2026 coa hora actual e coa de Lisboa; no verán o sol ponse unha hora antes coa hora de Lisboa' },
-    es: { t: 'Puesta de sol en Santiago a lo largo de 2026', cet: 'Hora actual: CET en invierno, CEST en verano', gmt: 'Hora de Lisboa: UTC+0 en invierno, UTC+1 en verano', meses: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), aplicando el horario de verano de la UE.', desc: 'Gráfico: hora de la puesta de sol en Santiago cada día de 2026 con la hora actual y con la de Lisboa; en verano el sol se pone una hora antes con la hora de Lisboa' },
+    gl: { t: `Solpor en Santiago ao longo de ${ANO_DATOS}`, cet: 'Hora actual: CET en inverno, CEST en verán', gmt: 'Hora de Lisboa: UTC+0 en inverno, UTC+1 en verán', meses: ['X', 'F', 'M', 'A', 'M', 'X', 'X', 'A', 'S', 'O', 'N', 'D'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), aplicando o horario de verán da UE.', desc: `Gráfico: hora do solpor en Santiago cada día de ${ANO_DATOS} coa hora actual e coa de Lisboa; no verán o sol ponse unha hora antes coa hora de Lisboa` },
+    es: { t: `Puesta de sol en Santiago a lo largo de ${ANO_DATOS}`, cet: 'Hora actual: CET en invierno, CEST en verano', gmt: 'Hora de Lisboa: UTC+0 en invierno, UTC+1 en verano', meses: ['E', 'F', 'M', 'A', 'M', 'J', 'J', 'A', 'S', 'O', 'N', 'D'], fonte: 'Cálculo propio (método NOAA, ±1-2 min), aplicando el horario de verano de la UE.', desc: `Gráfico: hora de la puesta de sol en Santiago cada día de ${ANO_DATOS} con la hora actual y con la de Lisboa; en verano el sol se pone una hora antes con la hora de Lisboa` },
   }[lang];
   const c = cidades.find((k) => k.gl === 'Santiago')!;
   const W = 760, H = 430, l = 56, r = 24, top = 100, bot = 50;
   const y0 = 16 * 60, y1 = 23 * 60;
   const X = (i: number) => l + (i / 364) * (W - l - r);
   const Y = (m: number) => top + ((y1 - m) / (y1 - y0)) * (H - top - bot);
-  const vals = (e: 'actual' | 'portugal') => Array.from({ length: 365 }, (_, i) => solpor(new Date(Date.UTC(2026, 0, 1 + i, 12)), c.lat, c.lon, e));
+  const vals = (e: 'actual' | 'portugal') => Array.from({ length: 365 }, (_, i) => solpor(new Date(Date.UTC(ANO_DATOS, 0, 1 + i, 12)), c.lat, c.lon, e));
   const path = (v: number[]) => v.map((m, i) => `${i === 0 || Math.abs(m - v[i - 1]) > 30 ? 'M' : 'L'}${X(i).toFixed(1)} ${Y(m).toFixed(1)}`).join(' ');
   const va = vals('actual'), vp = vals('portugal');
   let s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(T.desc)}" ${FONT}>`;

@@ -2,7 +2,7 @@
 titulo: "Argumentos en contra de cambiar a hora de Galicia"
 entradilla: "As cinco obxeccións máis serias a cambiar a hora de Galicia, na súa versión máis forte e con resposta: fronteira horaria, turismo, verán, ciencia e Estado."
 data: 2026-09-27
-actualizado: 2026-12-30
+actualizado: 2026-12-31
 par: debate
 orde: 5
 seccion: debate
@@ -25,9 +25,9 @@ fontes:
   - titulo: "NOAA — ecuacións de posición solar"
     url: "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
     dato: "Método de cálculo do amencer e do solpor usado nas figuras e nos recontos de días"
-  - titulo: "timeanddate.com — Santiago de Compostela, xuño 2026"
-    url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=6&year=2026"
-    dato: "21/6/2026: solpor ás 22:16"
+  - titulo: "timeanddate.com — Santiago de Compostela, xuño 2027"
+    url: "https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=6&year=2027"
+    dato: "21/6/2027: solpor ás 22:16"
   - titulo: "El Debate — Barómetro do CIS de abril de 2026"
     url: "https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html"
     dato: "«el 66,4 % opta por el horario de verano»; «el 22 % manifiesta preferir el horario de invierno»"
@@ -97,9 +97,9 @@ Por iso a nosa proposta mínima non é o verán fixo senón quedar no horario de
 
 **Obxección.** É o dato máis incómodo. No barómetro do CIS de abril de 2026, segundo [El Debate](https://www.eldebate.com/sociedad/20260420/657-espanoles-quiere-espana-acabe-cambio-horario-664-quedaria-verano_408848.html), «el 66,4 % opta por el horario de verano» e «el 22 % manifiesta preferir el horario de invierno». Defender a hora de Greenwich vai, hoxe, contra a opinión maioritaria.
 
-Unha explicación posible é a luz da tarde no verán. En Santiago, o 21 de xuño o sol ponse co horario actual ás [22:16](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=6&year=2026). Coa hora de Portugal poríase ás 21:16, e o mesmo pasaría se Galicia quedase todo o ano no horario de inverno (UTC+1), porque no verán as dúas opcións dan a mesma hora. Segundo o noso cálculo ([método da NOAA](https://gml.noaa.gov/grad/solcalc/calcdetails.html)), en 2026 o sol ponse en Santiago ás 21:00 ou máis tarde durante 159 días co horario actual e 64 coa hora de Portugal; ás 22:00 ou máis tarde, 64 días agora e ningún coa hora de Portugal.
+Unha explicación posible é a luz da tarde no verán. En Santiago, o 21 de xuño o sol ponse co horario actual ás [22:16](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=6&year=2027). Coa hora de Portugal poríase ás 21:16, e o mesmo pasaría se Galicia quedase todo o ano no horario de inverno (UTC+1), porque no verán as dúas opcións dan a mesma hora. Segundo o noso cálculo ([método da NOAA](https://gml.noaa.gov/grad/solcalc/calcdetails.html)), en 2027 o sol ponse en Santiago ás 21:00 ou máis tarde durante 158 días co horario actual e 63 coa hora de Portugal; ás 22:00 ou máis tarde, 63 días agora e ningún coa hora de Portugal.
 
-![Gráfico: hora do solpor en Santiago cada día de 2026 coa hora actual e coa hora de Lisboa; o 21 de xuño, 22:16 fronte a 21:16](/img/solpor-santiago-ano-gl.svg)
+![Gráfico: hora do solpor en Santiago cada día de 2027 coa hora actual e coa hora de Lisboa; o 21 de xuño, 22:16 fronte a 21:16](/img/solpor-santiago-ano-gl.svg)
 
 *Cálculo propio co [método da NOAA](https://gml.noaa.gov/grad/solcalc/calcdetails.html) para Santiago; o solpor do 21 de xuño coincide con timeanddate.*
 

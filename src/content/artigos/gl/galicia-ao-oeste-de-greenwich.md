@@ -2,7 +2,7 @@
 titulo: "Por que Galicia non ten a hora de Portugal"
 entradilla: "Porque o Estado fixa unha soa hora para a Península, a de Europa central, adoptada en 1940. Por lonxitude, Galicia cae no fuso de Greenwich ou aínda máis ao oeste."
 data: 2026-09-27
-actualizado: 2026-11-19
+actualizado: 2026-12-31
 par: xeografia
 orde: 1
 seccion: xeografia
@@ -40,6 +40,9 @@ fontes:
   - titulo: "Wikidata — coordenadas (P625) das cidades da táboa; cálculo propio"
     url: "https://www.wikidata.org/wiki/Property:P625"
     dato: "Lonxitudes de src/data/cidades.ts, consultadas en Wikidata o 28/09/2026; adianto = 60 ou 120 min + 4 min por grao ao oeste"
+  - titulo: "NOAA — ecuacións de posición solar"
+    url: "https://gml.noaa.gov/grad/solcalc/calcdetails.html"
+    dato: "Método de cálculo do amencer usado no gráfico de 2027"
 ---
 
 ## A resposta curta
@@ -86,18 +89,18 @@ Coa hora actual, as cidades galegas levan no inverno entre 1 h 30 min e 1 h 35 m
 
 A consecuencia non é abstracta: nótase todos os días no reloxo do sol. En Santiago, o 21 de decembro o sol sae ás 9:01 da mañá e ponse ás 18:02; o 21 de xuño sae ás 6:55 e ponse ás 22:16. En decembro, antes das nove da mañá aínda é de noite; en xuño, a luz aguanta ata pasadas as dez da noite. Son os horarios dun territorio que vive, por reloxo oficial, cunha hora ou dúas de adianto sobre o que marcaría o sol na súa propia lonxitude.
 
-A comparación con Lisboa, de latitude próxima e que está no fuso de Greenwich, ilústrao ben:
+A comparación con Lisboa, que está máis ao sur e no inverno leva a hora de Greenwich, ilústrao ben:
 
 | | Santiago (21/12) | Lisboa (21/12) |
 |---|---|---|
 | Saída do sol | 9:01 | 7:50 |
 | Mediodía solar | 13:32 | 12:34 |
 
-Máis dunha hora de diferenza na saída do sol entre dúas cidades case veciñas, de latitudes próximas, simplemente porque unha vive no fuso de Greenwich e a outra no centroeuropeo.
+En Santiago o sol sae 1 h 11 min máis tarde. Unha hora débese ao reloxo; os outros 11 minutos non dependen del e veñen sobre todo da latitude: Santiago está máis ao norte e en decembro alí amence máis tarde. No mediodía solar, que non depende da latitude, a diferenza é de 58 minutos, case a hora xusta do reloxo.
 
-O gráfico mostra o amencer en Santiago cada día de 2026, coa hora oficial actual (liña negra) e coa de Lisboa (liña laranxa). A liña azul tracexada marca as 8:30. É un cálculo propio co método da nosa [ferramenta de amenceres](/ferramentas/amencer/); os saltos das liñas coinciden cos cambios de hora de marzo e outubro.
+O gráfico mostra o amencer en Santiago cada día de 2027, coa hora oficial actual (liña negra) e coa de Lisboa (liña laranxa). A liña azul tracexada marca as 8:30. É un cálculo propio co método da nosa [ferramenta de amenceres](/ferramentas/amencer/); os saltos das liñas coinciden cos cambios de hora de marzo e outubro.
 
-![Gráfico: hora do amencer en Santiago cada día de 2026 coa hora actual e coa hora de Lisboa](/img/amencer-santiago-ano-gl.svg)
+![Gráfico: hora do amencer en Santiago cada día de 2027 coa hora actual e coa hora de Lisboa](/img/amencer-santiago-ano-gl.svg)
 
 ## Unha honestidade necesaria
 

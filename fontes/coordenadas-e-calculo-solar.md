@@ -44,3 +44,7 @@
 - Solsticio de decembro de 2027: 22/12 ás 3:42, hora peninsular ([timeanddate](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=12&year=2027)); por iso as ferramentas xa non chaman «o día máis curto» ao 21/12/2027.
 - Co verán permanente, Santiago tería 29 días con amencer despois das 10:00, tanto en 2026 como en 2027 (os 33 de 2027 son os de despois das 9:00 co horario actual, que inclúen catro de outubro).
 - `minutosDeLuz` dá a duración do día contando os segundos; é a columna «Horas de luz» da táboa das 52 cidades.
+
+## Solpor en Santiago, recontos de 2027 (31/12/2026)
+- Ás 21:00 ou máis tarde: 158 días co horario actual (2/4-6/9) e 63 coa hora de Portugal ou co inverno fixo. Ás 22:00 ou máis tarde: 63 días co horario actual (26/5-27/7) e ningún cos outros dous. En 2026 eran 159, 64 e 64.
+- As datas dos límites coinciden con timeanddate ([abril](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=4&year=2027), [maio](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=5&year=2027), [xullo](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=7&year=2027), [setembro](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=9&year=2027) de 2027): 1/4 20:59, 2/4 21:01; 25/5 21:59, 26/5 22:00; 27/7 22:00, 28/7 21:59; 6/9 21:00, 7/9 20:58. O [21/6/2027](https://www.timeanddate.com/sun/spain/santiago-de-compostela?month=6&year=2027), 6:55 e 22:16, coma en 2026.
