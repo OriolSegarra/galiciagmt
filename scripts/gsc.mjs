@@ -11,6 +11,7 @@
  *   node scripts/gsc.mjs --dim page --days 7  # páxinas, últimos 7 días
  *   node scripts/gsc.mjs --dim query,page     # consulta + páxina
  *   node scripts/gsc.mjs --sitemaps           # estado dos sitemaps
+ *   node scripts/gsc.mjs --inspect /es/,/mocion/  # indexación e último rastrexo de cada ruta
  *
  * Saída: táboa Markdown (clics, impresións, CTR, posición media) para pegar en seo-posicions.md.
  */
@@ -71,6 +72,26 @@ async function main() {
       console.log(`- ${s.path} · última lectura ${s.lastDownloaded || '—'} · erros ${s.errors} · avisos ${s.warnings} · ${sub}`);
     }
     if (!j.sitemap) console.log(JSON.stringify(j));
+    return;
+  }
+
+  if (has('inspect')) {
+    const rutas = (arg('inspect') || '/').split(',');
+    console.log('| Ruta | Estado | Último rastrexo |\n|---|---|---|');
+    const filas = await Promise.all(
+      rutas.map(async (ruta) => {
+        const r = await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', {
+          method: 'POST',
+          headers: { authorization: `Bearer ${at}`, 'content-type': 'application/json' },
+          body: JSON.stringify({ inspectionUrl: `https://galiciagmt.es${ruta}`, siteUrl: SITE }),
+        });
+        const j = await r.json();
+        const st = j.inspectionResult?.indexStatusResult;
+        if (!st) return `| ${ruta} | erro: ${j.error?.message ?? 'sen datos'} | — |`;
+        return `| ${ruta} | ${st.coverageState} | ${(st.lastCrawlTime || '—').slice(0, 10)} |`;
+      }),
+    );
+    console.log(filas.join('\n'));
     return;
   }
 

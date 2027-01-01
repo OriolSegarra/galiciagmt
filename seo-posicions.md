@@ -48,3 +48,10 @@ Por página: portugal-y-canarias es 1.638 impr. (7,7; 1 clic), herramienta es 72
 | `/es/` | 25 impr., pos. 6,4, 0 clics | 598 impr., pos. 10,2, 1 clic (CTR 0,2 %) |
 
 Lectura: los clics suben porque suben las impresiones (temporada del solsticio y más consultas), con la misma posición en la herramienta. El CTR sigue por debajo del 1 %, así que el cambio de snippet no ha bastado y no se puede separar su efecto del de la temporada. En la herramienta, además, el contenido cambió el 25/12 (SEO-5). Lo que falta es subir de la posición 7-8.
+
+## 2027-01-01 (revisión mensual) — Search Console 1/12-30/12
+Diciembre: 21 clics y 6.957 impresiones (noviembre: 4 y 806). Por página: portugal-y-canarias es 2.251 impr. (7,6; 1 clic), herramienta es 829 (7,7; 5), /es/ 637 (10,3; 1), Pontevedra es 529 (9,2; 1), Lugo es 514 (8,8; 2), día más corto es 361 (7,6; 5), A Coruña es 359 (10,5; 1), galicia-al-oeste es 285 (6,2; 1), herramienta gl 190 (5,4; 1), Vigo es 129 (11,5; 0), 1940 es 99 (7,6; 2), hora gl 90 (12,7; 0). **Hora es: 8 impresiones (6,6; 0 clics).**
+Por consulta (3-30/12): «en portugal es una hora menos que en españa» 320 (7,2), «amencer hoxe» 151 (3,8; 1 clic), «hora en galicia» 142 (10,1, cae en `/es/`), «puesta del sol hoy» 136 en Lugo (8,8), «en portugal es una hora menos» 107 (7,8), «hora en galicia españa» 62 (10,4).
+portugal-y-canarias: 767 impr. y 1 clic entre el 9 y el 21/12; 1.135 y 0 entre el 23 y el 30/12. No mide el título nuevo del 22/12: Google no ha vuelto a pasar desde el 14/12 y sigue enseñando el antiguo.
+Firecrawl (top 20, España): «hora en galicia», `/es/` en 7 y `/ferramentas/hora/` en 18 (nº 1: time.is); «en portugal es una hora menos que en españa», portugal-y-canarias en 8 (nº 1: Infobae).
+Lectura: dos grupos de consultas grandes, Portugal y «hora en Galicia», en los puestos 7-10. El segundo cae en una página que no es la que da la hora.

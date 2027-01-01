@@ -23,6 +23,9 @@ Revisar la lista el día 1 de cada mes (añadir/quitar según `seo-posicions.md`
 | 14 | quién puede cambiar la hora de Galicia; quen pode cambiar a hora de Galicia | es/gl | `/es/articulos/quien-puede-cambiar-la-hora-de-galicia/`, `/artigos/quen-pode-cambiar-a-hora-de-galicia/` | Informativa (añadida 3/12/2026; volumen sin medir: 1 impresión en Search Console) |
 | 15 | día más corto del año 2026; a qué hora amanece y anochece el 21 de diciembre; día máis curto do ano 2026 | es/gl | `/es/articulos/dia-mas-corto-del-ano-2026/`, `/artigos/dia-mais-curto-do-ano-2026/` | Estacional (añadida 7/12/2026; pico 15-22/12; competencia: medios generalistas) |
 | 16 | argumentos en contra de cambiar la hora (Galicia); argumentos en contra de cambiar a hora | es/gl | `/es/articulos/los-contraargumentos/`, `/artigos/os-contraargumentos/` | Informativa (añadida 6/12/2026; volumen sin medir, 0 impresiones en Search Console) |
+| 18 | hora en Galicia; qué hora es en Galicia; hora Galicia España | es/gl | `/es/herramientas/hora/`, `/ferramentas/hora/` | Herramienta (añadida 1/1/2027; más de 400 impresiones en diciembre, que hoy recibe `/es/` en posición 10; competencia: time.is, time.now, 24timezones) |
+| 19 | cuándo cambia la hora 2027; cambio de hora 2027 (marzo, octubre, España) | es/gl | por crear (N-12) | Estacional (añadida 1/1/2027; el autocompletado ya la ofrece con 10 variantes) |
+| 20 | a qué hora amanece en febrero / marzo (en España, Madrid, Barcelona) | es/gl | por crear (N-16) | Estacional (añadida 1/1/2027; 10 variantes en el autocompletado para febrero) |
 | 17 | cuándo empiezan a alargarse los días; cuándo empieza a anochecer más tarde; cando empezan a medrar os días | es/gl | `/es/articulos/cuando-empiezan-a-alargarse-los-dias/`, `/artigos/cando-empezan-a-medrar-os-dias/` | Estacional (añadida 29/12/2026; autocompletado de Google consultado el 27/12/2026: 10 y 7 variantes en castellano, 1 en gallego; pico previsible diciembre-enero; competencia: prensa generalista y tiempo.com) |
 
 ## Cómo medimos posiciones (cada lunes)
@@ -36,6 +39,7 @@ Sin Search Console vía MCP, medimos con Firecrawl:
 Fonte principal cando estea configurada; Firecrawl queda como complemento.
 - Script: `node scripts/gsc.mjs` (consultas, 28 días), `--dim page`, `--dim query,page`, `--days 7`, `--sitemaps`.
 - Necesita a variable de contorno `GSC_SERVICE_ACCOUNT_JSON` (conta de servizo de Google Cloud con permiso de lectura na propiedade `sc-domain:galiciagmt.es`). Se falta, o script dío e segues con Firecrawl.
+- Indexación: `node scripts/gsc.mjs --inspect /ruta/,/outra/` dá o estado e a data do último rastrexo. **Antes de medir un cambio, comprobar que Google volveu pasar pola páxina despois de publicalo**; os 28 días contan desde ese rastrexo.
 - Cada luns: garda a táboa de consultas en `seo-posicions.md` (sección "Search Console") e compara coa semana anterior.
 - **Oportunidades** = consultas con moitas impresións e posición 5-20: mellorar título, primeiro parágrafo e ligazóns internas desa páxina. Consultas con impresións e sen páxina boa = artigo ou páxina nova.
 
@@ -86,3 +90,13 @@ El agente **no escribe a nadie** (regla fija 3). Lo que sí hace:
 - "solsticio de invierno 2026 españa": informativa; responder la fecha y hora del solsticio con fuente oficial (IGN/OAN) en N-8. Volumen: alto, competencia fuerte (medios).
 - "amanecer más tardío del año": sin sugerencias; tratarlo como sección dentro de N-8, no como página.
 - Revisión técnica 1/12: build OK (159 páginas), sitemap generado, JSON-LD con logo PNG desde el 29/11. Pendiente: Rich Results Test (no accesible desde el contenedor; Oriol).
+
+## Palabras nuevas y revisión técnica (1/1/2027)
+- "hora en galicia": "…españa", "…españa ahora", "…ahora", "…ourense", "hora en vigo/lugo galicia", "hora solar en galicia". Volumen: medio; competencia: relojes mundiales. -> N-14.
+- "cambio de hora 2027": "…españa", "…marzo", "…octubre", "…verano", "…primavera", "…cuando es"; "cuando cambia la hora 2027". Volumen: alto en marzo y octubre. Google tarda semanas en volver a pasar por nuestras páginas: publicar a finales de enero, no en marzo. -> N-12.
+- "a que hora amanece en febrero": con año, Madrid, Barcelona, España. Sin variante de Galicia. Volumen: medio. -> N-16.
+- Gallego: "a que hora amence" no tiene sugerencias propias; Google ofrece las castellanas.
+- Técnico: build OK (165 páginas), sin enlaces internos rotos, todas con título, descripción, canonical, hreflang y og:image, ningún título repetido. `robots.txt` y sitemap responden 200; Search Console leyó el sitemap el 31/12, sin errores.
+- **El sitemap no lleva `lastmod`**: Google no sabe qué páginas han cambiado. -> N-15.
+- **Último rastreo de Google** (inspección de URL): portugal-y-canarias es 14/12, herramienta es 10/12, Lugo 10/12, A Coruña 10/12, Pontevedra 12/12, Vigo 22/12, `/es/` 14/12, hora es 15/11; los-contraargumentos, el-colegio-a-oscuras, quien-puede-cambiar y preguntas-frecuentes, 23/10. `/es/herramientas/mapa/`, descubierta pero sin indexar. El artículo de los días que se alargan se rastreó el 30/12, al día siguiente de publicarse. Consecuencia: los cambios de SEO-2 (22/12), SEO-5 (25/12) y SEO-6 (26/12) no han llegado a Google en las páginas comprobadas y no se pueden medir todavía.
+- Pendiente de Oriol: pedir la indexación en Search Console (la API no lo permite) y Rich Results Test.
